@@ -13,18 +13,24 @@ This milestone delivers your **First Iteration**: a customized, modular **3D-pri
 
 1. **Parametric Modeling in Autodesk Fusion:**
    - **[Autodesk Fusion](https://www.autodesk.com/products/fusion-360/overview):** Free educational license available using your **BHT Berlin email address**.
-   - Design two hollow halves (**Shell** / **Split Body**) with internal mounts and bosses sized for **screws and threaded inserts** (**M3 is the standard**, with **M2** or **M4** as needed) so every internal component (vibration motors, servos, sensors, boards) is rigidly secured — avoid loose tape or hot glue.
+   - Generate a 3D model **split into two hollow halves** (**Shell** / **Split Body**).
+   - Include **screw and threaded insert supports** for **all electronic components** (vibration motors, servos, sensors, boards) and for joining the two halves (**M3 is the standard**; M2 or M4 may also be used as needed — avoid loose tape or hot glue).
+   - **Connect screw and insert supports to the device walls** to make them stronger, and **make the rings thick enough** around the threaded inserts.
+   - **Avoid modeling printer supports in CAD:** the slicer software (**Bambu Studio**) handles print supports automatically.
 2. **Virtual Fit & Mechanical Motion Check (before printing):**
    - Import `.step` models of your physical electronics (Arduino/ESP32, MG90S servo, buttons, encoders, battery pack) into your Fusion assembly.
    - Use **Section Analysis** and **Interference Check** to verify clearances (`+0.3` to `+0.4 mm` for FDM PLA) and cable routing.
    - If your controller has moving parts (e.g., a servo driving a lever), simulate the motion directly in Fusion (**Revolute Joint + Motion Study / Contact Sets**) before printing.
-3. **Slicer Preview & First Print:**
-   - Inspect walls, overhangs, supports, and print time in a free slicer (**OrcaSlicer**, **PrusaSlicer**, or **Bambu Studio**).
-   - Print the first enclosure iteration (optionally printing a small 15-minute test coupon first for any tight-fit slot).
+3. **3D Printing Options (BHT Berlin):**
+   - **Option 1 — GLASBOX Makerspace:** Open every **Wednesday, 14:00–18:00**, where the team can help you improve the 3D model and 3D print your prototype.
+   - **Option 2 — HCI Lab:** Upload all `.stl` files to **BHT Cloud** and share the link with your instructor.
+   - Preview your `.stl` in **Bambu Studio** beforehand to check walls, overhangs, and estimated print time.
 
-## First Iteration Checkpoint Checklist
+## First Iteration (Project Progress Check) Checklist
 
-- Commit CAD source files (`cad/`), neutral `.step`, and printable `.stl` / `.3mf` files (`cad/exports/`).
-- Demonstrate your first 3D-printed enclosure iteration with M3 screws/inserts fitted.
-- Demonstrate your first working electronic features (at least 1 input & 1 actuator working on Arduino/ESP32).
+Be prepared to show progress on:
+- **Arduino / ESP32 circuit** capturing the input and triggering the haptic output.
+- **Game or interactive experience** (Processing / p5.js / Unity).
+- **3D model** committed in `cad/` (`.f3d`, `.step`, `.stl`).
+- **3D-printed prototype (first iteration)** with M3 inserts/screws fitted.
 - Open GitHub Issues for all remaining electronic & haptic features needed before the Mid-Term Demo and update `docs/Parts.yaml`.

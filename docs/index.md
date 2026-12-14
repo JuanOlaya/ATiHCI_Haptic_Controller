@@ -32,4 +32,4 @@ Follow the milestones in order. GitBuilding automatically aggregates every refer
 ## Optional Tools & AI Policy
 
 - See [Optional Tools & AI](optional-ai-tools.md) for voluntary tools (Wokwi freemium simulator and AI guidelines).
-- All AI usage must comply with **BHT Berlin Amtliche Mitteilung Nr. 26/2026** and be recorded in `AI_USAGE.md` at the repository root.
+- All AI usage must comply with the **BHT Berlin AI Guideline** — [*Leitlinie für den Einsatz von Künstlicher Intelligenz in der Hochschullehre an der Berliner Hochschule für Technik (BHT)* (Amtliche Mitteilung Nr. 26/2026, PDF)](https://www.bht-berlin.de/fileadmin/oe/pressestelle/amtliche_mitteilung/2026/amtliche_mitteilung_26-2026.pdf) — and be recorded in `AI_USAGE.md` at the repository root.

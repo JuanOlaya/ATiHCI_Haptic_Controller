@@ -1,6 +1,6 @@
 # Optional Tools & AI Workflows
 
-> **Important (BHT Berlin — Amtliche Mitteilung Nr. 26/2026, § 9):**  
+> **Important — BHT Berlin AI Guideline ([*Leitlinie für den Einsatz von Künstlicher Intelligenz in der Hochschullehre an der Berliner Hochschule für Technik (BHT)* — Amtliche Mitteilung Nr. 26/2026, PDF](https://www.bht-berlin.de/fileadmin/oe/pressestelle/amtliche_mitteilung/2026/amtliche_mitteilung_26-2026.pdf), § 9):**  
 > Everything on this page is **strictly optional**. You can complete and earn full credit for the entire semester project using only the core course tools (GitBuilding, KiCad, Autodesk Fusion BHT Edu, Arduino IDE, Processing / p5.js / Unity). Choosing not to use external AI or freemium services causes **no disadvantage**.
 
 ---
@@ -19,7 +19,7 @@
 
 ## 2. Optional AI-Assisted Workflows
 
-If you choose to use AI as an optional learning or prototyping aid, follow **BHT Berlin Amtliche Mitteilung Nr. 26/2026**:
+If you choose to use AI as an optional learning or prototyping aid, follow the [*Leitlinie für den Einsatz von Künstlicher Intelligenz in der Hochschullehre an der Berliner Hochschule für Technik (BHT)* (Amtliche Mitteilung Nr. 26/2026, PDF)](https://www.bht-berlin.de/fileadmin/oe/pressestelle/amtliche_mitteilung/2026/amtliche_mitteilung_26-2026.pdf):
 
 1. **Prefer BHT-hosted AI systems** (e.g., *BHT Standard (offline)*) over external cloud providers whenever possible (§ 9).
 2. **External AI is voluntary** and requires your own informed decision; never enter personal data (names, emails, matriculation numbers) or confidential/copyrighted materials (§ 4, § 5, § 9).

@@ -20,7 +20,7 @@ CustomCategories:
     DisplayName: Prototyping Materials
 
 Navigation:
-  - Title: 1. Cardboard Prototype
+  - Title: 1. Concept Prototype
     Link: 01-cardboard.md
   - Title: 2. Haptic & Visual Exp., BOM
     Link: 02-electronics.md

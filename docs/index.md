@@ -22,10 +22,10 @@ Replace this section with a short description of your haptic controller concept 
 
 Follow the milestones in order. GitBuilding automatically aggregates every referenced part into the complete **Bill of Materials**.
 
-1. [1. Concept & Cardboard Prototype](01-cardboard.md){step} — Form factor, ergonomics, Haptic Cards ideation, and cardboard prototype.
-2. [2. Haptic & Visual Experience, BOM](02-electronics.md){step} — Initial BOM, breadboard wiring (no PCB) with Arduino UNO R4 / ESP32, KiCad schematic (KiCanvas), and Processing / p5.js / Unity connection.
-3. [3. First Iteration — 3D CAD & Printing](03-cad.md){step} — Modular enclosure (two hollow halves, M3 screws & threaded inserts), virtual fit/motion check, Slicer preview, first 3D print, and first working electronic features.
-4. [4. Haptic Cues, Mid-Term & Final Demo](04-haptic-cues.md){step} — Haptic cue library, Mid-Term & Final live demo, photos, GLASBOX credit, and final GitHub Pages / itch.io or GitBuilding PDF delivery.
+1. [Concept Prototype](01-cardboard.md){step} — Form factor, ergonomics, Haptic Cards ideation, and low-fidelity (e.g., cardboard) prototype.
+2. [Haptic & Visual Experience, BOM](02-electronics.md){step} — Initial BOM, breadboard wiring (no PCB) with Arduino UNO R4 / ESP32, KiCad schematic (KiCanvas), and Processing / p5.js / Unity connection.
+3. [First Iteration — 3D CAD & Printing](03-cad.md){step} — Modular enclosure (two hollow halves, M3 screws & threaded inserts) in Autodesk Fusion, virtual fit/motion check, Slicer preview, first 3D print, and first working electronic features.
+4. [Haptic Cues, Mid-Term & Final Demo](04-haptic-cues.md){step} — Haptic cue library, Mid-Term & Final live demo, photos, GLASBOX credit, and final GitHub Pages / itch.io or GitBuilding PDF delivery.
 
 ---
 

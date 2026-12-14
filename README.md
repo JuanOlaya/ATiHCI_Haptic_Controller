@@ -46,7 +46,7 @@ In accordance with the **BHT Berlin AI Guideline** (*Amtliche Mitteilung Nr. 26/
 
 ## Semester Milestones
 
-1. **[M1: Concept, Related Work & Cardboard Prototype](../../milestone/1)** — Concept (realism or accessibility), [Haptic Cards](https://juanolaya.github.io/Haptic_Cards/index.html), ≥ 2 haptic outputs + ≥ 1 input, cardboard prototype ([`docs/01-cardboard.md`](docs/01-cardboard.md)).
+1. **[M1: Concept Prototype](../../milestone/1)** — Concept (realism or accessibility), related work, [Haptic Cards](https://juanolaya.github.io/Haptic_Cards/index.html), ≥ 2 haptic outputs + ≥ 1 input, low-fidelity cardboard prototype ([`docs/01-cardboard.md`](docs/01-cardboard.md)).
 2. **[M2: Haptic and Visual Experience, BOM](../../milestone/2)** — Initial BOM ([`docs/Parts.yaml`](docs/Parts.yaml)), breadboard wiring, KiCad schematic, Arduino/ESP32 sketch, Processing / p5.js / Unity prototype & Serial/WebSerial connection ([`docs/02-electronics.md`](docs/02-electronics.md)).
 3. **[M3: First Iteration](../../milestone/3)** — Two hollow halves CAD in Autodesk Fusion with M3 screws & threaded inserts, virtual fit/motion check, Slicer preview & first 3D print, first working electronic features, and list of remaining features ([`docs/03-cad.md`](docs/03-cad.md)).
 4. **[M4: Haptic Cues & Mid-Term Demo (30%)](../../milestone/4)** — Remaining electronics integrated inside the 3D-printed enclosure, tuned haptic cues, and working mid-term demo.
@@ -64,7 +64,7 @@ ATiHCI_Haptic_Controller/
 │   ├── buildconf.yaml         # GitBuilding site & BOM configuration
 │   ├── index.md               # Documentation home & full project BOM entry point
 │   ├── Parts.yaml             # Central BOM parts library (lab components, 3D parts, M3 fasteners)
-│   ├── 01-cardboard.md        # M1: Concept, Haptic Cards & Cardboard Prototype
+│   ├── 01-cardboard.md        # M1: Concept Prototype (Haptic Cards & cardboard prototype)
 │   ├── 02-electronics.md      # M2: Haptic & Visual Experience, KiCad Schematic & BOM
 │   ├── 03-cad.md              # M3: First Iteration — 3D CAD (Two Hollow Halves), M3 Inserts & Printing
 │   ├── 04-haptic-cues.md      # M4–M5: Haptic Cues, Final Demo & Documentation

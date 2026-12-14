@@ -1,4 +1,4 @@
-# 1. Concept, Related Work & Cardboard Prototype
+# 1. Concept Prototype
 
 Before writing code or modeling in 3D, define your haptic interaction concept (improving **realism** or **accessibility/usability**) and explore physical affordances, grip ergonomics, and actuator placement using low-fidelity materials.
 

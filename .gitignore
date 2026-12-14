@@ -1,0 +1,37 @@
+# GitBuilding build output
+_site/
+_build/
+*.gbcache
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# KiCad backups & temporary files
+electronics/*-backups/
+electronics/*.lck
+electronics/*.kicad_pcb-bak
+electronics/*.kicad_sch-bak
+electronics/fp-info-cache
+
+# SolidCraft temporary / recovery files
+cad/*.tmp
+cad/*.bak
+
+# Arduino / PlatformIO build artifacts
+firmware/**/.pio/
+firmware/**/build/
+
+# HCI evaluation raw personal data (NEVER commit participant personal data)
+evaluation/raw_personal_data/
+*.mp4
+*.mov
+*.wav

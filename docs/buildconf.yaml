@@ -1,0 +1,32 @@
+Title: Haptic Controller — Advanced Topics in HCI
+Authors:
+  - Student Team Name
+Affiliation: Berliner Hochschule für Technik (BHT) — Advanced Topics in HCI
+License: CC-BY-SA-4.0
+LandingPage: index.md
+
+CustomCategories:
+  Electronics:
+    Reuse: false
+    DisplayName: Electronics & Modules
+  PrintedPart:
+    Reuse: false
+    DisplayName: 3D Printed Parts
+  Fastener:
+    Reuse: false
+    DisplayName: Mechanical & Fasteners
+  Material:
+    Reuse: false
+    DisplayName: Prototyping Materials
+
+Navigation:
+  - Title: 1. Cardboard Prototype
+    Link: 01-cardboard.md
+  - Title: 2. Electronics & KiCad
+    Link: 02-electronics.md
+  - Title: 3. 3D CAD (SolidCraft)
+    Link: 03-cad.md
+  - Title: 4. Firmware & Haptic Cues
+    Link: 04-haptic-cues.md
+  - Title: Optional Tools & AI
+    Link: optional-ai-tools.md

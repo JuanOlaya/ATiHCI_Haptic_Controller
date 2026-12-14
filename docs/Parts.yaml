@@ -1,0 +1,65 @@
+Arduino_UNO_R4:
+  Name: Arduino UNO R4 (Minima or WiFi)
+  Description: Primary 32-bit microcontroller board (Renesas RA4M1, USB-C, 5V logic, onboard DAC)
+  Specs:
+    Voltage: 5 V
+    Interface: USB-C
+  Suppliers:
+    Arduino Store:
+      PartNo: ABX00080
+      Link: https://store.arduino.cc/products/uno-r4-minima
+
+ESP32_DevKit:
+  Name: ESP32 Development Board (Alternative)
+  Description: Optional Wi-Fi/BLE dual-core 3.3V microcontroller board (Arduino IDE compatible)
+  Specs:
+    Voltage: 3.3 V
+    Wireless: Wi-Fi + BLE
+  Suppliers:
+    Espressif Reference:
+      PartNo: ESP32-DevKitC
+      Link: https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-devkitc.html
+
+Micro_Servo_SG90:
+  Name: Micro Servo Motor (e.g., SG90 / MG90S)
+  Description: Rotary actuator for force/position haptic feedback
+  Specs:
+    Voltage: 4.8–6 V
+
+Haptic_Actuator_LRA:
+  Name: Haptic Vibration Actuator (ERM or LRA + Driver)
+  Description: Tactile actuator (e.g., coin vibration motor or LRA with DRV2605L breakout)
+
+Breadboard_400:
+  Name: Half-Size Solderless Breadboard (400 tie-points)
+  Description: Solderless prototyping board (no custom PCB required)
+
+Jumper_Wires_Kit:
+  Name: Male-to-Male & Male-to-Female Jumper Wire Set
+  Description: Assorted prototyping hookup wires
+
+USB_C_Data_Cable:
+  Name: USB-C Data Cable
+  Description: Data-capable USB-C cable for programming and Serial/WebSerial communication
+
+Controller_Shell_3D:
+  Name: 3D-Printed Haptic Controller Enclosure
+  Description: Parametric shell designed in SolidCraft (see cad/ directory)
+  Specs:
+    Material: PLA (0.2 mm layer height)
+
+M3_Screw_10mm:
+  Name: M3 x 10 mm Machine Screw
+  Description: Fastener for securing enclosure halves or actuator mount
+
+Cardboard_Sheet:
+  Name: Corrugated Cardboard Sheet (A4)
+  Description: Low-fidelity prototyping material for Milestone 1
+
+Craft_Knife:
+  Name: Craft Knife & Cutting Mat
+  Description: Tool for cutting cardboard prototypes
+
+Screwdriver_Hex:
+  Name: M3 Hex / Phillips Screwdriver
+  Description: Tool for mechanical assembly

@@ -1,7 +1,9 @@
-# 3D Parametric CAD (SolidCraft)
+# 3D Parametric CAD (Autodesk Fusion)
 
-Store your parametric CAD source files and 3D-printable exports here:
+Students can obtain a free educational license for **[Autodesk Fusion](https://www.autodesk.com/products/fusion-360/overview)** using their **BHT Berlin email address**.
 
-- `haptic_controller.sc` — Parametric source file ([SolidCraft](https://solidcraft.io/), standalone desktop or web, no AI required; `.FCStd` for FreeCAD is also fine)
+Store your CAD source files and 3D-printable exports here:
+
+- `haptic_controller.f3d` — Autodesk Fusion archive source file
 - `exports/haptic_controller.step` — Neutral CAD exchange format
 - `exports/enclosure.stl` (or `.3mf`) — Ready-to-slice mesh for 3D printing

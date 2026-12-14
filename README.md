@@ -29,7 +29,7 @@ Every semester project (individual or groups of **up to 3 students**) must fulfi
 | :--- | :--- | :--- |
 | **Documentation & BOM** | [GitBuilding](https://gitbuilding.io/) | Build step-by-step hardware assembly guides and auto-generate a unified BOM (electronics + 3D prints + M3 fasteners). Publish to **GitHub Pages** or export as a **PDF** (`gitbuilding build-pdf`) for private repos. |
 | **Electronics Schematic** | [KiCad](https://www.kicad.org/) + [KiCanvas](https://kicanvas.org/) | Draw clean `.kicad_sch` wiring schematics (no PCB fabrication required) and inspect them directly in the browser. |
-| **3D Parametric CAD** | [SolidCraft](https://solidcraft.io/) *(or FreeCAD / Fusion 360 Edu)* | Design customized modular enclosures (two hollow halves, M3 screws & threaded inserts), run virtual fit/motion checks, and export `.step` / `.stl` for 3D printing. |
+| **3D Parametric CAD** | [Autodesk Fusion](https://www.autodesk.com/products/fusion-360/overview) *(BHT Edu license)* | Design customized modular enclosures (two hollow halves, M3 screws & threaded inserts), run virtual fit & mechanical motion checks, and export `.step` / `.stl` for 3D printing. |
 | **Microcontroller Code** | **Arduino UNO R4** *(primary)* or **ESP32** | Real-time sensor reading, haptic actuator driving, and serial communication via Arduino IDE or PlatformIO. |
 | **Visual / Interactive Experience** | **Processing**, **p5.js** *(WebSerial)*, or **Unity 3D** | Video game or interactive experience with mechanics, collisions, visuals, and bidirectional communication with the haptic controller. |
 
@@ -40,7 +40,7 @@ Every semester project (individual or groups of **up to 3 students**) must fulfi
 In accordance with the **BHT Berlin AI Guideline** (*Amtliche Mitteilung Nr. 26/2026*, § 9), the use of external AI systems or freemium cloud services is **never mandatory** and carries no grading disadvantage if omitted:
 
 - **Wokwi (Freemium — Community Plan €0/mo):** Optional browser simulator for testing basic Arduino/ESP32 logic and wiring before assembling hardware. Note: free projects are public and Wokwi does not simulate specialized haptic actuators. See [Optional Tools & AI](docs/optional-ai-tools.md).
-- **AI-Assisted Workflows (Optional):** Using BHT-provided AI systems (preferred) or voluntary external AI tools (e.g., SolidCraft MCP with Claude/Codex/Gemini) is documented in [docs/optional-ai-tools.md](docs/optional-ai-tools.md) and **must be transparently declared** in [AI_USAGE.md](AI_USAGE.md).
+- **AI-Assisted Workflows (Optional):** Using BHT-provided AI systems (preferred) or voluntary external AI tools (e.g., Claude, Codex, Gemini) is documented in [docs/optional-ai-tools.md](docs/optional-ai-tools.md) and **must be transparently declared** in [AI_USAGE.md](AI_USAGE.md).
 
 ---
 
@@ -68,9 +68,9 @@ ATiHCI_Haptic_Controller/
 │   ├── 02-electronics.md      # M2: Haptic & Visual Experience, KiCad Schematic & BOM
 │   ├── 03-cad.md              # M3: First Iteration — 3D CAD (Two Hollow Halves), M3 Inserts & Printing
 │   ├── 04-haptic-cues.md      # M4–M5: Haptic Cues, Final Demo & Documentation
-│   └── optional-ai-tools.md   # Optional freemium & AI tools (Wokwi, SolidCraft MCP, etc.)
+│   └── optional-ai-tools.md   # Optional freemium & AI tools (Wokwi, AI guidelines)
 ├── electronics/               # KiCad schematic files (.kicad_pro, .kicad_sch) & lab inventory.md
-├── cad/                       # Parametric 3D CAD source files (.sc / .FCStd / .f3d) + .step / .stl
+├── cad/                       # Autodesk Fusion source files (.f3d) + exported .step / .stl
 ├── firmware/                  # Microcontroller code
 │   ├── arduino_uno_r4/        # Primary starter sketch for Arduino UNO R4
 │   └── esp32/                 # Alternative starter sketch for ESP32

@@ -10,7 +10,7 @@ Official document: [BHT Amtliche Mitteilung Nr. 26/2026 (PDF)](https://www.bht-b
 
 1. **External AI Is Strictly Voluntary (§ 9, § 10):**
    - Prefer BHT-hosted AI systems (e.g., *BHT Standard (offline)*) whenever available.
-   - Using external AI systems (such as Claude, ChatGPT/Codex, Gemini, or SolidCraft MCP with external LLM providers) is **always voluntary**. It is **not required** to complete or pass this project, and opting out causes **zero disadvantage**.
+   - Using external AI systems (such as Claude, ChatGPT/Codex, or Gemini) is **always voluntary**. It is **not required** to complete or pass this project, and opting out causes **zero disadvantage**.
    - If an external AI tool cannot be used anonymously, students may only use it on a voluntary basis with informed, documented, and revocable consent. Never reuse your BHT Campus password on third-party services.
 
 2. **Academic Integrity & Independent Work (§ 5, § 7, § 8):**

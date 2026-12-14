@@ -31,5 +31,5 @@ Follow the milestones in order. GitBuilding automatically aggregates every refer
 
 ## Optional Tools & AI Policy
 
-- See [Optional Tools & AI](optional-ai-tools.md) for voluntary tools (Wokwi freemium simulator, SolidCraft MCP, and AI guidelines).
+- See [Optional Tools & AI](optional-ai-tools.md) for voluntary tools (Wokwi freemium simulator and AI guidelines).
 - All AI usage must comply with **BHT Berlin Amtliche Mitteilung Nr. 26/2026** and be recorded in `AI_USAGE.md` at the repository root.

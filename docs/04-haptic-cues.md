@@ -1,6 +1,6 @@
 # 4. Haptic Cues, Mid-Term & Final Demo
 
-This guide covers completing your **haptic cue library**, preparing the **Mid-Term Presentation (30%)**, and delivering the **Final Project Presentation, Demo & Documentation (30%)**.
+This guide covers completing your **haptic cue library**, preparing the **Mid-Term Demo (30%)**, and delivering the **Final Project Demo & Documentation (30%)**.
 
 - **Design Reference:** Revisit the **[Haptic Cards](https://juanolaya.github.io/Haptic_Cards/index.html)** deck when tuning cutaneous and kinesthetic cues.
 

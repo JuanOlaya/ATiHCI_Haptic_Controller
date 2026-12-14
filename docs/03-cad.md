@@ -1,6 +1,6 @@
 # 3. First Iteration — 3D CAD, Printing & Initial Working Electronics
 
-This milestone delivers your **First Iteration**: a customized, modular **3D-printed enclosure (two hollow halves)** fastened with **M3 screws and threaded inserts**, your **first working electronic features**, and a clear list of the **remaining electronic & haptic features** needed for the Mid-Term Presentation.
+This milestone delivers your **First Iteration**: a customized, modular **3D-printed enclosure (two hollow halves)** fastened with **M3 screws and threaded inserts**, your **first working electronic features**, and a clear list of the **remaining electronic & haptic features** needed for the Mid-Term Demo.
 
 {{BOM}}
 
@@ -28,4 +28,4 @@ This milestone delivers your **First Iteration**: a customized, modular **3D-pri
 - Commit CAD source files (`cad/`), neutral `.step`, and printable `.stl` / `.3mf` files (`cad/exports/`).
 - Demonstrate your first 3D-printed enclosure iteration with M3 screws/inserts fitted.
 - Demonstrate your first working electronic features (at least 1 input & 1 actuator working on Arduino/ESP32).
-- Open GitHub Issues for all remaining electronic & haptic features needed before the Mid-Term Presentation and update `docs/Parts.yaml`.
+- Open GitHub Issues for all remaining electronic & haptic features needed before the Mid-Term Demo and update `docs/Parts.yaml`.

@@ -1,6 +1,9 @@
-# 1. Cardboard Prototype
+# 1. Concept, Related Work & Cardboard Prototype
 
-Before writing code or modeling in 3D, explore the controller's physical affordances, grip ergonomics, and actuator placement using low-fidelity materials.
+Before writing code or modeling in 3D, define your haptic interaction concept (improving **realism** or **accessibility/usability**) and explore physical affordances, grip ergonomics, and actuator placement using low-fidelity materials.
+
+- **Ideation Tool:** Use the **[Haptic Cards](https://juanolaya.github.io/Haptic_Cards/index.html)** deck to select and combine cutaneous and kinesthetic sensations.
+- **Minimum Requirements:** At least **two different kinds of haptic output** and at least **one input**, in a **handheld**, **wearable**, or **grounded** form factor.
 
 {{BOM}}
 
@@ -10,6 +13,7 @@ Before writing code or modeling in 3D, explore the controller's physical afforda
 
 ## Documentation Checklist
 
+- Summarize your concept, target users/scenario, and related work / research gap.
+- List your planned input(s) and ≥ 2 haptic output modalities mapped to interactive mechanics.
 - Add 2–3 photos of your cardboard iterations (place images in `docs/images/`).
-- Describe what changed between Iteration 1 and Iteration 2 based on hand-fit testing.
-- Note approximate dimensions (width, height, diameter, cable exit) to carry into [3. 3D CAD](03-cad.md).
+- Note approximate dimensions (width, height, diameter, cable exit) measured with a [Digital Caliper](Parts.yaml#Digital_Caliper){Qty: 1, Cat: Tool} to carry into [3. First Iteration (3D CAD)](03-cad.md).

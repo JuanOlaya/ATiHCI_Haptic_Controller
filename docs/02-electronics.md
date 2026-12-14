@@ -1,27 +1,37 @@
-# 2. Electronics & KiCad Schematic (No PCB)
+# 2. Haptic and Visual Experience, BOM
 
-This project uses **solderless prototyping modules** (no custom PCB fabrication). We use **KiCad** strictly for its **Schematic Editor (`.kicad_sch`)** so every team member and instructor can review wiring, power rails, and pin assignments cleanly.
+This milestone establishes the **initial Bill of Materials (BOM)**, wires your input(s) and ≥ 2 haptic actuators on a breadboard (no custom PCB), documents the circuit in **KiCad**, and connects **Arduino UNO R4 / ESP32** to your visual/interactive experience (**Processing**, **p5.js**, or **Unity 3D**).
 
 {{BOM}}
 
 ## Core Hardware Components
 
-Choose **Arduino UNO R4** (primary course board) or **ESP32** (alternative for wireless/BLE or higher-frequency haptic loops):
+Check the full list of available lab components and the Group Starter Kit in `electronics/inventory.md`. Adjust quantities below to match your project:
 
-- [Arduino UNO R4](Parts.yaml#Arduino_UNO_R4){Qty: 1, Cat: Electronics} *(primary)* — or swap for [ESP32 DevKit](Parts.yaml#ESP32_DevKit){Qty: 1, Cat: Electronics}
+- [Arduino UNO R4 Minima](Parts.yaml#Arduino_UNO_R4){Qty: 1, Cat: Electronics} *(primary)* — or swap for [ESP32-S3 Pico](Parts.yaml#ESP32_S3_Pico){Qty: 1, Cat: Electronics}
 - [Breadboard (400 tie-points)](Parts.yaml#Breadboard_400){Qty: 1, Cat: Electronics}
 - [Jumper Wire Set](Parts.yaml#Jumper_Wires_Kit){Qty: 1, Cat: Electronics}
 - [USB-C Data Cable](Parts.yaml#USB_C_Data_Cable){Qty: 1, Cat: Electronics}
-- Actuators (adjust quantities to match your design):
-  - [Micro Servo Motor](Parts.yaml#Micro_Servo_SG90){Qty: 1, Cat: Electronics}
-  - [Haptic Vibration Actuator](Parts.yaml#Haptic_Actuator_LRA){Qty: 1, Cat: Electronics}
+- Example Inputs & Actuators (customize in `Parts.yaml` for your design):
+  - [Tactile Push Button 12x12mm](Parts.yaml#Tactile_Push_Button_12mm){Qty: 1, Cat: Electronics}
+  - [Iduino Vibration Motor Module](Parts.yaml#Vibration_Motor_Iduino){Qty: 1, Cat: Electronics}
+  - [MG90S Micro Servo Motor](Parts.yaml#Micro_Servo_MG90S){Qty: 1, Cat: Electronics}
+- Measurement tool: [Digital Multimeter](Parts.yaml#Digital_Multimeter){Qty: 1, Cat: Tool}
 
-> **Power Safety Note:** Never power high-current servos or motors directly from the 3.3 V pin (especially on ESP32). Use an appropriate external 5 V supply with a shared ground (`GND`) whenever driving motors under load.
+> **Power Safety Note:** Never power high-current servos or DC motors directly from the 3.3 V pin (especially on ESP32). Use an appropriate external supply (such as a [4x AA Battery Holder](Parts.yaml#Battery_Holder_4xAA){Qty: 1, Cat: Electronics}) with a shared ground (`GND`) whenever driving motors under load.
 
 ## Reviewing the Schematic in KiCad & KiCanvas
 
 1. Store your KiCad project files inside `electronics/` (`.kicad_pro` and `.kicad_sch`).
 2. Export a readable PDF (`electronics/schematic.pdf`) after major changes.
 3. **Interactive Browser Review (no KiCad install required):** Open [KiCanvas](https://kicanvas.org/) and paste the GitHub URL of your `electronics/haptic_controller.kicad_sch` file to inspect nets and pin labels directly in the browser.
+
+## Connecting Arduino / ESP32 to Processing, p5.js, or Unity
+
+- **Arduino / ESP32 Sketch (`firmware/`):** Read inputs, drive actuators, and exchange serial commands at `115200 baud`.
+- **Visual / Interactive Experience (`software/`):**
+  - `software/processing/` — Processing 2D sketch using `processing.serial.*`.
+  - `software/p5js/` — p5.js 2D web sketch using the **WebSerial API**.
+  - `software/unity/` — Optional Unity 3D project using `System.IO.Ports.SerialPort` or Ardity.
 
 > **Optional Simulation:** If you want to test basic Arduino/ESP32 wiring and code logic in the browser before connecting hardware, see the optional **Wokwi (freemium)** note in [Optional Tools & AI](optional-ai-tools.md).

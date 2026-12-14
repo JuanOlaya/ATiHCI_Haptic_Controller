@@ -1,13 +1,12 @@
-# 4. Firmware, Host Software & Haptic Cues
+# 4. Haptic Cues, Mid-Term & Final Demo
 
-This milestone connects the physical hardware to interactive host software (**Processing** or **p5.js**) and defines the library of haptic cues.
+This guide covers completing your **haptic cue library**, preparing the **Mid-Term Presentation (30%)**, and delivering the **Final Project Presentation, Demo & Documentation (30%)**.
 
-## Firmware (`firmware/`)
+- **Design Reference:** Revisit the **[Haptic Cards](https://juanolaya.github.io/Haptic_Cards/index.html)** deck when tuning cutaneous and kinesthetic cues.
 
-- **Primary:** `firmware/arduino_uno_r4/haptic_controller.ino` — non-blocking serial command parser for **Arduino UNO R4** (`115200 baud`).
-- **Alternative:** `firmware/esp32/haptic_controller_esp32.ino` — compatible sketch for **ESP32** (supports USB Serial and can be extended to BLE/Wi-Fi).
+## Serial Protocol Example (Arduino / ESP32 ↔ Visual Experience)
 
-### Serial Protocol Example
+Both starter sketches (`firmware/arduino_uno_r4/haptic_controller.ino` and `firmware/esp32/haptic_controller_esp32.ino`) use a simple non-blocking `115200 baud` protocol:
 
 | Command | Meaning | Example |
 | :--- | :--- | :--- |
@@ -15,13 +14,23 @@ This milestone connects the physical hardware to interactive host software (**Pr
 | `S,<angle>` | Move servo to angle (`0–180` deg) | `S,90` |
 | `X` | Stop all actuators immediately | `X` |
 
-## Host Software (`software/`)
+## Haptic Cue Library
 
-- **Processing (`software/processing/`):** Desktop visual/interactive sketch communicating over USB Serial (`processing.serial.*`).
-- **p5.js (`software/p5js/`):** Browser-based interface using the **WebSerial API** (works in Chrome/Edge over `localhost` or HTTPS with Arduino UNO R4 and ESP32).
+Document each haptic cue (e.g., *click*, *detent*, *texture*, *impact*, *resistance*, *warning pulse*) with:
+- Triggering interactive/game mechanic
+- Actuator(s) used (cutaneous / kinesthetic)
+- Intensity, frequency, angle, or timing parameters
 
-## Haptic Cue Library & HCI Evaluation
+## Final Project Demo & Documentation Checklist
 
-Document each haptic cue (e.g., *click*, *detent*, *texture*, *warning pulse*), its waveform/timing parameters, and your evaluation protocol in `evaluation/README.md`.
-
-> **Privacy Reminder (BHT AM 26/2026 § 4):** Never commit raw participant names, audio/video recordings, or identifiable survey responses to Git or upload them to any AI tool.
+- **Live Demo (max. 10 minutes):** Present your 3D-printed controller and visual/interactive experience; classmates will test the haptic experience live. Slides are optional.
+- **Required Photos (add to `docs/images/`):**
+  - Photos of the **3D-printed controller while a user is interacting** (focus on their hands).
+  - Photos of the **internal hardware components** and assembly.
+- **Project Summary & Credits:**
+  - Brief description of inputs, ≥ 2 haptic outputs, and mechanics-to-haptics mapping.
+  - Credit **[GLASBOX Makerspace](https://www.bht-berlin.de/)** if you received support or 3D printing collaboration from them.
+- **AI Transparency:** Finalize `AI_USAGE.md` at the repository root in compliance with **BHT Berlin Amtliche Mitteilung Nr. 26/2026**.
+- **Delivery Format (choose one):**
+  - **Public:** Publish this GitBuilding site on **GitHub Pages** (and optionally publish a showcase page on **itch.io**).
+  - **Private (no online publication):** Download the auto-generated **GitBuilding PDF** artifact (`gitbuilding-pdf`) from GitHub Actions — or run `gitbuilding build-pdf` locally — and submit the PDF.

@@ -4,16 +4,19 @@ Welcome to the documentation and Bill of Materials (BOM) for our **Advanced Topi
 
 ## Project Overview
 
-Replace this section with a short description of your haptic controller concept, the target interaction, and the haptic cues it delivers.
+Replace this section with a short description of your haptic controller concept (improving realism or accessibility/usability), the target video game or interactive experience, your input(s), and your ≥ 2 distinct haptic outputs.
+
+- **Ideation Reference:** [Haptic Cards](https://juanolaya.github.io/Haptic_Cards/index.html)
+- **Lab Hardware & Starter Kit:** See `electronics/inventory.md` in the repository.
 
 ## Build & Development Milestones
 
 Follow the milestones in order. GitBuilding automatically aggregates every referenced part into the complete **Bill of Materials**.
 
-1. [1. Cardboard Prototype](01-cardboard.md){step} — Form factor, ergonomics, and low-fidelity interaction sketches.
-2. [2. Electronics & KiCad Schematic](02-electronics.md){step} — Breadboard wiring (no PCB) with Arduino UNO R4 or ESP32 and browser-viewable KiCad schematics.
-3. [3. 3D Parametric CAD (SolidCraft)](03-cad.md){step} — Parametric enclosure modeling and 3D printing.
-4. [4. Firmware, Processing / p5.js & Haptic Cues](04-haptic-cues.md){step} — Microcontroller code, host software, and cue evaluation.
+1. [1. Concept & Cardboard Prototype](01-cardboard.md){step} — Form factor, ergonomics, Haptic Cards ideation, and cardboard prototype.
+2. [2. Haptic & Visual Experience, BOM](02-electronics.md){step} — Initial BOM, breadboard wiring (no PCB) with Arduino UNO R4 / ESP32, KiCad schematic (KiCanvas), and Processing / p5.js / Unity connection.
+3. [3. First Iteration — 3D CAD & Printing](03-cad.md){step} — Modular enclosure (two hollow halves, M3 screws & threaded inserts), virtual fit/motion check, Slicer preview, first 3D print, and first working electronic features.
+4. [4. Haptic Cues, Mid-Term & Final Demo](04-haptic-cues.md){step} — Haptic cue library, Mid-Term & Final live demo, photos, GLASBOX credit, and final GitHub Pages / itch.io or GitBuilding PDF delivery.
 
 ---
 

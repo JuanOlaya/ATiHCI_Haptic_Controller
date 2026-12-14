@@ -1,56 +1,141 @@
 Arduino_UNO_R4:
-  Name: Arduino UNO R4 (Minima or WiFi)
+  Name: Arduino UNO R4 Minima
   Description: Primary 32-bit microcontroller board (Renesas RA4M1, USB-C, 5V logic, onboard DAC)
   Specs:
     Voltage: 5 V
     Interface: USB-C
   Suppliers:
-    Arduino Store:
-      PartNo: ABX00080
-      Link: https://store.arduino.cc/products/uno-r4-minima
+    Reichelt:
+      PartNo: ARDUINO-UNO-R4-MINIMA
+      Link: https://www.reichelt.de/de/de/shop/produkt/arduino_uno_rev4_minima_ra4m1-353160
 
-ESP32_DevKit:
-  Name: ESP32 Development Board (Alternative)
-  Description: Optional Wi-Fi/BLE dual-core 3.3V microcontroller board (Arduino IDE compatible)
+ESP32_S3_Pico:
+  Name: Waveshare ESP32-S3 Pico Dev Board (Alternative)
+  Description: Compact dual-core 3.3V microcontroller board (240 MHz, 16MB Flash, Wi-Fi/BLE, headers)
   Specs:
     Voltage: 3.3 V
     Wireless: Wi-Fi + BLE
   Suppliers:
-    Espressif Reference:
-      PartNo: ESP32-DevKitC
-      Link: https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-devkitc.html
+    BerryBase:
+      PartNo: ESP32-S3-PICO
+      Link: https://www.berrybase.de/waveshare-esp32-s3-pico-dev-board-2-4-ghz-dual-core-prozessor-240-mhz-16mb-flash-mit-header
 
-Micro_Servo_SG90:
-  Name: Micro Servo Motor (e.g., SG90 / MG90S)
-  Description: Rotary actuator for force/position haptic feedback
+Micro_Servo_MG90S:
+  Name: MG90S Micro Servo Motor
+  Description: Metal-gear micro servo actuator for force/position haptic feedback
   Specs:
     Voltage: 4.8–6 V
+  Suppliers:
+    Roboter-Bausatz:
+      PartNo: MG90S
+      Link: https://www.roboter-bausatz.de/p/mg90s-micro-servo-motor
 
-Haptic_Actuator_LRA:
-  Name: Haptic Vibration Actuator (ERM or LRA + Driver)
-  Description: Tactile actuator (e.g., coin vibration motor or LRA with DRV2605L breakout)
+Vibration_Motor_Iduino:
+  Name: Iduino Vibration Motor Module (TC-9520268)
+  Description: Compact Arduino-compatible vibration motor module for cutaneous haptic feedback
+  Specs:
+    Voltage: 5 V
+  Suppliers:
+    Conrad:
+      PartNo: "2380067"
+      Link: https://www.conrad.de/de/p/iduino-tc-9520268-n-a-vibrationsmotor-1-st-passend-fuer-entwicklungskits-arduino-2380067.html
+
+N20_Gear_Motor_Encoder:
+  Name: Waveshare N20 DC Gear Motor with Hall Encoder
+  Description: Full-metal gear DC motor (200 RPM, 1:150, 12V) with integrated Hall encoder
+  Specs:
+    Voltage: 12 V
+    Speed: 200 RPM
+  Suppliers:
+    BerryBase:
+      PartNo: N20-HALL-200RPM
+      Link: https://www.berrybase.de/waveshare-n20-dc-getriebemotor-hall-encoder-vollmetallgetriebe-200-u-min-1-150-6-pin-12v
+
+Motor_Driver_TB6612FNG:
+  Name: TB6612FNG Dual Motor Driver
+  Description: Dual H-bridge DC/stepper motor driver breakout
+  Suppliers:
+    BerryBase:
+      PartNo: POLOLU-TB6612FNG
+      Link: https://www.berrybase.de/pololu-tb6612fng-dualer-motortreiber
+
+MOSFET_Driver_Adafruit:
+  Name: Adafruit MOSFET Driver Breakout (AO3406 + 1N4007)
+  Description: High-current low-side MOSFET driver with flyback diode (3–30V)
+  Suppliers:
+    BerryBase:
+      PartNo: ADA-CQA240327P
+      Link: https://www.berrybase.de/adafruit-cqa240327p-mosfet-driver-jst-ph-2mm-ao3406-mosfet-1n4007-diode-3-30v
+
+Rotary_Encoder_KY040:
+  Name: Joy-it COM-KY040RE Rotary Encoder
+  Description: Unlimited-rotation rotary encoder with push button
+  Suppliers:
+    Conrad:
+      PartNo: "1695709"
+      Link: https://www.conrad.de/de/p/joy-it-com-ky040re-sensorkit-1-st-1695709.html
+
+IMU_BNO055:
+  Name: Adafruit BNO055 9-DOF IMU (STEMMA QT)
+  Description: Absolute orientation 9-DOF accelerometer/gyroscope/magnetometer breakout
+  Suppliers:
+    BerryBase:
+      PartNo: ADA-BNO055
+      Link: https://www.berrybase.de/adafruit-stemma-qt-qwiic-9-dof-absolute-orientation-imu-fusion-breakout-bno055
+
+Force_Sensor_FSR402:
+  Name: Seeed Grove Round Pressure Sensor (FSR402)
+  Description: Round force-sensitive resistor for grip/pressure input
+  Suppliers:
+    BerryBase:
+      PartNo: GROVE-FSR402
+      Link: https://www.berrybase.de/seeed-grove-runder-druck-sensor-fsr402
+
+Tactile_Push_Button_12mm:
+  Name: Tactile Push Button 12x12mm (H=7.3mm) + Cap
+  Description: Through-hole momentary push button with 13mm round cap
+  Suppliers:
+    BerryBase:
+      PartNo: KHT1212PV73
+      Link: https://www.berrybase.de/kurzhubtaster-printmontage-vertikale-montage-12x12mm-h-7-30mm
 
 Breadboard_400:
   Name: Half-Size Solderless Breadboard (400 tie-points)
   Description: Solderless prototyping board (no custom PCB required)
 
 Jumper_Wires_Kit:
-  Name: Male-to-Male & Male-to-Female Jumper Wire Set
+  Name: 40-pin DuPont Jumper Wire Set (F-F, M-M, F-M, 20cm)
   Description: Assorted prototyping hookup wires
+  Suppliers:
+    BerryBase:
+      PartNo: JUMPER-40PIN-20CM
+      Link: https://www.berrybase.de/40pin-jumper-dupont-kabel-set-je-1x-f-f-m-m-f-m-20cm
 
 USB_C_Data_Cable:
   Name: USB-C Data Cable
   Description: Data-capable USB-C cable for programming and Serial/WebSerial communication
 
+Battery_Holder_4xAA:
+  Name: 4x AA Battery Holder (6V, with Switch)
+  Description: External 6V battery pack for powering motors/actuators safely
+  Suppliers:
+    Roboter-Bausatz:
+      PartNo: BAT-4XAA-SW
+      Link: https://www.roboter-bausatz.de/p/batteriehalter-fuer-4x-aa-batterien-6v-mit-an-aus-schalter
+
 Controller_Shell_3D:
-  Name: 3D-Printed Haptic Controller Enclosure
-  Description: Parametric shell designed in SolidCraft (see cad/ directory)
+  Name: 3D-Printed Haptic Controller Enclosure (Two Hollow Halves)
+  Description: Customized modular parametric shell (see cad/ directory)
   Specs:
     Material: PLA (0.2 mm layer height)
 
 M3_Screw_10mm:
   Name: M3 x 10 mm Machine Screw
-  Description: Fastener for securing enclosure halves or actuator mount
+  Description: Fastener for joining the two hollow enclosure halves and mounting actuators
+
+M3_Threaded_Insert:
+  Name: M3 Heat-Set Brass Threaded Insert
+  Description: Brass threaded insert pressed into 3D-printed bosses for reusable M3 fastening
 
 Cardboard_Sheet:
   Name: Corrugated Cardboard Sheet (A4)
@@ -59,6 +144,22 @@ Cardboard_Sheet:
 Craft_Knife:
   Name: Craft Knife & Cutting Mat
   Description: Tool for cutting cardboard prototypes
+
+Digital_Caliper:
+  Name: Digital Caliper (Messschieber)
+  Description: Precision caliper for measuring physical electronic components before 3D CAD
+  Suppliers:
+    Conrad:
+      PartNo: "2731848"
+      Link: https://www.conrad.de/de/p/kwb-090690-digitaler-messschieber-2731848.html
+
+Digital_Multimeter:
+  Name: Digital Multimeter
+  Description: Tool for checking continuity, supply voltage, and wiring
+  Suppliers:
+    Conrad:
+      PartNo: "2745591"
+      Link: https://www.conrad.de/de/p/brilliant-tools-bt122900-hand-multimeter-digital-loz-2745591.html
 
 Screwdriver_Hex:
   Name: M3 Hex / Phillips Screwdriver

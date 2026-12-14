@@ -2,7 +2,9 @@
 
 Template repository for semester projects in **Advanced Topics in HCI** at the **Berliner Hochschule für Technik (BHT)**.
 
-This repository provides a clean, open-source structure to manage a complete physical computing and haptics project — from cardboard prototyping and electronics schematics to 3D CAD, firmware, interactive host software, Bill of Materials (BOM), and HCI evaluation — **without requiring any paid software or external AI tools**.
+Build a customized, modular (two hollow halves), 3D-printed haptic controller for a video game or interactive experience — improving realism or accessibility/usability — with **at least two different kinds of haptic output** and **at least one input**, **without requiring any paid software or external AI tools**.
+
+> **Design Resource:** Use the interactive **[Haptic Cards](https://juanolaya.github.io/Haptic_Cards/index.html)** deck to brainstorm haptic sensations, actuator choices, and interaction mappings.
 
 ---
 
@@ -10,11 +12,11 @@ This repository provides a clean, open-source structure to manage a complete phy
 
 | Area | Tool | Purpose |
 | :--- | :--- | :--- |
-| **Documentation & BOM** | [GitBuilding](https://gitbuilding.io/) | Build step-by-step hardware assembly guides and auto-generate a unified BOM (electronics + 3D prints + fasteners) published to GitHub Pages. |
+| **Documentation & BOM** | [GitBuilding](https://gitbuilding.io/) | Build step-by-step hardware assembly guides and auto-generate a unified BOM (electronics + 3D prints + M3 fasteners). Publish to **GitHub Pages** or export as a **PDF** (`gitbuilding build-pdf`) for private repos. |
 | **Electronics Schematic** | [KiCad](https://www.kicad.org/) + [KiCanvas](https://kicanvas.org/) | Draw clean `.kicad_sch` wiring schematics (no PCB fabrication required) and inspect them directly in the browser. |
-| **3D Parametric CAD** | [SolidCraft](https://solidcraft.io/) *(or FreeCAD / Blender)* | Design parametric enclosures and mechanical parts (`.sc`, exported to `.step` / `.stl` for 3D printing). Runs standalone on desktop or web with no AI account required. |
-| **Microcontroller Firmware** | **Arduino UNO R4** *(primary)* or **ESP32** | Real-time haptic control loops, actuator driving, and sensor reading via Arduino IDE or PlatformIO. |
-| **Host / Interactive Software** | **Processing** or **p5.js** *(WebSerial)* | Visual/interactive experiments, parameter tuning, and haptic cue authoring connected to the microcontroller. |
+| **3D Parametric CAD** | [SolidCraft](https://solidcraft.io/) *(or FreeCAD / Fusion 360 Edu)* | Design customized modular enclosures (two hollow halves, M3 screws & threaded inserts), run virtual fit/motion checks, and export `.step` / `.stl` for 3D printing. |
+| **Microcontroller Code** | **Arduino UNO R4** *(primary)* or **ESP32** | Real-time sensor reading, haptic actuator driving, and serial communication via Arduino IDE or PlatformIO. |
+| **Visual / Interactive Experience** | **Processing**, **p5.js** *(WebSerial)*, or **Unity 3D** | Video game or interactive experience with mechanics, collisions, visuals, and bidirectional communication with the haptic controller. |
 
 ---
 
@@ -22,8 +24,18 @@ This repository provides a clean, open-source structure to manage a complete phy
 
 In accordance with the **BHT Berlin AI Guideline** (*Amtliche Mitteilung Nr. 26/2026*, § 9), the use of external AI systems or freemium cloud services is **never mandatory** and carries no grading disadvantage if omitted:
 
-- **Wokwi (Freemium — Community Plan €0/mo):** Optional browser simulator for testing Arduino/ESP32 logic and wiring before assembling hardware. Note: free projects are public and Wokwi does not simulate specialized haptic actuators. See [Optional Tools & AI](docs/optional-ai-tools.md).
+- **Wokwi (Freemium — Community Plan €0/mo):** Optional browser simulator for testing basic Arduino/ESP32 logic and wiring before assembling hardware. Note: free projects are public and Wokwi does not simulate specialized haptic actuators. See [Optional Tools & AI](docs/optional-ai-tools.md).
 - **AI-Assisted Workflows (Optional):** Using BHT-provided AI systems (preferred) or voluntary external AI tools (e.g., SolidCraft MCP with Claude/Codex/Gemini) is documented in [docs/optional-ai-tools.md](docs/optional-ai-tools.md) and **must be transparently declared** in [AI_USAGE.md](AI_USAGE.md).
+
+---
+
+## Semester Milestones
+
+1. **M1: Concept, Related Work & Cardboard Prototype** — Concept (realism or accessibility), [Haptic Cards](https://juanolaya.github.io/Haptic_Cards/index.html), ≥ 2 haptic outputs + ≥ 1 input, cardboard prototype (`docs/01-cardboard.md`).
+2. **M2: Haptic and Visual Experience, BOM** — Initial BOM (`docs/Parts.yaml`), breadboard wiring, KiCad schematic, Arduino/ESP32 sketch, Processing / p5.js / Unity prototype & Serial/WebSerial connection (`docs/02-electronics.md`).
+3. **M3: First Iteration** — Two hollow halves CAD with M3 screws & threaded inserts, virtual fit/motion check, Slicer preview & first 3D print, first working electronic features, and list of remaining features (`docs/03-cad.md`).
+4. **M4: Haptic Cues & Mid-Term Presentation (30%)** — Remaining electronics integrated inside the 3D-printed enclosure, tuned haptic cues, and working mid-term demo.
+5. **M5: Final Project Presentation, Demo & Documentation (30%)** — Final 3D print & assembly, 10-minute live demo for peer testing, GitBuilding docs + unified BOM (published to GitHub Pages + optional itch.io, **or** exported as a GitBuilding PDF for private repos), GLASBOX credit if applicable, and `AI_USAGE.md` (`docs/04-haptic-cues.md`).
 
 ---
 
@@ -31,28 +43,30 @@ In accordance with the **BHT Berlin AI Guideline** (*Amtliche Mitteilung Nr. 26/
 
 ```text
 ATiHCI_Haptic_Controller/
-├── README.md                  # Project overview and quickstart
+├── README.md                  # Project overview, milestones, and quickstart
 ├── AI_USAGE.md                # Mandatory AI transparency & declaration template (BHT AM 26/2026)
-├── docs/                      # GitBuilding documentation source (published to GitHub Pages)
+├── docs/                      # GitBuilding documentation source (GitHub Pages + PDF export)
 │   ├── buildconf.yaml         # GitBuilding site & BOM configuration
 │   ├── index.md               # Documentation home & full project BOM entry point
-│   ├── Parts.yaml             # Central BOM parts library (microcontrollers, actuators, 3D parts)
-│   ├── 01-cardboard.md        # Milestone 1: Cardboard prototype & form exploration
-│   ├── 02-electronics.md      # Milestone 2: Wiring, KiCad schematic & KiCanvas viewer
-│   ├── 03-cad.md              # Milestone 3: 3D parametric modeling & 3D printing
-│   ├── 04-haptic-cues.md      # Milestone 4: Firmware, Processing/p5.js & haptic cues
+│   ├── Parts.yaml             # Central BOM parts library (lab components, 3D parts, M3 fasteners)
+│   ├── 01-cardboard.md        # M1: Concept, Haptic Cards & Cardboard Prototype
+│   ├── 02-electronics.md      # M2: Haptic & Visual Experience, KiCad Schematic & BOM
+│   ├── 03-cad.md              # M3: First Iteration — 3D CAD (Two Hollow Halves), M3 Inserts & Printing
+│   ├── 04-haptic-cues.md      # M4–M5: Haptic Cues, Final Demo & Documentation
 │   └── optional-ai-tools.md   # Optional freemium & AI tools (Wokwi, SolidCraft MCP, etc.)
-├── electronics/               # KiCad schematic files (.kicad_pro, .kicad_sch) & exported PDF/BOM
-├── cad/                       # SolidCraft source files (.sc) + exported .step / .stl
+├── electronics/               # KiCad schematic files (.kicad_pro, .kicad_sch) & lab inventory.md
+├── cad/                       # Parametric 3D CAD source files (.sc / .FCStd / .f3d) + .step / .stl
 ├── firmware/                  # Microcontroller code
 │   ├── arduino_uno_r4/        # Primary starter sketch for Arduino UNO R4
 │   └── esp32/                 # Alternative starter sketch for ESP32
-├── software/                  # Host software
+├── software/                  # Visual / interactive experience
 │   ├── processing/            # Processing sketch (Serial communication)
-│   └── p5js/                  # p5.js web app (WebSerial API)
-├── evaluation/                # HCI study protocol & anonymized analysis scripts (NO personal data!)
-└── .github/workflows/
-    └── docs.yml               # GitHub Actions: builds GitBuilding docs & deploys to GitHub Pages
+│   ├── p5js/                  # p5.js web app (WebSerial API)
+│   └── unity/                 # Optional Unity 3D project (Serial communication)
+└── .github/
+    ├── ISSUE_TEMPLATE/        # GitHub issue templates (task, bug, iteration)
+    └── workflows/
+        └── docs.yml           # GitHub Actions: builds GitBuilding HTML (Pages) & PDF artifact
 ```
 
 ---
@@ -67,14 +81,14 @@ gitbuilding serve
 ```
 Then open `http://localhost:6178` in your browser.
 
-### 2. Publish to GitHub Pages
-1. Create your repository from this template on GitHub.
-2. Go to **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
-3. Push to `main`: `.github/workflows/docs.yml` will automatically build the GitBuilding site and BOM and publish it to GitHub Pages.
+### 2. Publish Online (GitHub Pages) or Export Private PDF
+- **Public repository (GitHub Pages):** Go to **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**. Every push to `main` publishes the GitBuilding site & BOM automatically.
+- **Private repository (PDF submission):** Every push to `main` (or manual run via **Actions → Build and Deploy GitBuilding Docs → Run workflow**) automatically builds a `gitbuilding-pdf` artifact you can download and submit without publishing online.
 
 ### 3. Document Your Project
 - Update team names and project metadata in `docs/buildconf.yaml` and `docs/index.md`.
-- Add all physical components (electronics, actuators, screws, 3D-printed parts) to `docs/Parts.yaml` and reference them in your step-by-step guides.
+- Check the available lab components and Group Starter Kit in [electronics/inventory.md](electronics/inventory.md).
+- Add all physical components (electronics, actuators, M3 screws & inserts, 3D-printed parts) to `docs/Parts.yaml` and reference them in your step-by-step guides.
 - Keep `AI_USAGE.md` updated throughout the semester.
 
 ---

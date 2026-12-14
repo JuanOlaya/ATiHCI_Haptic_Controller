@@ -131,11 +131,19 @@ Controller_Shell_3D:
 
 M3_Screw_10mm:
   Name: M3 x 10 mm Machine Screw
-  Description: Fastener for joining the two hollow enclosure halves and mounting actuators
+  Description: Primary fastener for joining the two hollow enclosure halves and mounting internal components (M2 or M4 can also be used where needed)
 
 M3_Threaded_Insert:
   Name: M3 Heat-Set Brass Threaded Insert
-  Description: Brass threaded insert pressed into 3D-printed bosses for reusable M3 fastening
+  Description: Primary brass threaded insert pressed into 3D-printed bosses for reusable fastening (M2 or M4 inserts can also be used as needed)
+
+M2_Screw_And_Insert:
+  Name: M2 Machine Screw & Heat-Set Threaded Insert (Optional)
+  Description: Smaller fastener pair for compact modules or sensors with M2 mounting holes
+
+M4_Screw_And_Insert:
+  Name: M4 Machine Screw & Heat-Set Threaded Insert (Optional)
+  Description: Heavy-duty fastener pair for high-load actuators or grounded mounts
 
 Cardboard_Sheet:
   Name: Corrugated Cardboard Sheet (A4)

@@ -7,13 +7,13 @@ This milestone delivers your **First Iteration**: a customized, modular **3D-pri
 ## Mechanical & 3D-Printed Parts
 
 - Print the [3D-Printed Haptic Controller Enclosure](Parts.yaml#Controller_Shell_3D){Qty: 1, Cat: PrintedPart} (two hollow halves) from `cad/exports/enclosure.stl`.
-- Fasten the enclosure halves and internal mounts with [M3 x 10 mm Screws](Parts.yaml#M3_Screw_10mm){Qty: 4, Cat: Fastener} and [M3 Heat-Set Brass Threaded Inserts](Parts.yaml#M3_Threaded_Insert){Qty: 4, Cat: Fastener} using a [Screwdriver](Parts.yaml#Screwdriver_Hex){Qty: 1, Cat: Tool}.
+- **All internal components** (including vibration motors, servos, sensors, and microcontroller boards) as well as the two enclosure halves must be securely fastened with **screws and heat-set threaded inserts** — most components use [M3 x 10 mm Screws](Parts.yaml#M3_Screw_10mm){Qty: 4, Cat: Fastener} and [M3 Heat-Set Brass Threaded Inserts](Parts.yaml#M3_Threaded_Insert){Qty: 4, Cat: Fastener}, while **M2** or **M4** screws and inserts can also be used when required by a component's mounting holes. Assemble with a [Screwdriver](Parts.yaml#Screwdriver_Hex){Qty: 1, Cat: Tool}.
 
 ## Recommended CAD & Verification Workflow (Autodesk Fusion)
 
 1. **Parametric Modeling in Autodesk Fusion:**
    - **[Autodesk Fusion](https://www.autodesk.com/products/fusion-360/overview):** Free educational license available using your **BHT Berlin email address**.
-   - Design two hollow halves (**Shell** / **Split Body**) with internal mounts and bosses sized for **M3 threaded inserts** and screws.
+   - Design two hollow halves (**Shell** / **Split Body**) with internal mounts and bosses sized for **screws and threaded inserts** (primarily **M3**, plus **M2** or **M4** as needed) so every internal component (vibration motors, servos, sensors, boards) is rigidly secured — avoid loose tape or hot glue.
 2. **Virtual Fit & Mechanical Motion Check (before printing):**
    - Import `.step` models of your physical electronics (Arduino/ESP32, MG90S servo, buttons, encoders, battery pack) into your Fusion assembly.
    - Use **Section Analysis** and **Interference Check** to verify clearances (`+0.3` to `+0.4 mm` for FDM PLA) and cable routing.

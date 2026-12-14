@@ -15,7 +15,7 @@ Replace this section with a short description of your haptic controller concept 
 - **Haptic Output & Input:** **Minimum two different kinds of haptic output** and **at least one input**.
 - **Interaction Mapping:** Map interactive / game mechanics to distinct haptic cues.
 - **Electronics & Software:** **Arduino** (or ESP32 / Raspberry Pi) + **Processing** / **p5.js** (2D) or **Unity 3D**.
-- **Physical Enclosure:** **Customized, modular (two hollow halves), and 3D printed** — handheld, wearable (compact), or grounded.
+- **Physical Enclosure & Mounting:** **Customized, modular (two hollow halves), and 3D printed** — handheld, wearable (compact), or grounded. All internal components (such as vibration motors, servos, sensors, and boards) and the enclosure halves must be fastened with **screws and threaded inserts** (mostly **M3**, or **M2** / **M4** as needed).
 - **Team Size:** Individual or up to **3 students** per group.
 
 ## Build & Development Milestones

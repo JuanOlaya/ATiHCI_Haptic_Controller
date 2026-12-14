@@ -10,6 +10,19 @@ Build a customized, modular (two hollow halves), 3D-printed haptic controller fo
 
 ---
 
+## Project Requirements
+
+Every semester project (individual or groups of **up to 3 students**) must fulfill the following requirements:
+
+- **Goal:** Build a customized haptic controller or device for a **video game or interactive experience** that improves **realism** or **usability / accessibility** (including for people with disabilities).
+- **Haptic Output & Input:** Include **at least two different kinds of haptic output** (cutaneous and/or kinesthetic) and **at least one input**.
+- **Interaction Mapping:** Explicitly **map interactive / game mechanics to haptic feedback** (distinct haptic cues).
+- **Microcontroller:** **Arduino** (UNO R4 primary), alternatively **ESP32** or **Raspberry Pi**.
+- **Visual / Interactive Experience:** **Processing** or **p5.js** (2D), alternatively **Unity 3D**.
+- **3D-Printed Enclosure:** **Customized, modular (two hollow halves), and 3D printed** (fastened with M3 screws & threaded inserts) as either a **handheld / wearable** (compact) or **grounded** haptic device.
+
+---
+
 ## Core Toolchain (100% Free & Open Source)
 
 | Area | Tool | Purpose |

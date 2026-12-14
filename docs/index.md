@@ -9,6 +9,15 @@ Replace this section with a short description of your haptic controller concept 
 - **Ideation Reference:** [Haptic Cards](https://juanolaya.github.io/Haptic_Cards/index.html)
 - **Lab Hardware & Starter Kit:** See `electronics/inventory.md` in the repository.
 
+## Project Requirements
+
+- **Goal:** Improve **realism** or **usability / accessibility** (including for people with disabilities) in a video game or interactive experience.
+- **Haptic Output & Input:** **Minimum two different kinds of haptic output** and **at least one input**.
+- **Interaction Mapping:** Map interactive / game mechanics to distinct haptic cues.
+- **Electronics & Software:** **Arduino** (or ESP32 / Raspberry Pi) + **Processing** / **p5.js** (2D) or **Unity 3D**.
+- **Physical Enclosure:** **Customized, modular (two hollow halves), and 3D printed** — handheld, wearable (compact), or grounded.
+- **Team Size:** Individual or up to **3 students** per group.
+
 ## Build & Development Milestones
 
 Follow the milestones in order. GitBuilding automatically aggregates every referenced part into the complete **Bill of Materials**.

@@ -4,6 +4,8 @@ This milestone establishes the **initial Bill of Materials (BOM)**, wires your i
 
 {{BOM}}
 
+![Haptic feedback actuators overview](images/haptic-feedback-actuators.jpg)
+
 ## Core Hardware Components
 
 Check the full list of available lab components and the Group Starter Kit in `electronics/inventory.md`. Adjust quantities below to match your project:

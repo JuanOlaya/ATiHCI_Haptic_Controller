@@ -6,6 +6,8 @@ Build a customized, modular (two hollow halves), 3D-printed haptic controller fo
 
 > **Design Resource:** Use the interactive **[Haptic Cards](https://juanolaya.github.io/Haptic_Cards/index.html)** deck to brainstorm haptic sensations, actuator choices, and interaction mappings.
 
+![Haptic feedback actuators overview](docs/images/haptic-feedback-actuators.jpg)
+
 ---
 
 ## Core Toolchain (100% Free & Open Source)

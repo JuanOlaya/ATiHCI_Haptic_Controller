@@ -19,7 +19,7 @@ Every semester project (individual or groups of **up to 3 students**) must fulfi
 - **Interaction Mapping:** Explicitly **map interactive / game mechanics to haptic feedback** (distinct haptic cues).
 - **Microcontroller:** **Arduino** (UNO R4 primary), alternatively **ESP32** or **Raspberry Pi**.
 - **Visual / Interactive Experience:** **Processing** or **p5.js** (2D), alternatively **Unity 3D**.
-- **3D-Printed Enclosure & Mounting:** **Customized, modular (two hollow halves), and 3D printed** as either a **handheld / wearable** (compact) or **grounded** haptic device. All internal components (such as vibration motors, servos, sensors, and boards) and the enclosure halves must be securely fastened with **screws and threaded inserts** — primarily **M3**, with **M2** or **M4** where required by the component.
+- **3D-Printed Enclosure & Mounting:** **Customized, modular (two hollow halves), and 3D printed** as either a **handheld / wearable** (compact) or **grounded** haptic device. All internal components (such as vibration motors, servos, sensors, and boards) and the enclosure halves must be securely fastened with **screws and threaded inserts** (**M3 is the standard**; **M2** or **M4** may also be used when required by a component).
 
 ---
 

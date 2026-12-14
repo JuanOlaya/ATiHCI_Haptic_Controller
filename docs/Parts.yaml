@@ -130,12 +130,12 @@ Controller_Shell_3D:
     Material: PLA (0.2 mm layer height)
 
 M3_Screw_10mm:
-  Name: M3 x 10 mm Machine Screw
-  Description: Primary fastener for joining the two hollow enclosure halves and mounting internal components (M2 or M4 can also be used where needed)
+  Name: M3 x 10 mm Machine Screw (Standard)
+  Description: Standard fastener for joining the two hollow enclosure halves and mounting internal components (M2 or M4 may also be used where needed)
 
 M3_Threaded_Insert:
-  Name: M3 Heat-Set Brass Threaded Insert
-  Description: Primary brass threaded insert pressed into 3D-printed bosses for reusable fastening (M2 or M4 inserts can also be used as needed)
+  Name: M3 Heat-Set Brass Threaded Insert (Standard)
+  Description: Standard brass threaded insert pressed into 3D-printed bosses for reusable fastening (M2 or M4 inserts may also be used as needed)
 
 M2_Screw_And_Insert:
   Name: M2 Machine Screw & Heat-Set Threaded Insert (Optional)

@@ -4,7 +4,7 @@ Welcome to the documentation and Bill of Materials (BOM) for our **Advanced Topi
 
 ## Project Overview
 
-Replace this section with a short description of your haptic controller concept (improving realism or accessibility/usability), the target video game or interactive experience, your input(s), and your ≥ 2 distinct haptic outputs.
+Replace this section with a short description of your haptic controller concept (improving realism or accessibility/usability), the target video game or interactive experience, your inputs, and at least two different kinds of haptic output.
 
 - **Ideation Reference:** [Haptic Cards](https://juanolaya.github.io/Haptic_Cards/index.html)
 - **Lab Hardware & Starter Kit:** See `electronics/inventory.md` in the repository.

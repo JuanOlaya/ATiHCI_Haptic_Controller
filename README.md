@@ -46,7 +46,7 @@ In accordance with the **BHT Berlin AI Guideline** (*Amtliche Mitteilung Nr. 26/
 
 ## Semester Milestones
 
-1. **[M1: Concept Prototype](../../milestone/1)** — Concept (realism or accessibility), related work, [Haptic Cards](https://juanolaya.github.io/Haptic_Cards/index.html), ≥ 2 haptic outputs + ≥ 1 input, low-fidelity cardboard prototype ([`docs/01-cardboard.md`](docs/01-cardboard.md)).
+1. **[M1: Concept Prototype](../../milestone/1)** — Concept (realism or accessibility), related work, [Haptic Cards](https://juanolaya.github.io/Haptic_Cards/index.html), at least two haptic outputs and one input, and a low-fidelity cardboard prototype ([`docs/01-cardboard.md`](docs/01-cardboard.md)).
 2. **[M2: Haptic and Visual Experience, BOM](../../milestone/2)** — Initial BOM ([`docs/Parts.yaml`](docs/Parts.yaml)), breadboard wiring, KiCad schematic, Arduino/ESP32 sketch, Processing / p5.js / Unity prototype & Serial/WebSerial connection ([`docs/02-electronics.md`](docs/02-electronics.md)).
 3. **[M3: First Iteration](../../milestone/3)** — Two hollow halves CAD in Autodesk Fusion with M3 screws & threaded inserts, virtual fit/motion check, Slicer preview & first 3D print, first working electronic features, and list of remaining features ([`docs/03-cad.md`](docs/03-cad.md)).
 4. **[M4: Haptic Cues & Mid-Term Demo (30%)](../../milestone/4)** — Remaining electronics integrated inside the 3D-printed enclosure, tuned haptic cues, and working mid-term demo.

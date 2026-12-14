@@ -1,6 +1,6 @@
 # 2. Haptic and Visual Experience, BOM
 
-This milestone establishes the **initial Bill of Materials (BOM)**, wires your input(s) and ≥ 2 haptic actuators on a breadboard (no custom PCB), documents the circuit in **KiCad**, and connects **Arduino UNO R4 / ESP32** to your visual/interactive experience (**Processing**, **p5.js**, or **Unity 3D**).
+This milestone establishes the **initial Bill of Materials (BOM)**, wires your input(s) and at least two haptic actuators on a breadboard (no custom PCB), documents the circuit in **KiCad**, and connects **Arduino UNO R4 / ESP32** to your visual/interactive experience (**Processing**, **p5.js**, or **Unity 3D**).
 
 {{BOM}}
 

@@ -14,6 +14,6 @@ Before writing code or modeling in 3D, define your haptic interaction concept (i
 ## Documentation Checklist
 
 - Summarize your concept, target users/scenario, and related work / research gap.
-- List your planned input(s) and ≥ 2 haptic output modalities mapped to interactive mechanics.
+- List your planned input(s) and at least two haptic output modalities mapped to interactive mechanics.
 - Add 2–3 photos of your cardboard iterations (place images in `docs/images/`).
 - Note approximate dimensions (width, height, diameter, cable exit) measured with a [Digital Caliper](Parts.yaml#Digital_Caliper){Qty: 1, Cat: Tool} to carry into [3. First Iteration (3D CAD)](03-cad.md).

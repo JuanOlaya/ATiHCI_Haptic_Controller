@@ -28,7 +28,7 @@ Document each haptic cue (e.g., *click*, *detent*, *texture*, *impact*, *resista
   - Photos of the **3D-printed controller while a user is interacting** (focus on their hands).
   - Photos of the **internal hardware components** and assembly.
 - **Project Summary & Credits:**
-  - Brief description of inputs, ≥ 2 haptic outputs, and mechanics-to-haptics mapping.
+  - Brief description of inputs, at least two haptic outputs, and mechanics-to-haptics mapping.
   - Credit **[GLASBOX Makerspace](https://www.bht-berlin.de/)** if you received support or 3D printing collaboration from them.
 - **AI Transparency:** Finalize `AI_USAGE.md` at the repository root in compliance with **BHT Berlin Amtliche Mitteilung Nr. 26/2026**.
 - **Delivery Format (choose one):**

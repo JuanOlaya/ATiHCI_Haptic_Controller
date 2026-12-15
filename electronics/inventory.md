@@ -17,8 +17,19 @@ Each team receives (or shares in the lab) the following starter components:
 | **Per group** | **Vibration Motor Module** | Starter cutaneous haptic actuator |
 | **Per group / shared** | **Digital Caliper (*Messschieber*)** | Measuring real components before 3D CAD |
 | **Per group / shared** | **Digital Multimeter** | Continuity, voltage, and power checks |
-| **Optional / shared** | **Soldering Kit** | Optional for permanent wire connections |
-| **Mechanical (M3)** | **M3 Screws & M3 Threaded Inserts** | Fastening the two hollow 3D-printed enclosure halves |
+| **Optional / shared** | **Soldering Kit** | Optional for permanent wire connections & heat-set inserts (see contents below) |
+| **Mechanical (M3 standard)** | **M3 Screws & M3 Threaded Inserts** | Standard fasteners for enclosure halves & internal mounts (M2 / M4 as needed) |
+
+### Soldering Kit Contents (Optional / Shared)
+
+- **Soldering Iron** (*Lötkolben*) with **Iron Stand** and **Brass Wool / Damp Sponge** (tip cleaner)
+- **Lead-Free Solder Wire** (*bleifreies Lötzinn*, rosin-core, ~0.8 mm)
+- **Desoldering Pump** (*Entlötpumpe*) & **Desoldering Braid / Wick** (*Entlötlitze*)
+- **Wire Stripper** (*Abisolierzange*) & **Flush Side Cutters** (*Seitenschneider*)
+- **Tweezers** (*Pinzette*) & **Helping Hands / PCB Holder** (*Dritte Hand*)
+- **Heat-Shrink Tubing** (*Schrumpfschlauch*) for insulating soldered joints
+- **Heat-Set Insert Tips** (M3 standard; M2 / M4 optional) for installing brass threaded inserts into 3D-printed parts
+- **Safety Glasses** (*Schutzbrille*) & **Fume Extractor** (*Lötrauchabsaugung*)
 
 ---
 

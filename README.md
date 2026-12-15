@@ -40,6 +40,7 @@ Every semester project (individual or groups of **up to 3 students**) must fulfi
 In accordance with the **BHT Berlin AI Guideline** — [*Leitlinie für den Einsatz von Künstlicher Intelligenz in der Hochschullehre an der Berliner Hochschule für Technik (BHT)* (Amtliche Mitteilung Nr. 26/2026, PDF)](https://www.bht-berlin.de/fileadmin/oe/pressestelle/amtliche_mitteilung/2026/amtliche_mitteilung_26-2026.pdf), § 9 — the use of external AI systems or freemium cloud services is **never mandatory** and carries no grading disadvantage if omitted:
 
 - **Wokwi (Freemium — Community Plan €0/mo):** Optional browser simulator for testing basic Arduino/ESP32 logic and wiring before assembling hardware. Note: free projects are public and Wokwi does not simulate specialized haptic actuators. See [Optional Tools & AI](docs/optional-ai-tools.md).
+- **ROS 2 (Open Source — Optional):** Optional robotics framework for teams simulating **robotic arms** or multi-DoF mechanisms on **Ubuntu Linux** or **Windows via WSL 2 (Ubuntu)**. See [Optional Tools & AI](docs/optional-ai-tools.md).
 - **AI-Assisted Workflows (Optional):** Using BHT-provided AI systems (preferred) or voluntary external AI tools (e.g., Claude, Codex, Gemini) is documented in [docs/optional-ai-tools.md](docs/optional-ai-tools.md) and **must be transparently declared** in [AI_USAGE.md](AI_USAGE.md).
 
 ---

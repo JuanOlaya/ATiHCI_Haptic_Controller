@@ -8,6 +8,7 @@ Replace this section with a short description of your haptic controller concept 
 
 - **Ideation Reference:** [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html)
 - **Project Requirements:** See [Project Requirements](project-requirements.md) and [Haptic Controller Categorization](haptic-categorization.md).
+- **Bill of Materials:** See the unified [Bill of Materials]{BOM} (automatically aggregated from M1–M3 with CSV download).
 - **Technical Stack & Optional Tools:** See [Technical Stack](technical-stack.md) (core tools, optional simulators, and BHT Berlin AI guidelines).
 - **Lab Hardware & Starter Kit:** See [Lab Components](lab-components.md) (and `electronics/inventory.md` for the verification checklist).
 

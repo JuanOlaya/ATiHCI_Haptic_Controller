@@ -1,6 +1,6 @@
 /* Subtle dividers separating Overview/Requirements, Milestones (M1-M6), and Lab/Tools pages in the sidebar */
 .nav-list a[href$="01-cardboard.html"],
-.nav-list a[href$="technical-stack.html"] {
+.nav-list a[href$="index_BOM.html"] {
     border-top: 1px solid #e2e8f0;
     margin-top: 4px;
     padding-top: 12px;

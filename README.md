@@ -49,7 +49,7 @@ In accordance with the **BHT Berlin AI Guideline** — [*Leitlinie für den Eins
 
 - **Wokwi (Freemium — Community Plan €0/mo):** Optional browser simulator for testing basic Arduino/ESP32 logic and wiring before assembling hardware. Note: free projects are public and Wokwi does not simulate specialized haptic actuators. See [Optional Tools & AI](docs/optional-ai-tools.md).
 - **ROS 2 (Open Source — Optional):** Optional robotics framework for teams simulating **robotic arms** or multi-DoF mechanisms on **Ubuntu Linux** or **Windows via WSL 2 (Ubuntu)**. See [Optional Tools & AI](docs/optional-ai-tools.md).
-- **AI-Assisted Workflows (Optional):** Using BHT-provided AI systems (preferred) or voluntary external AI tools (e.g., Claude, Codex, Gemini) is documented in [docs/optional-ai-tools.md](docs/optional-ai-tools.md) and **must be transparently declared** in [AI_USAGE.md](AI_USAGE.md).
+- **AI-Assisted Workflows (Optional):** Using BHT-provided AI systems (preferred) or voluntary external AI tools (e.g., Claude, Codex, Gemini, or the [Autodesk Fusion MCP Server](https://help.autodesk.com/view/ADSKMCP/ENU/?guid=ADSKMCP_FusionDesktopMcp_autodesk_fusion_mcp_server_html)) is documented in [docs/optional-ai-tools.md](docs/optional-ai-tools.md) and **must be transparently declared** in [AI_USAGE.md](AI_USAGE.md). Students are still expected to master the Fusion Timeline, sketches, and core CAD tools taught in class.
 
 ---
 

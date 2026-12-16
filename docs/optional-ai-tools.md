@@ -35,3 +35,10 @@ If you choose to use AI as an optional learning or prototyping aid, follow the [
 1. **Prefer BHT-hosted AI systems** (e.g., *BHT Standard (offline)*) over external cloud providers whenever possible (§ 9).
 2. **External AI is voluntary** and requires your own informed decision; never enter personal data (names, emails, matriculation numbers) or confidential/copyrighted materials (§ 4, § 5, § 9).
 3. **Verify, revise, and document** every AI-assisted contribution in `AI_USAGE.md` at the repository root (§ 7, § 8). AI output alone is **not** independent work (*keine Eigenleistung*).
+
+### Autodesk Fusion MCP Server (Optional AI CAD Assistance)
+
+- **Documentation:** [Autodesk Fusion Desktop MCP Server](https://help.autodesk.com/view/ADSKMCP/ENU/?guid=ADSKMCP_FusionDesktopMcp_autodesk_fusion_mcp_server_html)
+- **Strictly optional:** Autodesk Fusion is used directly without AI in this course; connecting an MCP client is completely voluntary.
+- **Required CAD skills (even if using AI assistance):** Every student must still be able to work independently with the **Autodesk Fusion Timeline** (`Edit Sketch` / `Edit Feature`), create and modify **2D sketches** (sketch planes, lines, circles, rectangles, arcs, constraints, **Dimension `D`**, and **Mirror**), and apply the core 3D tools taught in the 3D Modelling lecture — including **Extrude** (new body, cut, *to object*), **Shell**, **Split Body** (two hollow halves), and designing wall-connected **M3 threaded insert supports** and **counterbore screw supports**.
+- Any geometry created or modified with MCP assistance must be manually verified in Fusion (wall thickness, tolerances, printability), revised as needed, and transparently logged in `AI_USAGE.md`.

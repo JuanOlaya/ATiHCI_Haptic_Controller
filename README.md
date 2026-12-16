@@ -22,9 +22,9 @@ Every semester project (individual or groups of up to 3 students) must fulfill t
 - **Physical Enclosure & Mounting:** Customized, modular (two hollow halves), and 3D printed — handheld, wearable (compact), or grounded. All components placed inside the device (such as vibration motors, servos, and sensors) and the enclosure halves must be securely fastened with screws and threaded inserts (M3 is the standard; M2 or M4 may also be used when required by a component).
 - **Team Size:** Individual or up to 3 students per group.
 
-### Haptic Sensations Categorization
+### Haptic Sensation Categorization
 
-To fulfill the requirement of **two different kinds of haptic output**, choose and combine sensations from the cutaneous and kinesthetic categories — see the full 92-controller table in **[Haptic Controllers Categorization](https://juanolaya.github.io/ATiHCI_Haptic_Controller/haptic-categorization.html)** ([`docs/haptic-categorization.md`](docs/haptic-categorization.md)):
+To fulfill the requirement of **two different kinds of haptic output**, choose and combine sensations from the cutaneous and kinesthetic categories — see the full 92-VR-controller table in **[Haptic Sensation Categorization](https://juanolaya.github.io/ATiHCI_Haptic_Controller/haptic-categorization.html)** ([`docs/haptic-categorization.md`](docs/haptic-categorization.md)):
 
 - **Cutaneous:** `thermal`, `stiffness`, `friction`, `vibration`
 - **Kinesthetic:** `impact`, `motion`, `resistance`, `weight magnitude`, `weight distribution`, `shape`

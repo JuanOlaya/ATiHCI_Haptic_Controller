@@ -19,9 +19,9 @@ Replace this section with a short description of your haptic controller concept 
 - **Physical Enclosure & Mounting:** Customized, modular (two hollow halves), and 3D printed — handheld, wearable (compact), or grounded. All components mounted inside the enclosure (such as vibration motors, servos, and sensors) and the enclosure halves must be fastened with screws and threaded inserts (M3 is the standard; M2 or M4 may also be used as needed).
 - **Team Size:** Individual or up to 3 students per group.
 
-### Haptic Sensations Categorization
+### Haptic Sensation Categorization
 
-To fulfill the requirement of **two different kinds of haptic output**, choose and combine sensations from the cutaneous and kinesthetic categories (see the full 92-controller matrix in [Haptic Controllers Categorization](haptic-categorization.md)):
+To fulfill the requirement of **two different kinds of haptic output**, choose and combine sensations from the cutaneous and kinesthetic categories (see the full 92-VR-controller matrix in [Haptic Sensation Categorization](haptic-categorization.md)):
 
 <style>
 .hc-cat-grid {

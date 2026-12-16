@@ -2,8 +2,6 @@
 
 This categorization groups **92 actuated handheld haptic controllers** by haptic modality (**Cutaneous** and **Kinesthetic**), perceived haptic sensations, actuation mechanism pattern, and the area of the hand addressed. A checkmark (`✓`) indicates a sensation demonstrated or evaluated in the cited publication.
 
-*Reference:* Olaya-Figueroa, J. F., Kalus, A., Streicher, F., & Wolf, K. (2026). *LeverForce: Rendering Versatile Haptic Feedback for VR Controllers using Weight-Shifting*. In Proceedings of the 25th International Conference on Mobile and Ubiquitous Multimedia (MUM '26), Glasgow, UK. [https://doi.org/10.1145/3861188.3861231](https://doi.org/10.1145/3861188.3861231)
-
 <style>
 .wrapper {
   max-width: 1120px !important;
@@ -148,6 +146,8 @@ table.hc-tax td.hc-hand { white-space: nowrap; color: #475569; border-left: 1px 
     </div>
   </div>
 </div>
+
+*Reference:* Olaya-Figueroa, J. F., Kalus, A., Streicher, F., & Wolf, K. (2026). *LeverForce: Rendering Versatile Haptic Feedback for VR Controllers using Weight-Shifting*. In Proceedings of the 25th International Conference on Mobile and Ubiquitous Multimedia (MUM '26), Glasgow, UK. [https://doi.org/10.1145/3861188.3861231](https://doi.org/10.1145/3861188.3861231)
 
 <div class="hc-table-wrap">
   <table class="hc-tax">

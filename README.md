@@ -31,15 +31,15 @@ To fulfill the requirement of **two different kinds of haptic output**, choose a
 
 ---
 
-## Core Toolchain (100% Free & Open Source)
+## Technical Stack
 
 | Area | Tool | Purpose |
 | :--- | :--- | :--- |
-| **Documentation & BOM** | [GitBuilding](https://gitbuilding.io/) | Build step-by-step hardware assembly guides and auto-generate a unified BOM (electronics + 3D prints + M3 fasteners). Publish to **GitHub Pages** or export as a **PDF** (`gitbuilding build-pdf`) for private repos. |
-| **Electronics Schematic** | [KiCad](https://www.kicad.org/) + [KiCanvas](https://kicanvas.org/) | Draw clean `.kicad_sch` wiring schematics (no PCB fabrication required) and inspect them directly in the browser. |
-| **3D Parametric CAD** | [Autodesk Fusion](https://www.autodesk.com/products/fusion-360/overview) *(BHT Edu license)* | Design customized modular enclosures (two hollow halves, M3 screws & threaded inserts), run virtual fit & mechanical motion checks, and export `.step` / `.stl` for 3D printing. |
-| **Microcontroller Code** | **Arduino UNO R4** *(primary)* or **ESP32** | Real-time sensor reading, haptic actuator driving, and serial communication via Arduino IDE or PlatformIO. |
-| **Visual / Interactive Experience** | **Processing**, **p5.js**, **Unity 3D**, or **Three.js** | Video game or interactive experience with mechanics, collisions, visuals, and bidirectional communication with the haptic controller. |
+| Microcontroller | Arduino UNO, ESP32, or Raspberry Pi | Real-time sensor reading, haptic actuator driving, and serial communication via Arduino IDE or PlatformIO. |
+| Visual / Interactive Experience | Processing, p5.js, Unity 3D, or Three.js | Video game or interactive experience with mechanics, collisions, visuals, and bidirectional communication with the haptic controller. |
+| 3D Modelling | [Autodesk Fusion](https://www.autodesk.com/products/fusion-360/overview) *(BHT Edu license)* | Design customized modular enclosures (two hollow halves, M3 screws & threaded inserts), run virtual fit & mechanical motion checks, and export `.step` / `.stl` for 3D printing. |
+| Electronics Schematic | [KiCad](https://www.kicad.org/) + [KiCanvas](https://kicanvas.org/) | Draw clean `.kicad_sch` wiring schematics (custom PCB is not required, but welcome if needed) and inspect them directly in the browser. |
+| Documentation & BOM | [GitBuilding](https://gitbuilding.io/) | Build step-by-step hardware assembly guides and auto-generate a unified BOM (electronics + 3D prints + M3 fasteners). Publish to GitHub Pages or export as a PDF (`gitbuilding build-pdf`) for private repos. |
 
 ---
 

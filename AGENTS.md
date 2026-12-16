@@ -3,11 +3,11 @@
 Project context and technical guidelines for **Advanced Topics in Human Computer Interaction (ATiHCI)** at the **Berliner Hochschule für Technik (BHT)**.
 
 ## Technical Stack
+- **Microcontrollers:** Arduino UNO, ESP32, or Raspberry Pi in `firmware/`, powered with an external DC power supply (keeping the microcontroller outside compact enclosures is recommended).
+- **Visual / Interactive Experience:** Processing (`software/processing/`), p5.js (`software/p5js/`), Unity 3D (`software/unity/`), or Three.js.
+- **3D Modelling:** Autodesk Fusion (free BHT educational license) in `cad/` (`.f3d` + exported `.step` / `.stl`), split into two hollow halves with wall-connected screw and threaded insert supports (M3 standard; M2 or M4 as needed).
+- **Electronics Schematic:** KiCad schematic (`.kicad_sch`, `.kicad_pro`) inside `electronics/`, reviewed in browser via KiCanvas. A custom PCB is not required (breadboard and modular wiring are sufficient), but is welcome if needed.
 - **Documentation & BOM:** GitBuilding (`docs/buildconf.yaml`, `docs/Parts.yaml`, `docs/*.md`), deployed to GitHub Pages via `.github/workflows/docs.yml` (with automatic PDF export via `gitbuilding build-pdf` for private submissions).
-- **Electronics:** KiCad schematic (`.kicad_sch`, `.kicad_pro`) inside `electronics/`, reviewed in browser via **KiCanvas**. A custom PCB is not required (breadboard and modular wiring are sufficient), but is welcome if needed.
-- **3D Parametric CAD:** **Autodesk Fusion** (free BHT educational license) in `cad/` (`.f3d` + exported `.step` / `.stl`), split into two hollow halves with wall-connected screw and threaded insert supports (M3 standard; M2 or M4 as needed).
-- **Microcontrollers:** **Arduino UNO**, **ESP32**, or **Raspberry Pi** in `firmware/`, powered with an external DC power supply (keeping the microcontroller outside compact enclosures is recommended).
-- **Visual / Interactive Experience:** **Processing** (`software/processing/`), **p5.js** (`software/p5js/`), **Unity 3D** (`software/unity/`), or **Three.js**.
 
 ## Optional Tools (Strictly Voluntary)
 - **Wokwi (Freemium — Community Plan €0/mo):** Optional browser simulator for basic Arduino/ESP32 logic only; never mandatory.

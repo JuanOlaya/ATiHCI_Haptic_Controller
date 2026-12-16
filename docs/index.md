@@ -119,11 +119,11 @@ Follow the milestones in order. GitBuilding automatically aggregates every refer
 
 | Area | Tool | Purpose |
 | :--- | :--- | :--- |
-| Documentation & BOM | [GitBuilding](https://gitbuilding.io/) | Step-by-step hardware documentation and unified Bill of Materials published on GitHub Pages (or exported as a PDF for private submissions). |
-| Electronics Schematic | [KiCad](https://www.kicad.org/) + [KiCanvas](https://kicanvas.org/) | Clean `.kicad_sch` wiring schematics inspected directly in the browser (custom PCB is not required, but welcome if needed). |
-| 3D Parametric CAD | [Autodesk Fusion](https://www.autodesk.com/products/fusion-360/overview) | Free BHT educational license for modeling two hollow halves with wall-connected M3 screw/insert supports and running virtual fit & motion checks. |
 | Microcontroller | Arduino UNO, ESP32, or Raspberry Pi | Input reading, haptic actuator driving, and serial communication (powered with an external DC supply). |
 | Visual / Interactive Experience | Processing, p5.js, Unity 3D, or Three.js | Video game or interactive experience with mechanics, collisions, visuals, and communication with the haptic controller. |
+| 3D Modelling | [Autodesk Fusion](https://www.autodesk.com/products/fusion-360/overview) | Free BHT educational license for modeling two hollow halves with wall-connected M3 screw/insert supports and running virtual fit & motion checks. |
+| Electronics Schematic | [KiCad](https://www.kicad.org/) + [KiCanvas](https://kicanvas.org/) | Clean `.kicad_sch` wiring schematics inspected directly in the browser (custom PCB is not required, but welcome if needed). |
+| Documentation & BOM | [GitBuilding](https://gitbuilding.io/) | Step-by-step hardware documentation and unified Bill of Materials published on GitHub Pages (or exported as a PDF for private submissions). |
 
 ---
 

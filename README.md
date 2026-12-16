@@ -59,7 +59,7 @@ In accordance with the **BHT Berlin AI Guideline** — [*Leitlinie für den Eins
 2. **[M2: Haptic and Visual Experience, BOM](../../milestone/2)** — Initial BOM ([`docs/Parts.yaml`](docs/Parts.yaml)), breadboard wiring, KiCad schematic, Arduino/ESP32 sketch, Processing / p5.js / Unity prototype & Serial/WebSerial connection ([`docs/02-electronics.md`](docs/02-electronics.md)).
 3. **[M3: First Iteration](../../milestone/3)** — Two hollow halves CAD in Autodesk Fusion with M3 screws & threaded inserts, virtual fit/motion check, Slicer preview & first 3D print, first working electronic features, and list of remaining features ([`docs/03-cad.md`](docs/03-cad.md)).
 4. **[M4: Haptic Cues & Mid-Term Demo (30%)](../../milestone/4)** — Remaining electronics integrated inside the 3D-printed enclosure, tuned haptic cues, and working mid-term demo.
-5. **[M5: Final Project Demo & Documentation (30%)](../../milestone/5)** — Final 3D print & assembly, 10-minute live demo for peer testing, GitBuilding docs + unified BOM (published to GitHub Pages + optional itch.io, **or** exported as a GitBuilding PDF for private repos), GLASBOX credit if applicable, and [`AI_USAGE.md`](AI_USAGE.md) ([`docs/04-haptic-cues.md`](docs/04-haptic-cues.md)).
+5. **[M5: Final Project Demo & Documentation (30%)](../../milestone/5)** — Final 3D print & assembly, 10-minute live demo for peer testing, GitBuilding docs + unified BOM published on GitHub Pages (optional: itch.io or GitBuilding PDF, e.g., for private repos), GLASBOX credit if applicable, and [`AI_USAGE.md`](AI_USAGE.md) ([`docs/04-haptic-cues.md`](docs/04-haptic-cues.md)).
 
 ---
 

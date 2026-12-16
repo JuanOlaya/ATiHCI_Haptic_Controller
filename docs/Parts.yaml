@@ -121,7 +121,7 @@ External_Power_Supply:
 
 Controller_Shell_3D:
   Name: 3D-Printed Haptic Controller Enclosure (Two Hollow Halves)
-  Description: Customized modular parametric shell (see cad/ directory)
+  Description: Customized modular 3D-modelled shell (see cad/ directory)
   Specs:
     Material: PLA (0.2 mm layer height)
 

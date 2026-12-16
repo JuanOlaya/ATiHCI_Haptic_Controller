@@ -9,9 +9,9 @@ This milestone delivers your **First Iteration**: a customized, modular **3D-pri
 - Print the [3D-Printed Haptic Controller Enclosure](Parts.yaml#Controller_Shell_3D){Qty: 1, Cat: PrintedPart} (two hollow halves) from `cad/exports/enclosure.stl`.
 - **All components mounted inside the enclosure** (including vibration motors, servos, and sensors) as well as the two enclosure halves must be securely fastened with **screws and heat-set threaded inserts**. **M3 is the standard** — use [M3 x 10 mm Screws](Parts.yaml#M3_Screw_10mm){Qty: 4, Cat: Fastener} and [M3 Heat-Set Brass Threaded Inserts](Parts.yaml#M3_Threaded_Insert){Qty: 4, Cat: Fastener} by default (**M2** or **M4** may also be used when required by a component's mounting holes). Assemble with a [Screwdriver](Parts.yaml#Screwdriver_Hex){Qty: 1, Cat: Tool}. *(Tip: keeping the Arduino board outside the enclosure is recommended for compact devices.)*
 
-## Recommended CAD & Verification Workflow (Autodesk Fusion)
+## Recommended 3D Modelling & Verification Workflow (Autodesk Fusion)
 
-1. **Parametric Modeling in Autodesk Fusion:**
+1. **3D Modelling in Autodesk Fusion:**
    - **[Autodesk Fusion](https://www.autodesk.com/products/fusion-360/overview):** Free educational license available using your **BHT Berlin email address**.
    - Generate a 3D model **split into two hollow halves** (**Shell** / **Split Body**).
    - Include **screw and threaded insert supports** for **all electronic components** (vibration motors, servos, sensors, boards) and for joining the two halves (**M3 is the standard**; M2 or M4 may also be used as needed — avoid loose tape or hot glue).

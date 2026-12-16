@@ -1,4 +1,4 @@
-# 3D Parametric CAD (Autodesk Fusion)
+# 3D Modelling (Autodesk Fusion)
 
 Students can obtain a free educational license for **[Autodesk Fusion](https://www.autodesk.com/products/fusion-360/overview)** using their **BHT Berlin email address**.
 

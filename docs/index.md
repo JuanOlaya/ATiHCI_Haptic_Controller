@@ -100,14 +100,16 @@ To fulfill the requirement of **two different kinds of haptic output**, choose a
   </div>
 </div>
 
+> **Haptic Sensation vs. Haptic Cue:** A **haptic sensation** is *what the user perceives* (e.g., `vibration`, `impact`, `resistance`, `shape`). A **haptic cue** is a *specific, parameterized signal* (intensity, frequency, angle, duration, timing) triggered by an interactive or game event to communicate meaning (for example, a 60 ms vibration pulse when hitting a wall, or a 45° servo lever shift when picking up an object).
+
 ## Build & Development Milestones
 
 Follow the milestones in order. GitBuilding automatically aggregates every referenced part into the complete **Bill of Materials**.
 
 1. [Concept Prototype](01-cardboard.md){step} — Form factor, ergonomics, Haptic Controller Cards ideation, and low-fidelity (e.g., cardboard) prototype.
-2. [Haptic & Visual Experience, BOM](02-electronics.md){step} — Initial BOM, breadboard wiring (no PCB) with Arduino UNO R4 / ESP32, KiCad schematic (KiCanvas), and Processing / p5.js / Unity connection.
+2. [Haptic Cues, Visual Experience & BOM](02-electronics.md){step} — Initial BOM, breadboard wiring (no PCB) with Arduino UNO / ESP32, KiCad schematic (KiCanvas), defining haptic cues, and Processing / p5.js / Unity / Three.js connection.
 3. [First Iteration — 3D CAD & Printing](03-cad.md){step} — Modular enclosure (two hollow halves, M3 screws & threaded inserts) in Autodesk Fusion, virtual fit/motion check, Slicer preview, first 3D print, and first working electronic features.
-4. [Haptic Cues, Mid-Term & Final Demo](04-haptic-cues.md){step} — Haptic cue library, Mid-Term Demo (30%), Final Project Demo (25%), and Final Documentation (5% — photos, demo video, GLASBOX credit, and GitHub Pages / optional itch.io or GitBuilding PDF).
+4. [Mid-Term, Final Demo & Documentation](04-haptic-cues.md){step} — Mid-Term Demo (30%), Final Project Demo (25%), and Final Documentation (5% — photos, demo video, GLASBOX credit, and GitHub Pages / optional itch.io or GitBuilding PDF).
 
 ---
 

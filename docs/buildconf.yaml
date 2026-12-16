@@ -22,11 +22,11 @@ CustomCategories:
 Navigation:
   - Title: 1. Concept Prototype
     Link: 01-cardboard.md
-  - Title: 2. Haptic & Visual Exp., BOM
+  - Title: 2. Haptic Cues, Visual Exp. & BOM
     Link: 02-electronics.md
   - Title: 3. First Iteration (3D CAD)
     Link: 03-cad.md
-  - Title: 4. Haptic Cues & Final Demo
+  - Title: 4. Mid-Term, Final Demo & Docs
     Link: 04-haptic-cues.md
   - Title: Haptic Controller Categorization
     Link: haptic-categorization.md

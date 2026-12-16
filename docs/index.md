@@ -106,10 +106,12 @@ To fulfill the requirement of **two different kinds of haptic output**, choose a
 
 Follow the milestones in order. GitBuilding automatically aggregates every referenced part into the complete **Bill of Materials**.
 
-1. [Concept Prototype](01-cardboard.md){step} — Form factor, ergonomics, Haptic Controller Cards ideation, and low-fidelity (e.g., cardboard) prototype.
-2. [Haptic Cues, Visual Experience & BOM](02-electronics.md){step} — Initial BOM, breadboard wiring (no PCB) with Arduino UNO / ESP32, KiCad schematic (KiCanvas), defining haptic cues, and Processing / p5.js / Unity / Three.js connection.
-3. [First Iteration — 3D CAD & Printing](03-cad.md){step} — Modular enclosure (two hollow halves, M3 screws & threaded inserts) in Autodesk Fusion, virtual fit/motion check, Slicer preview, first 3D print, and first working electronic features.
-4. [Mid-Term, Final Demo & Documentation](04-haptic-cues.md){step} — Mid-Term Demo (30%), Final Project Demo (25%), and Final Documentation (5% — photos, demo video, GLASBOX credit, and GitHub Pages / optional itch.io or GitBuilding PDF).
+- [M1: Concept Prototype](01-cardboard.md){step} — Form factor, ergonomics, Haptic Controller Cards ideation, and low-fidelity (e.g., cardboard) prototype.
+- [M2: Haptic Cues, Visual Experience & BOM](02-electronics.md){step} — Initial BOM, breadboard wiring (no PCB) with Arduino UNO / ESP32, KiCad schematic (KiCanvas), defining haptic cues, and Processing / p5.js / Unity / Three.js connection.
+- [M3: First Iteration](03-cad.md){step} — Modular enclosure (two hollow halves, M3 screws & threaded inserts) in Autodesk Fusion, virtual fit/motion check, Slicer preview, first 3D print, and first working electronic features.
+- [M4: Mid-Term Demo (30%)](04-midterm.md){step} — Remaining electronics integrated inside the 3D-printed enclosure, refined haptic cues, and working mid-term demo.
+- [M5: Final Project Demo (25%)](05-final-demo.md){step} — Final 3D-printed enclosure & assembly, polished haptic & visual experience, and 10-minute live demo for peer testing.
+- [M6: Final Documentation (5%)](06-final-docs.md){step} — Final photos, recommended demo video, unified BOM, GLASBOX credit, `AI_USAGE.md`, and final GitHub Pages delivery (optional: itch.io or GitBuilding PDF).
 
 ---
 

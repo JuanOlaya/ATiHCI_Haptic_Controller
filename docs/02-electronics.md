@@ -1,4 +1,4 @@
-# 2. Haptic Cues, Visual Experience & BOM
+# M2: Haptic Cues, Visual Experience & BOM
 
 This milestone establishes the **initial Bill of Materials (BOM)**, wires your input(s) and at least two haptic actuators on a breadboard (no custom PCB), documents the circuit in **KiCad**, defines your **haptic cues**, and connects **Arduino UNO / ESP32** to your visual/interactive experience (**Processing**, **p5.js**, **Unity 3D**, or **Three.js**).
 

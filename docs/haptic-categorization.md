@@ -55,19 +55,20 @@ This categorization groups **92 actuated handheld haptic controllers** by haptic
 table.hc-tax {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.82rem;
-  line-height: 1.35;
+  font-size: 0.76rem;
+  line-height: 1.28;
 }
 table.hc-tax th, table.hc-tax td {
-  padding: 5px 6px;
+  padding: 4px 4px;
   border-bottom: 1px solid #e2e8f0;
 }
 table.hc-tax thead tr.hc-cat-row th {
   border-bottom: none;
-  padding: 6px 8px;
+  padding: 5px 4px;
   text-align: center;
   color: #ffffff;
   font-weight: 700;
+  font-size: 0.78rem;
 }
 table.hc-tax thead th.hc-plain-th {
   background: transparent;
@@ -79,28 +80,29 @@ table.hc-tax thead th.hc-plain-th {
 table.hc-tax thead th.hc-shead {
   text-align: center;
   vertical-align: bottom;
-  padding: 8px 3px;
+  padding: 6px 1px;
+  width: 24px;
   border-bottom: 2px solid #cbd5e1;
   background: #ffffff;
 }
 table.hc-tax thead th.hc-shead .hc-pill {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  padding: 8px 3px;
-  font-size: 0.74rem;
+  padding: 6px 2px;
+  font-size: 0.70rem;
 }
 table.hc-tax tr.hc-group-base { background: #ffffff; }
 table.hc-tax tr.hc-group-alt  { background: #f1f5f9; }
 table.hc-tax tr.hc-thesis-row { background: #fef3c7; }
 table.hc-tax tr.hc-group-start td { border-top: 1.5px solid #cbd5e1; }
-table.hc-tax td.hc-dev { white-space: nowrap; text-align: left; }
+table.hc-tax td.hc-dev { white-space: nowrap; text-align: left; padding-right: 6px; }
 table.hc-tax td.hc-dev a { color: inherit; text-decoration: none; border-bottom: 1px dotted #94a3b8; }
 table.hc-tax td.hc-dev a:hover { color: #2B78C5; border-bottom-color: #2B78C5; }
-table.hc-tax td.hc-tick { text-align: center; font-weight: 700; font-size: 0.85rem; }
+table.hc-tax td.hc-tick { text-align: center; font-weight: 700; font-size: 0.80rem; padding: 3px 1px; width: 24px; }
 table.hc-tax td.hc-cut-tick { color: #2B78C5; }
 table.hc-tax td.hc-kin-tick { color: #DF6528; }
-table.hc-tax td.hc-mech { vertical-align: middle; font-weight: 600; color: #334155; border-left: 1px solid #e2e8f0; }
-table.hc-tax td.hc-hand { white-space: nowrap; color: #475569; border-left: 1px solid #e2e8f0; }
+table.hc-tax td.hc-mech { vertical-align: middle; font-weight: 600; color: #334155; border-left: 1px solid #e2e8f0; max-width: 110px; }
+table.hc-tax td.hc-hand { white-space: nowrap; color: #475569; border-left: 1px solid #e2e8f0; font-size: 0.72rem; }
 </style>
 
 <div class="hc-summary">
@@ -176,7 +178,7 @@ table.hc-tax td.hc-hand { white-space: nowrap; color: #475569; border-left: 1px 
       <tr class="hc-group-base"><td class="hc-dev"><a href="https://doi.org/10.1145/3613904.3642658" target="_blank" rel="noopener"><em>MobileGravity</em></a></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-hand">Whole hand</td></tr>
       <tr class="hc-group-base"><td class="hc-dev"><a href="https://doi.org/10.1145/3544548.3581172" target="_blank" rel="noopener"><em>PumpVR</em></a></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-hand">Whole hand</td></tr>
       <tr class="hc-group-base"><td class="hc-dev"><em>VibroWeight</em></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick">✓</td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-hand">Palm, WH</td></tr>
-      <tr class="hc-group-alt hc-thesis-row hc-group-start"><td class="hc-dev"><a href="https://doi.org/10.1145/3861188.3861231" target="_blank" rel="noopener"><strong><em>\highLight[PeachPuff]{LeverForce}</em></strong></a></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick">✓</td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick"></td><td class="hc-mech" rowspan="7">Solid mass shifting</td><td class="hc-hand">Whole hand</td></tr>
+      <tr class="hc-group-alt hc-thesis-row hc-group-start"><td class="hc-dev"><a href="https://doi.org/10.1145/3861188.3861231" target="_blank" rel="noopener"><strong><em>LeverForce</em></strong></a></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick">✓</td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick"></td><td class="hc-mech" rowspan="7">Solid mass shifting</td><td class="hc-hand">Whole hand</td></tr>
       <tr class="hc-group-alt"><td class="hc-dev"><a href="https://doi.org/10.1145/3588037.3595399" target="_blank" rel="noopener"><em>Liu et al. (2023)</em></a></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick">✓</td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick"></td><td class="hc-hand">Whole hand</td></tr>
       <tr class="hc-group-alt"><td class="hc-dev"><em>Shifty</em></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-hand">Whole hand</td></tr>
       <tr class="hc-group-alt"><td class="hc-dev"><a href="https://doi.org/10.1145/3332165.3347870" target="_blank" rel="noopener"><em>SWISH</em></a></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-hand">Whole hand</td></tr>
@@ -219,7 +221,7 @@ table.hc-tax td.hc-hand { white-space: nowrap; color: #475569; border-left: 1px 
       <tr class="hc-group-alt"><td class="hc-dev"><a href="https://doi.org/10.3389/frvir.2021.754511" target="_blank" rel="noopener"><em>Triggermuscle</em></a></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-hand">Finger</td></tr>
       <tr class="hc-group-base hc-group-start"><td class="hc-dev"><em>Berna-Moya</em></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-mech" rowspan="5">Mass striking</td><td class="hc-hand">Whole hand</td></tr>
       <tr class="hc-group-base"><td class="hc-dev"><a href="https://doi.org/10.1145/3743049.3748588" target="_blank" rel="noopener"><em>FeelCoilins</em></a></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-hand">Whole hand</td></tr>
-      <tr class="hc-group-base hc-thesis-row"><td class="hc-dev"><a href="https://doi.org/10.1145/3603555.3603568" target="_blank" rel="noopener"><strong><em>\highLight[PeachPuff]{HapticCollider}</em></strong></a></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-hand">Whole hand</td></tr>
+      <tr class="hc-group-base hc-thesis-row"><td class="hc-dev"><a href="https://doi.org/10.1145/3603555.3603568" target="_blank" rel="noopener"><strong><em>HapticCollider</em></strong></a></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-hand">Whole hand</td></tr>
       <tr class="hc-group-base"><td class="hc-dev"><a href="https://doi.org/10.1145/3550082.3564177" target="_blank" rel="noopener"><em>MMGrip</em></a></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick">✓</td><td class="hc-tick hc-cut-tick">✓</td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-hand">Palm</td></tr>
       <tr class="hc-group-base"><td class="hc-dev"><a href="https://doi.org/10.1145/3544548.3581092" target="_blank" rel="noopener"><em>transPAF</em></a></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-kin-tick">✓</td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-hand">Whole hand</td></tr>
       <tr class="hc-group-alt hc-group-start"><td class="hc-dev"><a href="https://doi.org/10.1145/3706599.3719778" target="_blank" rel="noopener"><em>FresnelDeform</em></a></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick">✓</td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-cut-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-tick hc-kin-tick"></td><td class="hc-mech" rowspan="4">Plate tilting</td><td class="hc-hand">Finger</td></tr>

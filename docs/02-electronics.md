@@ -198,7 +198,7 @@ This milestone establishes the initial Bill of Materials (BOM), wires your input
 
 Check the full list of available hardware in [Lab Components](lab-components.md) (and `electronics/inventory.md` for the Group Starter Kit checklist). Adjust quantities below to match your project:
 
-- [Arduino UNO R4 Minima](Parts.yaml#Arduino_UNO_R4){Qty: 1, Cat: Electronics} *(primary)* — or swap for [ESP32](Parts.yaml#ESP32){Qty: 1, Cat: Electronics}
+- [Arduino UNO R4](Parts.yaml#Arduino_UNO_R4){Qty: 1, Cat: Electronics} *(primary)* — or swap for [ESP32](Parts.yaml#ESP32){Qty: 1, Cat: Electronics}
 - [Breadboard (400 tie-points)](Parts.yaml#Breadboard_400){Qty: 1, Cat: Electronics}
 - [Jumper Wire Set](Parts.yaml#Jumper_Wires_Kit){Qty: 1, Cat: Electronics}
 - [USB-C Data Cable](Parts.yaml#USB_C_Data_Cable){Qty: 1, Cat: Electronics}

@@ -6,7 +6,7 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
 
 ## Microcontrollers & Boards
 
-- [Arduino UNO R4 Minima](Parts.yaml#Arduino_UNO_R4){Qty: 1, Cat: Electronics} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">Starter Kit</span>
+- [Arduino UNO R4](Parts.yaml#Arduino_UNO_R4){Qty: 1, Cat: Electronics} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">Starter Kit</span>
 - [ESP32](Parts.yaml#ESP32){Qty: 2, Cat: Electronics}
 - [ESP32 Extension Board](Parts.yaml#ESP32_Extension_Board){Qty: 1, Cat: Electronics}
 

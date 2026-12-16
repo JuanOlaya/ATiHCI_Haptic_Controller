@@ -1,9 +1,9 @@
 Arduino_UNO_R4:
-  Name: Arduino UNO R4 Minima
+  Name: Arduino UNO R4
   Description: Primary 32-bit microcontroller board (Renesas RA4M1, USB-C, 5V logic, onboard DAC)
   Specs:
     Kit: Starter Kit
-    German: Arduino UNO R4 Minima (Mikrocontroller-Board)
+    German: Arduino UNO R4 (Mikrocontroller-Board)
     Voltage: 5 V
     Interface: USB-C
   Suppliers:

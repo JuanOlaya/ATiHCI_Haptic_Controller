@@ -107,7 +107,7 @@ Follow the milestones in order. GitBuilding automatically aggregates every refer
 1. [Concept Prototype](01-cardboard.md){step} — Form factor, ergonomics, Haptic Controller Cards ideation, and low-fidelity (e.g., cardboard) prototype.
 2. [Haptic & Visual Experience, BOM](02-electronics.md){step} — Initial BOM, breadboard wiring (no PCB) with Arduino UNO R4 / ESP32, KiCad schematic (KiCanvas), and Processing / p5.js / Unity connection.
 3. [First Iteration — 3D CAD & Printing](03-cad.md){step} — Modular enclosure (two hollow halves, M3 screws & threaded inserts) in Autodesk Fusion, virtual fit/motion check, Slicer preview, first 3D print, and first working electronic features.
-4. [Haptic Cues, Mid-Term & Final Demo](04-haptic-cues.md){step} — Haptic cue library, Mid-Term & Final live demo, photos, GLASBOX credit, and final GitHub Pages delivery (optional: itch.io or GitBuilding PDF).
+4. [Haptic Cues, Mid-Term & Final Demo](04-haptic-cues.md){step} — Haptic cue library, Mid-Term Demo (30%), Final Project Demo (25%), and Final Documentation (5% — photos, demo video, GLASBOX credit, and GitHub Pages / optional itch.io or GitBuilding PDF).
 
 ---
 

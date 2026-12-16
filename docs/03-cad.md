@@ -16,7 +16,7 @@ This milestone delivers your first iteration: a customized, modular 3D-printed h
 - [Autodesk Fusion](https://www.autodesk.com/products/fusion-360/overview) provides a free educational license using your BHT Berlin email address.
 - Generate a 3D model split into two hollow halves (`Shell` / `Split Body`).
 - Include screw and threaded insert supports for all electronic components (vibration motors, servos, sensors, boards) and for joining the two halves (M3 is the standard; M2 or M4 may also be used as needed — avoid loose tape or hot glue).
-- Connect screw and insert supports to the device walls to make them stronger, and make the rings thick enough around the threaded inserts.
+- Connect screw and insert supports to the device walls to make them stronger, and make the supporting rings thick enough around the threaded inserts.
 - Avoid modeling printer supports in CAD: the slicer software (Bambu Studio) handles print supports automatically.
 
 ### 3D Printing (GLASBOX Makerspace)

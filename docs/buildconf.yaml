@@ -28,8 +28,11 @@ Navigation:
     Link: 03-cad.md
   - Title: 4. Haptic Cues & Final Demo
     Link: 04-haptic-cues.md
+  - Title: Haptic Categorization
+    Link: haptic-categorization.md
   - Title: Optional Tools & AI
     Link: optional-ai-tools.md
 
 ExtraPagesForPDF:
+  - haptic-categorization.md
   - optional-ai-tools.md

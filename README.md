@@ -24,9 +24,7 @@ Every semester project (individual or groups of up to 3 students) must fulfill t
 
 ### Haptic Sensations Categorization
 
-To fulfill the requirement of **two different kinds of haptic output**, choose and combine sensations from the cutaneous and kinesthetic categories:
-
-![Haptic sensations categorization — Cutaneous and Kinesthetic](docs/images/haptic-sensations-categorization.png)
+To fulfill the requirement of **two different kinds of haptic output**, choose and combine sensations from the cutaneous and kinesthetic categories — see the full 92-controller table in **[Haptic Controllers Categorization](https://juanolaya.github.io/ATiHCI_Haptic_Controller/haptic-categorization.html)** ([`docs/haptic-categorization.md`](docs/haptic-categorization.md)):
 
 - **Cutaneous:** `thermal`, `stiffness`, `friction`, `vibration`
 - **Kinesthetic:** `impact`, `motion`, `resistance`, `weight magnitude`, `weight distribution`, `shape`

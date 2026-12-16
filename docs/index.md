@@ -21,12 +21,81 @@ Replace this section with a short description of your haptic controller concept 
 
 ### Haptic Sensations Categorization
 
-To fulfill the requirement of **two different kinds of haptic output**, choose and combine sensations from the cutaneous and kinesthetic categories:
+To fulfill the requirement of **two different kinds of haptic output**, choose and combine sensations from the cutaneous and kinesthetic categories (see the full 92-controller matrix in [Haptic Controllers Categorization](haptic-categorization.md)):
 
-![Haptic sensations categorization — Cutaneous and Kinesthetic](images/haptic-sensations-categorization.png)
+<style>
+.hc-cat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 14px 0 18px 0;
+}
+.hc-cat-card {
+  flex: 1 1 280px;
+  border: 1px solid #dce2ea;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+.hc-cat-hdr {
+  padding: 8px 14px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
+}
+.hc-cat-cut { background: #2B78C5; }
+.hc-cat-kin { background: #DF6528; }
+.hc-cat-sub {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #5a6676;
+  padding: 8px 12px 0 12px;
+}
+.hc-cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px 14px 12px;
+}
+.hc-cat-pill {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #18202c;
+}
+.hc-cat-pill-cut { border: 1.5px solid #2B78C5; }
+.hc-cat-pill-kin { border: 1.5px solid #DF6528; }
+</style>
 
-- **Cutaneous:** `thermal`, `stiffness`, `friction`, `vibration`
-- **Kinesthetic:** `impact`, `motion`, `resistance`, `weight magnitude`, `weight distribution`, `shape`
+<div class="hc-cat-grid">
+  <div class="hc-cat-card">
+    <div class="hc-cat-hdr hc-cat-cut">Cutaneous</div>
+    <div class="hc-cat-sub">Localized skin stimulation (mechanoreceptors &amp; thermoreceptors)</div>
+    <div class="hc-cat-pills">
+      <span class="hc-cat-pill hc-cat-pill-cut">thermal</span>
+      <span class="hc-cat-pill hc-cat-pill-cut">stiffness</span>
+      <span class="hc-cat-pill hc-cat-pill-cut">friction</span>
+      <span class="hc-cat-pill hc-cat-pill-cut">vibration</span>
+    </div>
+  </div>
+  <div class="hc-cat-card">
+    <div class="hc-cat-hdr hc-cat-kin">Kinesthetic</div>
+    <div class="hc-cat-sub">Forces, posture &amp; limb movement (muscles, tendons &amp; joints)</div>
+    <div class="hc-cat-pills">
+      <span class="hc-cat-pill hc-cat-pill-kin">impact</span>
+      <span class="hc-cat-pill hc-cat-pill-kin">motion</span>
+      <span class="hc-cat-pill hc-cat-pill-kin">resistance</span>
+      <span class="hc-cat-pill hc-cat-pill-kin">weight magnitude</span>
+      <span class="hc-cat-pill hc-cat-pill-kin">weight distribution</span>
+      <span class="hc-cat-pill hc-cat-pill-kin">shape</span>
+    </div>
+  </div>
+</div>
 
 *Reference:* Olaya-Figueroa, J. F., Kalus, A., Streicher, F., & Wolf, K. (2026). *LeverForce: Rendering Versatile Haptic Feedback for VR Controllers using Weight-Shifting*. In Proceedings of the 25th International Conference on Mobile and Ubiquitous Multimedia (MUM '26), Glasgow, UK. [https://doi.org/10.1145/3861188.3861231](https://doi.org/10.1145/3861188.3861231)
 

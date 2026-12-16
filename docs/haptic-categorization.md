@@ -50,8 +50,6 @@ This categorization groups **92 actuated handheld haptic controllers** by haptic
 .hc-pill-kin { border: 1.5px solid #DF6528; }
 
 .hc-table-wrap {
-  max-height: 78vh;
-  overflow: auto;
   margin: 16px auto;
   width: fit-content;
   max-width: 100%;

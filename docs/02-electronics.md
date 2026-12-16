@@ -1,6 +1,6 @@
 # M2: Haptic & Visual Experience
 
-This milestone establishes the **initial Bill of Materials (BOM)**, wires your input(s) and at least two haptic actuators on a breadboard (no custom PCB), documents the circuit in **KiCad**, defines your **haptic cues**, and connects **Arduino UNO / ESP32** to your visual/interactive experience (**Processing**, **p5.js**, **Unity 3D**, or **Three.js**).
+This milestone establishes the **initial Bill of Materials (BOM)**, wires your input(s) and at least two haptic actuators on a breadboard, documents the circuit in **KiCad**, defines your **haptic cues**, and connects **Arduino UNO / ESP32** to your visual/interactive experience (**Processing**, **p5.js**, **Unity 3D**, or **Three.js**).
 
 {{BOM}}
 
@@ -25,6 +25,8 @@ Check the full list of available lab components and the Group Starter Kit in `el
 > - **Keep the Microcontroller Outside the Device (Recommended):** Especially when your controller is compact, keep the **Arduino / ESP32 outside the 3D-printed housing** (connected via a clean cable bundle) instead of squeezing the board inside. This reduces mechanical and wiring complexity and makes debugging much easier.
 
 ## Reviewing the Schematic in KiCad & KiCanvas
+
+> **Note on Custom PCBs:** A custom PCB is **not required** for this course (solderless breadboard and modular wiring are sufficient), but you are welcome to design one if needed for your project.
 
 1. Store your KiCad project files inside `electronics/` (`.kicad_pro` and `.kicad_sch`).
 2. Export a readable PDF (`electronics/schematic.pdf`) after major changes.

@@ -20,25 +20,25 @@ CustomCategories:
     DisplayName: Prototyping Materials
 
 Navigation:
-  - Title: Home
+  - Title: "Home"
     Link: index.md
-  - Title: M1: Concept Prototype
+  - Title: "M1: Concept Prototype"
     Link: 01-cardboard.md
-  - Title: M2: Haptic & Visual Experience
+  - Title: "M2: Haptic & Visual Experience"
     Link: 02-electronics.md
-  - Title: M3: First iteration
+  - Title: "M3: First iteration"
     Link: 03-cad.md
-  - Title: M4: Mid-Term Demo
+  - Title: "M4: Mid-Term Demo"
     Link: 04-midterm.md
-  - Title: M5: Final Project Demo
+  - Title: "M5: Final Project Demo"
     Link: 05-final-demo.md
-  - Title: M6: Final Documentation
+  - Title: "M6: Final Documentation"
     Link: 06-final-docs.md
-  - Title: Haptic Controller Categorization
+  - Title: "Haptic Controller Categorization"
     Link: haptic-categorization.md
-  - Title: Lab Components
+  - Title: "Lab Components"
     Link: lab-components.md
-  - Title: Optional Tools & AI
+  - Title: "Optional Tools & AI"
     Link: optional-ai-tools.md
 
 ExtraPagesForPDF:

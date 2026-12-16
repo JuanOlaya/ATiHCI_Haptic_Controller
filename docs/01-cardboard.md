@@ -31,7 +31,7 @@ Replace the example rows with your planned user input(s) and at least **two diff
 
 ## Cardboard Prototype Photos & Dimensions
 
-*(Add 2–3 photos of your cardboard iterations in `docs/images/` and embed them here using `![Caption](images/m1-prototype.jpg)`.)*
+*(Add 2–3 photos of your cardboard iterations in `docs/images/` — for example `docs/images/m1-prototype.jpg` — and embed them here.)*
 
 Record key approximate dimensions to carry into [M3: First iteration](03-cad.md):
 
@@ -40,3 +40,5 @@ Record key approximate dimensions to carry into [M3: First iteration](03-cad.md)
 | Overall width × height × depth | *(e.g., 120 × 45 × 38)* | *(Grip comfort notes)* |
 | Actuator / sensor bay | *(e.g., 30 × 20 × 15)* | *(Clearance for wires)* |
 | Cable exit | *(e.g., Ø 8)* | *(Bottom / rear routing)* |
+
+*(Update these dimensions after testing the cardboard prototype with your hand before moving to 3D modelling.)*

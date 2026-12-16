@@ -269,6 +269,10 @@ table.hc-tax td.hc-hand { white-space: nowrap; color: #475569; border-left: 1px 
 </div>
 
 <p class="hc-caption">
-  <strong>Table 1:</strong> Categorization of 92 actuated handheld haptic controllers by modality, perceived sensation, actuation mechanism, and hand area. Devices highlighted in bold (<strong><em>LeverForce</em></strong>, <strong><em>HapticCollider</em></strong>) are BHT research prototypes; <strong>WH</strong> stands for whole hand.<br>
   <strong>Reference:</strong> Olaya-Figueroa, J. F., Kalus, A., Streicher, F., &amp; Wolf, K. (2026). <em>LeverForce: Rendering Versatile Haptic Feedback for VR Controllers using Weight-Shifting</em>. In Proceedings of the 25th International Conference on Mobile and Ubiquitous Multimedia (MUM '26), Glasgow, UK. <a href="https://doi.org/10.1145/3861188.3861231" target="_blank" rel="noopener">https://doi.org/10.1145/3861188.3861231</a>
 </p>
+
+**Notes:**
+
+- Devices highlighted in bold (**LeverForce**, **HapticCollider**) are BHT research prototypes.
+- In entries with two hand areas, **WH** stands for whole hand.

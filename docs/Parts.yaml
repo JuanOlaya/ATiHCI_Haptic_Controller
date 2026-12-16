@@ -2,6 +2,7 @@ Arduino_UNO_R4:
   Name: Arduino UNO R4 Minima
   Description: Primary 32-bit microcontroller board (Renesas RA4M1, USB-C, 5V logic, onboard DAC)
   Specs:
+    Kit: Starter Kit
     German: Arduino UNO R4 Minima (Mikrocontroller-Board)
     Voltage: 5 V
     Interface: USB-C
@@ -47,6 +48,7 @@ Vibration_Motor_Iduino:
   Name: Iduino Vibration Motor Module (TC-9520268)
   Description: Compact Arduino-compatible vibration motor module for cutaneous haptic feedback
   Specs:
+    Kit: Starter Kit
     German: Vibrationsmotor-Modul
     Voltage: 5 V
   Suppliers:
@@ -294,6 +296,7 @@ Jumper_Wires_Kit:
   Name: 40-pin DuPont Jumper Wire Set (F-F, M-M, F-M, 20cm)
   Description: Assorted prototyping hookup wires
   Specs:
+    Kit: Starter Kit
     German: Jumper-Kabel-Set (Steckbrücken, 20 cm)
   Suppliers:
     BerryBase:
@@ -304,6 +307,7 @@ USB_C_Data_Cable:
   Name: USB-C Data Cable
   Description: Data-capable USB-C cable for programming and Serial communication
   Specs:
+    Kit: Starter Kit
     German: USB-C Datenkabel
 
 External_Power_Supply:
@@ -323,12 +327,14 @@ M3_Screw_10mm:
   Name: M3 x 10 mm Machine Screw (Standard)
   Description: Standard fastener for joining the two hollow halves and mounting internal components (M2 or M4 may also be used where needed)
   Specs:
+    Kit: Starter Kit
     German: M3-Schraube (Standard)
 
 M3_Threaded_Insert:
   Name: M3 Heat-Set Brass Threaded Insert (Standard)
   Description: Standard brass threaded insert pressed into 3D-printed supporting rings for reusable fastening (M2 or M4 inserts may also be used as needed)
   Specs:
+    Kit: Starter Kit
     German: M3-Gewindeeinsatz / Einschmelzmutter (Messing, Standard)
 
 M2_Screw_And_Insert:
@@ -371,6 +377,7 @@ Digital_Caliper:
   Name: Digital Caliper
   Description: Precision caliper for measuring physical electronic components before 3D modelling
   Specs:
+    Kit: Starter Kit
     German: Digitaler Messschieber
   Suppliers:
     Conrad:
@@ -381,6 +388,7 @@ Digital_Multimeter:
   Name: Digital Multimeter
   Description: Tool for checking continuity, supply voltage, and wiring
   Specs:
+    Kit: Starter Kit
     German: Digitales Multimeter
   Suppliers:
     Conrad:

@@ -2,8 +2,6 @@
 
 *(Template — document your hardware components in `docs/Parts.yaml`, wiring, Arduino code, visual/interactive experience, and haptic cue parameters. See [Technical Stack](technical-stack.md) for power, KiCad, Serial protocol, and Wokwi guidelines, and [Lab Components](lab-components.md) for available lab hardware.)*
 
-{{BOM}}
-
 ## Hardware Components
 
 GitBuilding aggregates the parts referenced below (defined in `docs/Parts.yaml`) into the unified [Bill of Materials](index_BOM.html). Update the list and quantities to match your controller:

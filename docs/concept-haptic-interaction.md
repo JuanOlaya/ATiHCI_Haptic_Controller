@@ -2,8 +2,6 @@
 
 *(Template — replace the italicized prompts and example rows below with your team's concept, related work, haptic interaction mapping, and low-fidelity prototype. See [Project Requirements](project-requirements.md), [Haptic Controller Categorization](haptic-categorization.md), and [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html) for reference.)*
 
-{{BOM}}
-
 ## Concept & Goal
 
 - **Target Experience & Users:** *(Describe the video game or interactive experience and who it is designed for.)*

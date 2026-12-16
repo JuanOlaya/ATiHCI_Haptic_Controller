@@ -262,5 +262,6 @@ table.hc-tax td.hc-hand { white-space: nowrap; color: #475569; border-left: 1px 
 </div>
 
 **Notes:**
+
 - Devices highlighted in bold (**LeverForce**, **HapticCollider**) are BHT research prototypes.
 - In entries with two hand areas, **WH** stands for whole hand.

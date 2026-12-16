@@ -7,7 +7,7 @@ This milestone delivers your **First Iteration**: a customized, modular **3D-pri
 ## Mechanical & 3D-Printed Parts
 
 - Print the [3D-Printed Haptic Controller Enclosure](Parts.yaml#Controller_Shell_3D){Qty: 1, Cat: PrintedPart} (two hollow halves) from `cad/exports/enclosure.stl`.
-- **All internal components** (including vibration motors, servos, sensors, and microcontroller boards) as well as the two enclosure halves must be securely fastened with **screws and heat-set threaded inserts**. **M3 is the standard** — use [M3 x 10 mm Screws](Parts.yaml#M3_Screw_10mm){Qty: 4, Cat: Fastener} and [M3 Heat-Set Brass Threaded Inserts](Parts.yaml#M3_Threaded_Insert){Qty: 4, Cat: Fastener} by default (**M2** or **M4** may also be used when required by a component's mounting holes). Assemble with a [Screwdriver](Parts.yaml#Screwdriver_Hex){Qty: 1, Cat: Tool}.
+- **All components mounted inside the enclosure** (including vibration motors, servos, and sensors) as well as the two enclosure halves must be securely fastened with **screws and heat-set threaded inserts**. **M3 is the standard** — use [M3 x 10 mm Screws](Parts.yaml#M3_Screw_10mm){Qty: 4, Cat: Fastener} and [M3 Heat-Set Brass Threaded Inserts](Parts.yaml#M3_Threaded_Insert){Qty: 4, Cat: Fastener} by default (**M2** or **M4** may also be used when required by a component's mounting holes). Assemble with a [Screwdriver](Parts.yaml#Screwdriver_Hex){Qty: 1, Cat: Tool}. *(Tip: keeping the Arduino board outside the enclosure is recommended for compact devices.)*
 
 ## Recommended CAD & Verification Workflow (Autodesk Fusion)
 
@@ -18,7 +18,7 @@ This milestone delivers your **First Iteration**: a customized, modular **3D-pri
    - **Connect screw and insert supports to the device walls** to make them stronger, and **make the rings thick enough** around the threaded inserts.
    - **Avoid modeling printer supports in CAD:** the slicer software (**Bambu Studio**) handles print supports automatically.
 2. **Virtual Fit & Mechanical Motion Check (before printing):**
-   - Import `.step` models of your physical electronics (Arduino/ESP32, MG90S servo, buttons, encoders, battery pack) into your Fusion assembly.
+   - Import `.step` models of the components placed inside the housing (MG90S servo, vibration motor, buttons, encoders, etc.) into your Fusion assembly.
    - Use **Section Analysis** and **Interference Check** to verify clearances (`+0.3` to `+0.4 mm` for FDM PLA) and cable routing.
    - If your controller has moving parts (e.g., a servo driving a lever), simulate the motion directly in Fusion (**Revolute Joint + Motion Study / Contact Sets**) before printing.
 3. **3D Printing Options (BHT Berlin):**

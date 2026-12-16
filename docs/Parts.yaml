@@ -115,13 +115,9 @@ USB_C_Data_Cable:
   Name: USB-C Data Cable
   Description: Data-capable USB-C cable for programming and Serial/WebSerial communication
 
-Battery_Holder_4xAA:
-  Name: 4x AA Battery Holder (6V, with Switch)
-  Description: External 6V battery pack for powering motors/actuators safely
-  Suppliers:
-    Roboter-Bausatz:
-      PartNo: BAT-4XAA-SW
-      Link: https://www.roboter-bausatz.de/p/batteriehalter-fuer-4x-aa-batterien-6v-mit-an-aus-schalter
+External_Power_Supply:
+  Name: External DC Power Supply (5V / 6V / 12V)
+  Description: External regulated DC power supply for powering Arduino and high-current haptic actuators safely (shared GND)
 
 Controller_Shell_3D:
   Name: 3D-Printed Haptic Controller Enclosure (Two Hollow Halves)

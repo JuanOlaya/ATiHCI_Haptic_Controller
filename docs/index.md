@@ -14,8 +14,8 @@ Replace this section with a short description of your haptic controller concept 
 - **Goal:** Improve **realism** or **usability / accessibility** (including for people with disabilities) in a video game or interactive experience.
 - **Haptic Output & Input:** **Minimum two different kinds of haptic output** and **at least one input**.
 - **Interaction Mapping:** Map interactive / game mechanics to distinct haptic cues.
-- **Microcontroller & Software:** **Arduino** (UNO), **ESP32**, or **Raspberry Pi** + **Processing** / **p5.js** (2D) or **Unity 3D**.
-- **Physical Enclosure & Mounting:** **Customized, modular (two hollow halves), and 3D printed** — handheld, wearable (compact), or grounded. All internal components (such as vibration motors, servos, sensors, and boards) and the enclosure halves must be fastened with **screws and threaded inserts** (**M3 is the standard**; **M2** or **M4** may also be used as needed).
+- **Microcontroller, Power & Software:** **Arduino** (UNO), **ESP32**, or **Raspberry Pi** powered with an **external power supply** (keeping the **Arduino outside the device** is recommended, especially for compact controllers, to avoid unnecessary integration complexity) + **Processing** / **p5.js** (2D) or **Unity 3D**.
+- **Physical Enclosure & Mounting:** **Customized, modular (two hollow halves), and 3D printed** — handheld, wearable (compact), or grounded. All components mounted inside the enclosure (such as vibration motors, servos, and sensors) and the enclosure halves must be fastened with **screws and threaded inserts** (**M3 is the standard**; **M2** or **M4** may also be used as needed).
 - **Team Size:** Individual or up to **3 students** per group.
 
 ## Build & Development Milestones

@@ -12,15 +12,26 @@ Build a customized, modular (two hollow halves), 3D-printed haptic controller fo
 
 ## Project Requirements
 
-Every semester project (individual or groups of **up to 3 students**) must fulfill the following requirements:
+Every semester project (individual or groups of up to 3 students) must fulfill the following requirements:
 
-- **Goal:** Build a customized haptic controller or device for a **video game or interactive experience** that improves **realism** or **usability / accessibility** (including for people with disabilities).
-- **Haptic Output:** Implement a minimum of **two different kinds of haptic output** (cutaneous and/or kinesthetic).
+- **Goal:** Build a customized haptic controller or device for a video game or interactive experience that improves realism or usability / accessibility (including for people with disabilities).
+- **Haptic Output:** Implement a minimum of **two different kinds of haptic output** (cutaneous and/or kinesthetic — see categorization below).
 - **User Input:** Include at least one user input (e.g., button, joystick, rotary encoder, or IMU).
-- **Interaction Mapping:** Explicitly **map interactive / game mechanics to haptic feedback** (distinct haptic cues).
-- **Microcontroller & Power:** **Arduino UNO**, **ESP32**, or **Raspberry Pi**, powered via USB and/or an **external DC power supply** (no internal battery pack needed). Keeping the **Arduino outside the 3D-printed controller** is recommended — especially for compact devices — to avoid extra internal wiring and integration complexity.
-- **Visual / Interactive Experience:** **Processing** or **p5.js** (2D), alternatively **Unity 3D**. *(Only the serial port connection between **Processing and Arduino** is shown in class; students who choose **p5.js** or **Unity 3D** can explore and implement the connection on their own.)*
-- **3D-Printed Enclosure & Mounting:** **Customized, modular (two hollow halves), and 3D printed** as either a **handheld / wearable** (compact) or **grounded** haptic device. All components placed inside the device (such as vibration motors, servos, and sensors) and the enclosure halves must be securely fastened with **screws and threaded inserts** (**M3 is the standard**; **M2** or **M4** may also be used when required by a component).
+- **Interaction Mapping:** Map interactive / game mechanics to distinct haptic cues.
+- **Microcontroller, Power & Software:** Arduino UNO, ESP32, or Raspberry Pi powered with an external power supply (keeping the Arduino outside the 3D-printed controller is recommended, especially for compact devices, to avoid extra internal wiring and integration complexity) + Processing / p5.js (2D) or Unity 3D. *(Only the serial port connection between Processing and Arduino is shown in class; students choosing p5.js or Unity 3D can explore and implement the connection on their own.)*
+- **Physical Enclosure & Mounting:** Customized, modular (two hollow halves), and 3D printed — handheld, wearable (compact), or grounded. All components placed inside the device (such as vibration motors, servos, and sensors) and the enclosure halves must be securely fastened with screws and threaded inserts (M3 is the standard; M2 or M4 may also be used when required by a component).
+- **Team Size:** Individual or up to 3 students per group.
+
+### Haptic Sensations Categorization
+
+To fulfill the requirement of **two different kinds of haptic output**, choose and combine sensations from the cutaneous and kinesthetic categories:
+
+![Haptic sensations categorization — Cutaneous and Kinesthetic](docs/images/haptic-sensations-categorization.png)
+
+- **Cutaneous:** `thermal`, `stiffness`, `friction`, `vibration`
+- **Kinesthetic:** `impact`, `motion`, `resistance`, `weight magnitude`, `weight distribution`, `shape`
+
+*Reference:* Olaya-Figueroa, J. F., Kalus, A., Streicher, F., & Wolf, K. (2026). *LeverForce: Rendering Versatile Haptic Feedback for VR Controllers using Weight-Shifting*. In Proceedings of the 25th International Conference on Mobile and Ubiquitous Multimedia (MUM '26), Glasgow, UK. [https://doi.org/10.1145/3861188.3861231](https://doi.org/10.1145/3861188.3861231)
 
 ---
 

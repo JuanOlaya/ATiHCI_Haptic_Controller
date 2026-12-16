@@ -11,13 +11,24 @@ Replace this section with a short description of your haptic controller concept 
 
 ## Project Requirements
 
-- **Goal:** Improve **realism** or **usability / accessibility** (including for people with disabilities) in a video game or interactive experience.
-- **Haptic Output:** Implement a minimum of **two different kinds of haptic output** (cutaneous and/or kinesthetic).
+- **Goal:** Improve realism or usability / accessibility (including for people with disabilities) in a video game or interactive experience.
+- **Haptic Output:** Implement a minimum of **two different kinds of haptic output** (cutaneous and/or kinesthetic — see categorization below).
 - **User Input:** Include at least one user input (e.g., button, joystick, rotary encoder, or IMU).
 - **Interaction Mapping:** Map interactive / game mechanics to distinct haptic cues.
-- **Microcontroller, Power & Software:** **Arduino UNO**, **ESP32**, or **Raspberry Pi** powered with an **external power supply** (keeping the **Arduino outside the device** is recommended, especially for compact controllers, to avoid unnecessary integration complexity) + **Processing** / **p5.js** (2D) or **Unity 3D**. *(Note: only the serial port connection between **Processing and Arduino** is shown in the course; teams choosing **p5.js** or **Unity 3D** are responsible for setting up their own connection.)*
-- **Physical Enclosure & Mounting:** **Customized, modular (two hollow halves), and 3D printed** — handheld, wearable (compact), or grounded. All components mounted inside the enclosure (such as vibration motors, servos, and sensors) and the enclosure halves must be fastened with **screws and threaded inserts** (**M3 is the standard**; **M2** or **M4** may also be used as needed).
-- **Team Size:** Individual or up to **3 students** per group.
+- **Microcontroller, Power & Software:** Arduino UNO, ESP32, or Raspberry Pi powered with an external power supply (keeping the Arduino outside the device is recommended, especially for compact controllers, to avoid unnecessary integration complexity) + Processing / p5.js (2D) or Unity 3D. *(Note: only the serial port connection between Processing and Arduino is shown in the course; teams choosing p5.js or Unity 3D are responsible for setting up their own connection.)*
+- **Physical Enclosure & Mounting:** Customized, modular (two hollow halves), and 3D printed — handheld, wearable (compact), or grounded. All components mounted inside the enclosure (such as vibration motors, servos, and sensors) and the enclosure halves must be fastened with screws and threaded inserts (M3 is the standard; M2 or M4 may also be used as needed).
+- **Team Size:** Individual or up to 3 students per group.
+
+### Haptic Sensations Categorization
+
+To fulfill the requirement of **two different kinds of haptic output**, choose and combine sensations from the cutaneous and kinesthetic categories:
+
+![Haptic sensations categorization — Cutaneous and Kinesthetic](images/haptic-sensations-categorization.png)
+
+- **Cutaneous:** `thermal`, `stiffness`, `friction`, `vibration`
+- **Kinesthetic:** `impact`, `motion`, `resistance`, `weight magnitude`, `weight distribution`, `shape`
+
+*Reference:* Olaya-Figueroa, J. F., Kalus, A., Streicher, F., & Wolf, K. (2026). *LeverForce: Rendering Versatile Haptic Feedback for VR Controllers using Weight-Shifting*. In Proceedings of the 25th International Conference on Mobile and Ubiquitous Multimedia (MUM '26), Glasgow, UK. [https://doi.org/10.1145/3861188.3861231](https://doi.org/10.1145/3861188.3861231)
 
 ## Build & Development Milestones
 

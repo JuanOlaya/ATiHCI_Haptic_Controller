@@ -18,7 +18,7 @@ Every semester project (individual or groups of up to 3 students) must fulfill t
 - **Haptic Output:** Implement a minimum of **two different kinds of haptic output** (cutaneous and/or kinesthetic — see categorization below).
 - **User Input:** Include at least one user input (e.g., button, joystick, rotary encoder, or IMU).
 - **Interaction Mapping:** Map interactive / game mechanics to distinct haptic cues.
-- **Microcontroller, Power & Software:** Arduino UNO, ESP32, or Raspberry Pi powered with an external power supply (keeping the Arduino outside the 3D-printed controller is recommended, especially for compact devices, to avoid extra internal wiring and integration complexity) + Processing / p5.js (2D) or Unity 3D. *(Only the serial port connection between Processing and Arduino is shown in class; students choosing p5.js or Unity 3D can explore and implement the connection on their own.)*
+- **Microcontroller, Power & Software:** Arduino UNO, ESP32, or Raspberry Pi powered with an external power supply (keeping the Arduino outside the 3D-printed controller is recommended, especially for compact devices, to avoid extra internal wiring and integration complexity) + Processing / p5.js (2D), or Unity 3D / Three.js (3D).
 - **Physical Enclosure & Mounting:** Customized, modular (two hollow halves), and 3D printed — handheld, wearable (compact), or grounded. All components placed inside the device (such as vibration motors, servos, and sensors) and the enclosure halves must be securely fastened with screws and threaded inserts (M3 is the standard; M2 or M4 may also be used when required by a component).
 - **Team Size:** Individual or up to 3 students per group.
 
@@ -39,7 +39,7 @@ To fulfill the requirement of **two different kinds of haptic output**, choose a
 | **Electronics Schematic** | [KiCad](https://www.kicad.org/) + [KiCanvas](https://kicanvas.org/) | Draw clean `.kicad_sch` wiring schematics (no PCB fabrication required) and inspect them directly in the browser. |
 | **3D Parametric CAD** | [Autodesk Fusion](https://www.autodesk.com/products/fusion-360/overview) *(BHT Edu license)* | Design customized modular enclosures (two hollow halves, M3 screws & threaded inserts), run virtual fit & mechanical motion checks, and export `.step` / `.stl` for 3D printing. |
 | **Microcontroller Code** | **Arduino UNO R4** *(primary)* or **ESP32** | Real-time sensor reading, haptic actuator driving, and serial communication via Arduino IDE or PlatformIO. |
-| **Visual / Interactive Experience** | **Processing**, **p5.js** *(WebSerial)*, or **Unity 3D** | Video game or interactive experience with mechanics, collisions, visuals, and bidirectional communication with the haptic controller. |
+| **Visual / Interactive Experience** | **Processing**, **p5.js**, **Unity 3D**, or **Three.js** | Video game or interactive experience with mechanics, collisions, visuals, and bidirectional communication with the haptic controller. |
 
 ---
 

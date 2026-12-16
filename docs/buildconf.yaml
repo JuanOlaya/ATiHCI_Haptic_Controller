@@ -21,7 +21,7 @@ CustomCategories:
 
 Navigation:
   - Title: "Home"
-    Link: index.md
+    Link: index.html
   - Title: "M1: Concept Prototype"
     Link: 01-cardboard.md
   - Title: "M2: Haptic & Visual Experience"

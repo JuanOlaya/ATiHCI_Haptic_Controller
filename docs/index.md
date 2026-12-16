@@ -107,7 +107,7 @@ To fulfill the requirement of **two different kinds of haptic output**, choose a
 Follow the milestones in order. GitBuilding automatically aggregates every referenced part into the complete Bill of Materials.
 
 - [M1: Concept Prototype](01-cardboard.md){step} — Form factor, ergonomics, Haptic Controller Cards ideation, and low-fidelity (e.g., cardboard) prototype.
-- [M2: Haptic & Visual Experience](02-electronics.md){step} — Initial BOM, breadboard wiring (no PCB) with Arduino UNO / ESP32, KiCad schematic (KiCanvas), defining haptic cues, and Processing / p5.js / Unity / Three.js connection.
+- [M2: Haptic & Visual Experience](02-electronics.md){step} — Initial BOM, breadboard wiring with Arduino UNO / ESP32, KiCad schematic (optional), defining haptic cues, and Processing / p5.js / Unity / Three.js connection.
 - [M3: First iteration](03-cad.md){step} — Modular enclosure (two hollow halves, M3 screws & threaded inserts) in Autodesk Fusion, Bambu Studio preview, first 3D print, and first working electronic features.
 - [M4: Mid-Term Demo](04-midterm.md){step} — Remaining electronics integrated inside the 3D-printed enclosure, refined haptic cues, and working mid-term demo (30% of the final grade).
 - [M5: Final Project Demo](05-final-demo.md){step} — Final 3D-printed enclosure & assembly, polished haptic & visual experience, and 10-minute live demo for peer testing (25% of the final grade).
@@ -122,7 +122,7 @@ Follow the milestones in order. GitBuilding automatically aggregates every refer
 | Microcontroller | Arduino UNO, ESP32, or Raspberry Pi | Input reading, haptic actuator driving, and serial communication (powered with an external DC supply). |
 | Visual / Interactive Experience | Processing, p5.js, Unity 3D, or Three.js | Video game or interactive experience with mechanics, collisions, visuals, and communication with the haptic controller. |
 | 3D Modelling | [Autodesk Fusion](https://www.autodesk.com/products/fusion-360/overview) | Free BHT educational license for modeling two hollow halves with wall-connected M3 screw/insert supports and exporting `.step` / `.stl` files for 3D printing. |
-| Electronics Schematic | [KiCad](https://www.kicad.org/) + [KiCanvas](https://kicanvas.org/) | Clean `.kicad_sch` wiring schematics inspected directly in the browser (custom PCB is not required, but welcome if needed). |
+| Electronics Schematic *(Optional)* | [KiCad](https://www.kicad.org/) + [KiCanvas](https://kicanvas.org/) | Optional `.kicad_sch` wiring schematics inspected directly in the browser (custom PCB is not required, but welcome if needed). |
 | Documentation & BOM | [GitBuilding](https://gitbuilding.io/) | Step-by-step hardware documentation and unified Bill of Materials published on GitHub Pages (or exported as a PDF for private submissions). |
 
 ---

@@ -1,15 +1,18 @@
 # M5: Final Project Demo
 
-This milestone accounts for 25% of the final grade and focuses on your final 3D-printed hardware iteration, polished visuo-haptic interaction, and live peer-testing demo.
+*(Template — document your final prototype refinements, final 3D-printed assembly, and observations from live peer testing. See [Project Requirements](project-requirements.md) for live demo format and grading details.)*
 
-## Final Prototype Polish
+## Final Hardware & Software Improvements
 
-- Incorporate feedback from the Mid-Term Demo (ergonomics, cable routing, M3 screw/insert tolerances, actuator mounting).
-- Print the final 3D-printed housing halves (via [GLASBOX](https://projekt.bht-berlin.de/zukunftstadt/glasbox)) and complete clean mechanical assembly.
-- Polish game / interactive mechanics and fine-tune haptic cue intensity, timing, and responsiveness.
+- **Hardware / 3D Model Changes:** *(Summarize ergonomics, wall/insert tolerances, actuator mounting, and cable strain-relief improvements made after the Mid-Term Demo.)*
+- **Interaction & Haptic Tuning:** *(Describe final adjustments to game/interactive mechanics and haptic cue intensity, timing, or responsiveness.)*
 
-## Live Demo Guidelines
+## Final Prototype Assembly
 
-- **Maximum presentation time:** 10 minutes.
-- **Format:** Present your 3D-printed haptic controller and the video game or interactive experience live — slides are optional.
-- **Peer testing:** Classmates will test the haptic experience hands-on, so verify power supply stability, cable strain relief, and reliable serial reconnection beforehand.
+- **Photos:** *(Add photos of your final 3D-printed controller, clean internal wiring, and demo station setup.)*
+- **Reliability Notes:** *(Briefly note power supply setup and serial connection stability during extended use.)*
+
+## Peer-Testing Observations
+
+- **What Worked Well:** *(Summarize how classmates perceived your haptic cues during hands-on testing.)*
+- **Lessons Learned:** *(Note any unexpected user behaviors or ideas for future iterations.)*

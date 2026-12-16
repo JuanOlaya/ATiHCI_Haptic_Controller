@@ -10,6 +10,14 @@ Every semester project in **Advanced Topics in Human Computer Interaction (ATiHC
 - **Physical Housing & Mounting:** Customized, modular (two hollow halves), and 3D printed — handheld, wearable (compact), or grounded. All components mounted inside the housing (such as vibration motors, servos, and sensors) and the two housing halves must be fastened with screws and threaded inserts (M3 is the standard; M2 or M4 may also be used as needed).
 - **Team Size:** Individual or up to 3 students per group.
 
+## Grading & Delivery Guidelines
+
+- **Mid-Term Demo (30%):** Live demonstration of your integrated mid-term prototype (electronics mounted in the 3D-printed housing + visual/interactive experience + tuned haptic cues) for coaching feedback.
+- **Final Project Demo (25%):** Live 10-minute maximum presentation of your final 3D-printed haptic controller and interactive experience (slides are optional), followed by hands-on peer testing with classmates.
+- **Final Documentation (5%):** Complete GitBuilding documentation and unified Bill of Materials (`docs/Parts.yaml`), including required photos (hands-on interaction + internal hardware), a recommended 30–60 s demo video (YouTube, Vimeo, or BHT Cloud link), [GLASBOX Makerspace](https://projekt.bht-berlin.de/zukunftstadt/glasbox) credit if used, and `AI_USAGE.md` in compliance with BHT Berlin AM 26/2026.
+  - **Public delivery:** Publish on GitHub Pages (optional: itch.io showcase or PDF).
+  - **Private delivery (no online publication):** Download the auto-generated `gitbuilding-pdf` artifact from GitHub Actions (or run `gitbuilding build-pdf` locally) and submit the PDF.
+
 ## Haptic Controller Categorization
 
 To fulfill the requirement of **two different kinds of haptic output**, choose and combine haptic sensations from the cutaneous and kinesthetic categories (see the full 92-VR-controller matrix in [Haptic Controller Categorization](haptic-categorization.md)):

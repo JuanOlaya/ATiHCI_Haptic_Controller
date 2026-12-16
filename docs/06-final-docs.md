@@ -1,20 +1,26 @@
 # M6: Final Documentation
 
-This milestone accounts for 5% of the final grade — complete and submit your unified project documentation and Bill of Materials (BOM).
+*(Template — complete this page as the final delivery of your project. See [Project Requirements](project-requirements.md) for public GitHub Pages vs. private PDF submission options.)*
 
-## Final Documentation Checklist
+## Final Controller Photos
 
-- **Required Photos (add to `docs/images/`):**
-  - Photos of the 3D-printed controller while a user is interacting (focus on their hands).
-  - Photos of the internal hardware components and assembly.
-- **Demo Video (recommended):**
-  - Record a short demo video (30–60 s) showing the controller and haptic feedback in action alongside the visual / interactive experience.
-  - Upload it online to YouTube (e.g., unlisted), Vimeo, or BHT Cloud and include the link (or embed) here — avoid committing large `.mp4` video files directly to Git.
-- **Project Summary, BOM & Credits:**
-  - Brief description of user inputs, at least **two different kinds of haptic output**, and mechanics-to-haptics mapping.
-  - Verify that all physical parts, actuators, 3D-printed pieces, and fasteners are up to date in `docs/Parts.yaml` so GitBuilding generates the complete BOM.
-  - Credit [GLASBOX Makerspace](https://projekt.bht-berlin.de/zukunftstadt/glasbox) if you received support or 3D printing collaboration from them.
-- **AI Transparency:** Finalize `AI_USAGE.md` at the repository root in compliance with the [*Leitlinie für den Einsatz von Künstlicher Intelligenz in der Hochschullehre an der Berliner Hochschule für Technik (BHT)* (Amtliche Mitteilung Nr. 26/2026, PDF)](https://www.bht-berlin.de/fileadmin/oe/pressestelle/amtliche_mitteilung/2026/amtliche_mitteilung_26-2026.pdf).
-- **Delivery Format (choose one):**
-  - **Public:** Publish this GitBuilding site on GitHub Pages (optional: publish a showcase page on itch.io or submit a PDF).
-  - **Private (no online publication):** Download the auto-generated GitBuilding PDF artifact (`gitbuilding-pdf`) from GitHub Actions — or run `gitbuilding build-pdf` locally — and submit the PDF.
+*(Place final high-resolution photos in `docs/images/` and embed them below:)*
+
+- **Hands-On Interaction:** *(Photo of the 3D-printed controller while a user is interacting, focusing on their hands.)*
+- **Internal Hardware & Assembly:** *(Photo showing internal electronic components, mounts, and M3 fasteners inside the housing.)*
+
+## Demo Video
+
+*(Recommended: record a 30–60 s video showing the controller and haptic feedback alongside the visual/interactive experience, upload it to YouTube — e.g., unlisted — Vimeo, or BHT Cloud, and paste the link below. Do not commit large `.mp4` files to Git.)*
+
+- **Video Link:** *(Paste URL here)*
+
+## Final Project Summary & Bill of Materials
+
+- **Summary:** *(Write a concise final overview of your user input(s), at least **two different kinds of haptic output**, and mechanics-to-haptics mapping.)*
+- **Unified BOM Check:** *(Verify that every physical part, actuator, 3D-printed piece, and fastener is up to date in `docs/Parts.yaml` and referenced in M1–M3 so GitBuilding's generated BOM is complete.)*
+
+## Credits & AI Disclosure
+
+- **GLASBOX Makerspace:** *(Credit [GLASBOX Makerspace](https://projekt.bht-berlin.de/zukunftstadt/glasbox) if you received support or 3D printing collaboration from them.)*
+- **AI Transparency:** *(Ensure `AI_USAGE.md` at the repository root is finalized in compliance with the [BHT Berlin AI Guideline (Amtliche Mitteilung Nr. 26/2026, PDF)](https://www.bht-berlin.de/fileadmin/oe/pressestelle/amtliche_mitteilung/2026/amtliche_mitteilung_26-2026.pdf).)*

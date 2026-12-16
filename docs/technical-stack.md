@@ -15,6 +15,34 @@ This page summarizes the core tools used across the semester project as well as 
 
 ---
 
+## Course Technical Workflows
+
+### Electronics, Power & Microcontroller Placement
+
+- **External Power Supply:** Power the microcontroller and high-current actuators (servos, DC/stepper motors) using an external regulated DC power supply with a shared ground (`GND`) — no internal battery pack is required.
+- **Microcontroller Placement (Recommended):** Especially when your controller is compact, keep the Arduino / ESP32 outside the 3D-printed housing (connected via a clean cable bundle) instead of squeezing the board inside. This reduces mechanical and wiring complexity and makes debugging easier.
+- **KiCad & KiCanvas Schematic** <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> — Creating a KiCad schematic is optional this semester (a custom PCB is not required; breadboard and modular wiring are sufficient, though a PCB is welcome if needed). If you create one, store `.kicad_pro` and `.kicad_sch` in `electronics/`, export `electronics/schematic.pdf`, and inspect it in the browser via [KiCanvas](https://kicanvas.org/).
+
+### Serial Communication (Arduino UNO ↔ Visual Experience)
+
+- **Course Reference Connection:** In this course, the serial port connection between Processing and Arduino (`115200 baud`, `processing.serial.*`) is demonstrated — see `firmware/arduino_uno_r4/haptic_controller.ino` and `software/processing/haptic_host.pde`.
+- **Self-Directed Alternatives:** Teams choosing p5.js (`software/p5js/`), Unity 3D (`software/unity/`), or Three.js (WebSerial / WebSocket) are welcome to explore and set up that connection independently.
+- **Starter Serial Protocol:** Both starter sketches (`firmware/arduino_uno_r4/haptic_controller.ino` and `firmware/esp32/haptic_controller_esp32.ino`) use a simple non-blocking `115200 baud` protocol:
+
+| Command | Meaning | Example |
+| :--- | :--- | :--- |
+| `P,<intensity>,<ms>` | Single haptic pulse (`0–255`, duration in ms) | `P,180,60` |
+| `S,<angle>` | Move servo to angle (`0–180` deg) | `S,90` |
+| `X` | Stop all actuators immediately | `X` |
+
+### 3D Modelling & 3D Printing (Autodesk Fusion, Bambu Studio & GLASBOX)
+
+- **Autodesk Fusion:** Provides a free educational license using your BHT Berlin email address. Model your housing split into two hollow halves (`Shell` / `Split Body`), include wall-connected screw and threaded insert supports for all internal components and for joining the two halves (M3 is the standard; M2 or M4 as needed — avoid tape or hot glue), and make supporting rings thick enough around the threaded inserts. Do not model printer supports in CAD.
+- **Bambu Studio Preview:** Preview your `.stl` in [Bambu Studio](https://bambulab.com/en/download/studio) beforehand to check wall thickness, verify that screw and insert supports are in contact with the device walls, and let the slicer generate print supports automatically.
+- **GLASBOX Makerspace:** [GLASBOX](https://projekt.bht-berlin.de/zukunftstadt/glasbox) is open every Wednesday, 14:00–18:00, where the team can help you improve your 3D model and 3D print your prototype.
+
+---
+
 ## Optional Tools & AI Workflows
 
 > **Important — BHT Berlin AI Guideline ([*Leitlinie für den Einsatz von Künstlicher Intelligenz in der Hochschullehre an der Berliner Hochschule für Technik (BHT)* — Amtliche Mitteilung Nr. 26/2026, PDF](https://www.bht-berlin.de/fileadmin/oe/pressestelle/amtliche_mitteilung/2026/amtliche_mitteilung_26-2026.pdf), § 9):**  

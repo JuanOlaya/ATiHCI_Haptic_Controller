@@ -120,6 +120,13 @@ table.hc-tax td.hc-cut-tick { color: #2870B8; }
 table.hc-tax td.hc-kin-tick { color: #DF6528; }
 table.hc-tax td.hc-mech { vertical-align: middle; font-weight: 600; color: #334155; border-left: 1px solid #cbd5e1; padding: 4px 8px; max-width: 150px; }
 table.hc-tax td.hc-hand { white-space: nowrap; color: #475569; border-left: 1px solid #e2e8f0; padding: 4px 8px; font-size: 0.76rem; }
+.hc-caption {
+  margin: 8px auto 20px auto;
+  max-width: 100%;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #475569;
+}
 </style>
 
 <div class="hc-summary">
@@ -147,6 +154,7 @@ table.hc-tax td.hc-hand { white-space: nowrap; color: #475569; border-left: 1px 
 
 - **Cutaneous sensations** stimulate receptors in the skin: *thermal* (temperature), *stiffness* (perceived firmness when pressing or squeezing), *friction* (tactile opposition when skin slides across a surface), and *vibration* (repeated mechanical skin stimulation).
 - **Kinesthetic sensations** are perceived through muscles, tendons, and joints: *impact* (brief collision impulse), *motion* (limb movement or trajectory), *resistance* (force opposing movement), *weight magnitude* (perceived heaviness), *weight distribution* (balance and center-of-mass shifts), and *shape* (object form via grasp or dynamic touch).
+- **Haptic Sensation vs. Haptic Cue:** A haptic sensation is what the user perceives (e.g., vibration, impact, resistance, shape). A haptic cue is a specific, parameterized signal (intensity, frequency, angle, duration, timing) triggered by an interactive or game event to communicate meaning (for example, a 60 ms vibration pulse when hitting a wall, or a 45° servo lever shift when picking up an object).
 
 <div class="hc-table-wrap">
   <table class="hc-tax">
@@ -260,10 +268,7 @@ table.hc-tax td.hc-hand { white-space: nowrap; color: #475569; border-left: 1px 
   </table>
 </div>
 
-**Notes:**
-
-- Devices highlighted in bold (**LeverForce**, **HapticCollider**) are BHT research prototypes.
-- In entries with two hand areas, **WH** stands for whole hand.
-
-**Reference:**  
-Olaya-Figueroa, J. F., Kalus, A., Streicher, F., & Wolf, K. (2026). *LeverForce: Rendering Versatile Haptic Feedback for VR Controllers using Weight-Shifting*. In Proceedings of the 25th International Conference on Mobile and Ubiquitous Multimedia (MUM '26), Glasgow, UK. [https://doi.org/10.1145/3861188.3861231](https://doi.org/10.1145/3861188.3861231)
+<p class="hc-caption">
+  <strong>Table 1:</strong> Categorization of 92 actuated handheld haptic controllers by modality, perceived sensation, actuation mechanism, and hand area. Devices highlighted in bold (<strong><em>LeverForce</em></strong>, <strong><em>HapticCollider</em></strong>) are BHT research prototypes; <strong>WH</strong> stands for whole hand.<br>
+  <strong>Reference:</strong> Olaya-Figueroa, J. F., Kalus, A., Streicher, F., &amp; Wolf, K. (2026). <em>LeverForce: Rendering Versatile Haptic Feedback for VR Controllers using Weight-Shifting</em>. In Proceedings of the 25th International Conference on Mobile and Ubiquitous Multimedia (MUM '26), Glasgow, UK. <a href="https://doi.org/10.1145/3861188.3861231" target="_blank" rel="noopener">https://doi.org/10.1145/3861188.3861231</a>
+</p>

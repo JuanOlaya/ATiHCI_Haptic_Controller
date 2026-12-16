@@ -7,7 +7,7 @@ Welcome to the project documentation and Bill of Materials (BOM) for Advanced To
 Replace this section with a short description of your haptic controller concept (improving realism or accessibility/usability), the target video game or interactive experience, your inputs, and at least two different kinds of haptic output.
 
 - **Ideation Reference:** [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html)
-- **Lab Hardware & Starter Kit:** See `electronics/inventory.md` in the repository.
+- **Lab Hardware & Starter Kit:** See [Lab Components](lab-components.md) (and `electronics/inventory.md` for the verification checklist).
 
 ## Project Requirements
 

@@ -4,6 +4,7 @@ Template repository for semester projects in **Advanced Topics in Human Computer
 
 Build a customized, modular (two hollow halves), 3D-printed haptic controller for a video game or interactive experience — improving realism or accessibility/usability — with **at least two different kinds of haptic output** and **at least one input**, **without requiring any paid software or external AI tools**.
 
+> **Live Documentation & BOM:** [juanolaya.github.io/advanced-topics-in-hci](https://juanolaya.github.io/advanced-topics-in-hci/)  
 > **Design Resource:** Use the interactive **[Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html)** deck to brainstorm haptic sensations, actuator choices, and interaction mappings.
 
 ![Haptic feedback actuators overview](docs/images/haptic-feedback-actuators.jpg)
@@ -56,12 +57,12 @@ In accordance with the **BHT Berlin AI Guideline** — [*Leitlinie für den Eins
 
 ## Semester Milestones
 
-1. **[M1: Concept Prototype](../../milestone/1)** — Concept (realism or accessibility), related work, [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html), at least two haptic outputs and one input, and a low-fidelity cardboard prototype ([`docs/01-cardboard.md`](docs/01-cardboard.md)).
-2. **[M2: Haptic & Visual Experience](../../milestone/2)** — Initial BOM ([`docs/Parts.yaml`](docs/Parts.yaml)), breadboard wiring, KiCad schematic (optional), Arduino/ESP32 sketch, defining haptic cues, and Processing / p5.js / Unity / Three.js connection ([`docs/02-electronics.md`](docs/02-electronics.md)).
-3. **[M3: First iteration](../../milestone/3)** — Two hollow halves in Autodesk Fusion with M3 screws & threaded inserts, Bambu Studio preview & first 3D print, first working electronic features, and list of remaining features ([`docs/03-cad.md`](docs/03-cad.md)).
-4. **[M4: Mid-Term Demo](../../milestone/4)** — Remaining electronics integrated inside the 3D-printed enclosure, refined haptic cues, and working mid-term demo — 30% of the final grade ([`docs/04-midterm.md`](docs/04-midterm.md)).
-5. **[M5: Final Project Demo](../../milestone/5)** — Final 3D print & assembly, polished haptic & visual experience, and 10-minute live demo for peer testing — 25% of the final grade ([`docs/05-final-demo.md`](docs/05-final-demo.md)).
-6. **[M6: Final Documentation](../../milestone/6)** — Final photos (controller in hands + internal hardware), recommended demo video (YouTube / Vimeo / BHT Cloud), GitBuilding docs + unified BOM published on GitHub Pages (optional: itch.io or GitBuilding PDF), GLASBOX credit if applicable, and [`AI_USAGE.md`](AI_USAGE.md) — 5% of the final grade ([`docs/06-final-docs.md`](docs/06-final-docs.md)).
+1. **[M1: Concept Prototype](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/1)** — Concept (realism or accessibility), related work, [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html), at least two haptic outputs and one input, and a low-fidelity cardboard prototype ([`docs/01-cardboard.md`](docs/01-cardboard.md)).
+2. **[M2: Haptic & Visual Experience](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/2)** — Initial BOM ([`docs/Parts.yaml`](docs/Parts.yaml)), breadboard wiring, KiCad schematic (optional), Arduino/ESP32 sketch, defining haptic cues, and Processing / p5.js / Unity / Three.js connection ([`docs/02-electronics.md`](docs/02-electronics.md)).
+3. **[M3: First iteration](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/3)** — Two hollow halves in Autodesk Fusion with M3 screws & threaded inserts, Bambu Studio preview & first 3D print, first working electronic features, and list of remaining features ([`docs/03-cad.md`](docs/03-cad.md)).
+4. **[M4: Mid-Term Demo](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/4)** — Remaining electronics integrated inside the 3D-printed housing, refined haptic cues, and working mid-term demo — 30% of the final grade ([`docs/04-midterm.md`](docs/04-midterm.md)).
+5. **[M5: Final Project Demo](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/5)** — Final 3D print & assembly, polished haptic & visual experience, and 10-minute live demo for peer testing — 25% of the final grade ([`docs/05-final-demo.md`](docs/05-final-demo.md)).
+6. **[M6: Final Documentation](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/6)** — Final photos (controller in hands + internal hardware), recommended demo video (YouTube / Vimeo / BHT Cloud), GitBuilding docs + unified BOM published on GitHub Pages (optional: itch.io or GitBuilding PDF), GLASBOX credit if applicable, and [`AI_USAGE.md`](AI_USAGE.md) — 5% of the final grade ([`docs/06-final-docs.md`](docs/06-final-docs.md)).
 
 ---
 

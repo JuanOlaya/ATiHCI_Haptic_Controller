@@ -212,7 +212,7 @@ Check the full list of available hardware in [Lab Components](lab-components.md)
 > - **External Power Supply:** Power the Arduino and high-current actuators (servos, DC/stepper motors) using an [External DC Power Supply](Parts.yaml#External_Power_Supply){Qty: 1, Cat: Electronics} with a shared ground (`GND`) — no internal battery pack is required.
 > - **Keep the Microcontroller Outside the Device (Recommended):** Especially when your controller is compact, keep the Arduino / ESP32 outside the 3D-printed housing (connected via a clean cable bundle) instead of squeezing the board inside. This reduces mechanical and wiring complexity and makes debugging much easier.
 
-## Reviewing the Schematic in KiCad & KiCanvas (Optional)
+## Reviewing the Schematic in KiCad & KiCanvas <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.65em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span>
 
 > **Optional for This Semester:** Creating a KiCad wiring schematic is optional this semester (a custom PCB is also not required — breadboard and modular wiring are sufficient, though a PCB is welcome if needed).
 
@@ -238,4 +238,4 @@ Use a table like the one below to define your cues early (revisit [Haptic Contro
 | Wall collision | `vibration` (cutaneous) | Vibration motor | 180/255 intensity, 60 ms pulse | `P,180,60` |
 | Pick up heavy object | `shape` / `motion` (kinesthetic) | MG90S micro servo | Rotate lever to 45° while held | `S,45` |
 
-> **Optional Simulation:** If you want to test basic Arduino/ESP32 wiring and code logic in the browser before connecting hardware, see the optional Wokwi (freemium) note in [Technical Stack](technical-stack.md).
+> **Browser Simulation** <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> — If you want to test basic Arduino/ESP32 wiring and code logic in the browser before connecting hardware, see the Wokwi (freemium) note in [Technical Stack](technical-stack.md).

@@ -46,7 +46,7 @@ To fulfill the requirement of **two different kinds of haptic output**, choose a
   font-size: 0.95rem;
   text-align: center;
 }
-.hc-cat-cut { background: #2B78C5; }
+.hc-cat-cut { background: #2870B8; }
 .hc-cat-kin { background: #DF6528; }
 .hc-cat-sub {
   margin-top: auto;
@@ -71,7 +71,7 @@ To fulfill the requirement of **two different kinds of haptic output**, choose a
   font-weight: 600;
   color: #18202c;
 }
-.hc-cat-pill-cut { border: 1.5px solid #2B78C5; }
+.hc-cat-pill-cut { border: 1.5px solid #2870B8; }
 .hc-cat-pill-kin { border: 1.5px solid #DF6528; }
 </style>
 

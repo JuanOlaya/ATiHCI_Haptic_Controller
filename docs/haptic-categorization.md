@@ -28,7 +28,7 @@ This categorization groups **92 actuated handheld haptic controllers** by haptic
   font-size: 0.95rem;
   text-align: center;
 }
-.hc-cut-bg { background: #2B78C5 !important; }
+.hc-cut-bg { background: #2870B8 !important; }
 .hc-kin-bg { background: #DF6528 !important; }
 .hc-box-pills {
   display: flex;
@@ -48,7 +48,7 @@ This categorization groups **92 actuated handheld haptic controllers** by haptic
   white-space: nowrap;
   color: #18202c;
 }
-.hc-pill-cut { border: 1.5px solid #2B78C5; }
+.hc-pill-cut { border: 1.5px solid #2870B8; }
 .hc-pill-kin { border: 1.5px solid #DF6528; }
 
 .hc-table-wrap {
@@ -115,9 +115,9 @@ table.hc-tax tr.hc-thesis-row { background: #fef3c7; }
 table.hc-tax tr.hc-group-start td { border-top: 1.5px solid #cbd5e1; }
 table.hc-tax td.hc-dev { white-space: nowrap; text-align: left; padding-left: 8px; padding-right: 8px; }
 table.hc-tax td.hc-dev a { color: inherit; text-decoration: none; border-bottom: 1px dotted #94a3b8; }
-table.hc-tax td.hc-dev a:hover { color: #2B78C5; border-bottom-color: #2B78C5; }
+table.hc-tax td.hc-dev a:hover { color: #2870B8; border-bottom-color: #2870B8; }
 table.hc-tax td.hc-tick { text-align: center; font-weight: 700; font-size: 0.84rem; padding: 3px 2px; width: 30px; }
-table.hc-tax td.hc-cut-tick { color: #2B78C5; }
+table.hc-tax td.hc-cut-tick { color: #2870B8; }
 table.hc-tax td.hc-kin-tick { color: #DF6528; }
 table.hc-tax td.hc-mech { vertical-align: middle; font-weight: 600; color: #334155; border-left: 1px solid #cbd5e1; padding: 4px 8px; }
 table.hc-tax td.hc-hand { white-space: nowrap; color: #475569; border-left: 1px solid #e2e8f0; padding: 4px 8px; font-size: 0.76rem; }

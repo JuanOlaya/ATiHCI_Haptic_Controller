@@ -142,8 +142,8 @@ M4_Screw_And_Insert:
   Description: Heavy-duty fastener pair for high-load actuators or grounded mounts
 
 Cardboard_Sheet:
-  Name: Corrugated Cardboard Sheet (A4)
-  Description: Low-fidelity prototyping material for Milestone 1
+  Name: Cardboard Sheet (A4)
+  Description: Low-fidelity prototyping material for Milestone 1 (regular cardboard, cardstock, or optionally corrugated cardboard)
 
 Craft_Knife:
   Name: Craft Knife & Cutting Mat

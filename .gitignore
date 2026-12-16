@@ -23,6 +23,10 @@ electronics/*.kicad_sch-bak
 electronics/fp-info-cache
 
 # SolidCraft temporary / recovery files
+
+# Local agent instructions & private course notes (never commit)
+.agents/
+TODO.md
 cad/*.tmp
 cad/*.bak
 

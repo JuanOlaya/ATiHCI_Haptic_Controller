@@ -1,6 +1,6 @@
-# M6: Final Documentation (5%)
+# M6: Final Documentation
 
-Complete and submit your unified project documentation and Bill of Materials (BOM).
+This milestone accounts for **5% of the final grade** — complete and submit your unified project documentation and Bill of Materials (BOM).
 
 ## Final Documentation Checklist
 

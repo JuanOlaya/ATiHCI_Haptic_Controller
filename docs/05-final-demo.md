@@ -1,6 +1,6 @@
-# M5: Final Project Demo (25%)
+# M5: Final Project Demo
 
-This milestone focuses on your **final 3D-printed hardware iteration**, polished visuo-haptic interaction, and the **Final Project Demo (25%)**.
+This milestone accounts for **25% of the final grade** and focuses on your **final 3D-printed hardware iteration**, polished visuo-haptic interaction, and live peer-testing demo.
 
 ## Final Prototype Polish
 

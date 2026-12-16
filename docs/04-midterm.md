@@ -1,6 +1,6 @@
-# M4: Mid-Term Demo (30%)
+# M4: Mid-Term Demo
 
-This milestone brings together your **electronics**, **haptic cues**, **3D-printed enclosure**, and **visual / interactive experience** into a working mid-term prototype for live demonstration and coaching feedback.
+This milestone accounts for **30% of the final grade** and brings together your **electronics**, **haptic cues**, **3D-printed enclosure**, and **visual / interactive experience** into a working mid-term prototype for live demonstration and coaching feedback.
 
 - **Design Reference:** Revisit the **[Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html)** deck when tuning cutaneous and kinesthetic cues.
 

@@ -1,6 +1,6 @@
 # Electronics & Software
 
-*(Template — document your hardware components in `docs/Parts.yaml`, wiring, firmware, visual/interactive experience, and haptic cue parameters. See [Technical Stack](technical-stack.md) for power, KiCad, Serial protocol, and Wokwi guidelines, and [Lab Components](lab-components.md) for available lab hardware.)*
+*(Template — document your hardware components in `docs/Parts.yaml`, wiring, Arduino code, visual/interactive experience, and haptic cue parameters. See [Technical Stack](technical-stack.md) for power, KiCad, Serial protocol, and Wokwi guidelines, and [Lab Components](lab-components.md) for available lab hardware.)*
 
 {{BOM}}
 
@@ -34,7 +34,7 @@ Replace the example rows with your implemented haptic cues and tuned parameters 
 | Wall impact | Player hits obstacle | Vibration motor — cutaneous (`vibration`) | 180/255 intensity, 60 ms pulse | `P,180,60` |
 | Heavy lift | Picking up heavy object | MG90S micro servo — kinesthetic (`shape` / `motion`) | Rotate lever to 45° while held | `S,45` |
 
-## Firmware & Visual Experience
+## Arduino Code & Visual Experience
 
-- **Firmware:** *(Link to your Arduino / ESP32 sketch in `firmware/` and briefly describe the main loop and actuator control.)*
+- **Arduino Code:** *(Link to your Arduino / ESP32 code in `firmware/` and briefly describe the main loop and actuator control.)*
 - **Visual / Interactive Experience:** *(State whether you use Processing, p5.js, Unity 3D, or Three.js, link to `software/`, and add a screenshot showing the interactive experience.)*

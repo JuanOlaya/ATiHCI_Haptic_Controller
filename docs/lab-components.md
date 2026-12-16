@@ -44,7 +44,7 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
 - [Electrolytic Capacitor 470 uF 25V](Parts.yaml#Capacitor_470uF){Qty: 3, Cat: Electronics}
 - [External DC Power Supply](Parts.yaml#External_Power_Supply){Qty: 1, Cat: Electronics}
 - [Half-Size Solderless Breadboard](Parts.yaml#Breadboard_400){Qty: 1, Cat: Electronics}
-- [40-pin DuPont Jumper Wire Set](Parts.yaml#Jumper_Wires_Kit){Qty: 5, Cat: Electronics} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">Starter Kit</span>
+- [Pin Jumper Wire Set](Parts.yaml#Jumper_Wires_Kit){Qty: 5, Cat: Electronics} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">Starter Kit</span>
 - [USB-C Data Cable](Parts.yaml#USB_C_Data_Cable){Qty: 1, Cat: Electronics} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">Starter Kit</span>
 
 ## Fasteners & Mechanical

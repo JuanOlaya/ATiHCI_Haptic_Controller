@@ -293,8 +293,8 @@ Breadboard_400:
     German: Steckbrett / Protoboard (400 Kontakte)
 
 Jumper_Wires_Kit:
-  Name: 40-pin DuPont Jumper Wire Set (F-F, M-M, F-M, 20cm)
-  Description: Assorted prototyping hookup wires
+  Name: Pin Jumper Wire Set
+  Description: Assorted prototyping hookup wires (F-F, M-M, F-M, 20cm)
   Specs:
     Kit: Starter Kit
     German: Jumper-Kabel-Set (Steckbrücken, 20 cm)

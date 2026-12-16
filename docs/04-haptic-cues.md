@@ -29,7 +29,7 @@ Document each haptic cue (e.g., *click*, *detent*, *texture*, *impact*, *resista
   - Photos of the **internal hardware components** and assembly.
 - **Project Summary & Credits:**
   - Brief description of inputs, at least two haptic outputs, and mechanics-to-haptics mapping.
-  - Credit **[GLASBOX Makerspace](https://www.bht-berlin.de/)** if you received support or 3D printing collaboration from them.
+  - Credit **[GLASBOX Makerspace](https://projekt.bht-berlin.de/zukunftstadt/glasbox)** if you received support or 3D printing collaboration from them.
 - **AI Transparency:** Finalize `AI_USAGE.md` at the repository root in compliance with the [*Leitlinie für den Einsatz von Künstlicher Intelligenz in der Hochschullehre an der Berliner Hochschule für Technik (BHT)* (Amtliche Mitteilung Nr. 26/2026, PDF)](https://www.bht-berlin.de/fileadmin/oe/pressestelle/amtliche_mitteilung/2026/amtliche_mitteilung_26-2026.pdf).
 - **Delivery Format (choose one):**
   - **Public:** Publish this GitBuilding site on **GitHub Pages** (optional: publish a showcase page on **itch.io** or submit a **PDF**).

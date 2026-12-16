@@ -22,7 +22,7 @@ This milestone delivers your **First Iteration**: a customized, modular **3D-pri
    - Use **Section Analysis** and **Interference Check** to verify clearances (`+0.3` to `+0.4 mm` for FDM PLA) and cable routing.
    - If your controller has moving parts (e.g., a servo driving a lever), simulate the motion directly in Fusion (**Revolute Joint + Motion Study / Contact Sets**) before printing.
 3. **3D Printing Options (BHT Berlin):**
-   - **Option 1 — GLASBOX Makerspace:** Open every **Wednesday, 14:00–18:00**, where the team can help you improve the 3D model and 3D print your prototype.
+   - **Option 1 — [GLASBOX](https://projekt.bht-berlin.de/zukunftstadt/glasbox):** Open every **Wednesday, 14:00–18:00**, where the team can help you improve the 3D model and 3D print your prototype.
    - **Option 2 — HCI Lab:** Upload all `.stl` files to **BHT Cloud** and share the link with your instructor.
    - Preview your `.stl` in **Bambu Studio** beforehand to check walls, overhangs, and estimated print time.
 

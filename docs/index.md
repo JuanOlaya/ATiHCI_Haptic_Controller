@@ -100,8 +100,6 @@ To fulfill the requirement of **two different kinds of haptic output**, choose a
   </div>
 </div>
 
-> **Haptic Sensation vs. Haptic Cue:** A haptic sensation is *what the user perceives* (e.g., `vibration`, `impact`, `resistance`, `shape`). A haptic cue is a *specific, parameterized signal* (intensity, frequency, angle, duration, timing) triggered by an interactive or game event to communicate meaning (for example, a 60 ms vibration pulse when hitting a wall, or a 45° servo lever shift when picking up an object).
-
 ## Build & Development Milestones
 
 Follow the milestones in order. GitBuilding automatically aggregates every referenced part into the complete Bill of Materials.

@@ -1,6 +1,6 @@
-# Haptic Controller — Project Template
+# Advanced Topics in Human Computer Interaction
 
-Template repository for semester projects in **Advanced Topics in HCI** at the **Berliner Hochschule für Technik (BHT)**.
+Template repository for semester projects in **Advanced Topics in Human Computer Interaction (ATiHCI)** at the **Berliner Hochschule für Technik (BHT)**.
 
 Build a customized, modular (two hollow halves), 3D-printed haptic controller for a video game or interactive experience — improving realism or accessibility/usability — with **at least two different kinds of haptic output** and **at least one input**, **without requiring any paid software or external AI tools**.
 
@@ -17,8 +17,8 @@ Every semester project (individual or groups of **up to 3 students**) must fulfi
 - **Goal:** Build a customized haptic controller or device for a **video game or interactive experience** that improves **realism** or **usability / accessibility** (including for people with disabilities).
 - **Haptic Output & Input:** Include **at least two different kinds of haptic output** (cutaneous and/or kinesthetic) and **at least one input**.
 - **Interaction Mapping:** Explicitly **map interactive / game mechanics to haptic feedback** (distinct haptic cues).
-- **Microcontroller & Power:** **Arduino** (UNO), **ESP32**, or **Raspberry Pi**, powered via USB and/or an **external DC power supply** (no internal battery pack needed). Keeping the **Arduino outside the 3D-printed controller** is recommended — especially for compact devices — to avoid extra internal wiring and integration complexity.
-- **Visual / Interactive Experience:** **Processing** or **p5.js** (2D), alternatively **Unity 3D**.
+- **Microcontroller & Power:** **Arduino UNO**, **ESP32**, or **Raspberry Pi**, powered via USB and/or an **external DC power supply** (no internal battery pack needed). Keeping the **Arduino outside the 3D-printed controller** is recommended — especially for compact devices — to avoid extra internal wiring and integration complexity.
+- **Visual / Interactive Experience:** **Processing** or **p5.js** (2D), alternatively **Unity 3D**. *(Only the serial port connection between **Processing and Arduino** is shown in class; students who choose **p5.js** or **Unity 3D** can explore and implement the connection on their own.)*
 - **3D-Printed Enclosure & Mounting:** **Customized, modular (two hollow halves), and 3D printed** as either a **handheld / wearable** (compact) or **grounded** haptic device. All components placed inside the device (such as vibration motors, servos, and sensors) and the enclosure halves must be securely fastened with **screws and threaded inserts** (**M3 is the standard**; **M2** or **M4** may also be used when required by a component).
 
 ---

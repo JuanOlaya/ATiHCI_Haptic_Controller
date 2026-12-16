@@ -30,12 +30,9 @@ Check the full list of available lab components and the Group Starter Kit in `el
 2. Export a readable PDF (`electronics/schematic.pdf`) after major changes.
 3. **Interactive Browser Review (no KiCad install required):** Open [KiCanvas](https://kicanvas.org/) and paste the GitHub URL of your `electronics/haptic_controller.kicad_sch` file to inspect nets and pin labels directly in the browser.
 
-## Connecting Arduino / ESP32 to Processing, p5.js, or Unity
+## Connecting Arduino UNO to Processing (Serial Port)
 
-- **Arduino / ESP32 Sketch (`firmware/`):** Read inputs, drive actuators, and exchange serial commands at `115200 baud`.
-- **Visual / Interactive Experience (`software/`):**
-  - `software/processing/` — Processing 2D sketch using `processing.serial.*`.
-  - `software/p5js/` — p5.js 2D web sketch using the **WebSerial API**.
-  - `software/unity/` — Optional Unity 3D project using `System.IO.Ports.SerialPort` or Ardity.
+- **Course Reference Connection:** In this course, **only the serial port connection between Processing and Arduino** (`115200 baud`, `processing.serial.*`) is demonstrated — see `firmware/arduino_uno_r4/haptic_controller.ino` and `software/processing/haptic_host.pde`.
+- **Self-Directed Alternatives:** If your team chooses to use **p5.js** (e.g., WebSerial API in `software/p5js/`) or **Unity 3D** (`software/unity/`), you are welcome to do so and figure out the connection independently.
 
 > **Optional Simulation:** If you want to test basic Arduino/ESP32 wiring and code logic in the browser before connecting hardware, see the optional **Wokwi (freemium)** note in [Optional Tools & AI](optional-ai-tools.md).

@@ -44,6 +44,12 @@ This page summarizes the core tools used across the semester project as well as 
 - **Bambu Studio Preview:** Preview your `.stl` in [Bambu Studio](https://bambulab.com/en/download/studio) beforehand to check wall thickness, verify that screw and insert supports are in contact with the device walls, and let the slicer generate print supports automatically.
 - **GLASBOX Makerspace:** [GLASBOX](https://projekt.bht-berlin.de/zukunftstadt/glasbox) is open every Wednesday, 14:00–18:00, where the team can help you improve your 3D model and 3D print your prototype.
 
+### Documentation, Automatic BOM & CI/CD (GitBuilding + GitHub Actions)
+
+- **No Local Install Required:** You do not need to install Python, GitBuilding, or WeasyPrint locally. Simply edit your Markdown files in `docs/` (`index.md`, `concept-haptic-interaction.md`, `electronics-software.md`, `3d-modelling-assembly.md`, `demo-results.md`) and your component definitions in `docs/Parts.yaml`, then push to `main`.
+- **Automatic CI/CD Pipeline (`.github/workflows/docs.yml`):** On every push to `main`, GitHub Actions automatically runs `gitbuilding build-html`, renders the unified [Bill of Materials](index_BOM.html) as an HTML table + downloadable CSV (`index_BOM.csv`) from the parts referenced in your Project Documentation pages, generates an offline PDF (`gitbuilding-pdf` artifact for private submissions), and deploys the updated site to GitHub Pages.
+- **Keep Course Reference Read-Only:** Do not edit the four Course Reference pages (`project-requirements.md`, `haptic-categorization.md`, `technical-stack.md`, `lab-components.md`) during the semester. Before publishing a standalone public portfolio at the end of the course, you may optionally remove them from `docs/buildconf.yaml`.
+
 ---
 
 ## Optional Tools & AI Workflows

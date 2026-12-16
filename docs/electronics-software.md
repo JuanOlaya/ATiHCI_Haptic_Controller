@@ -22,7 +22,7 @@ GitBuilding aggregates the parts referenced below (defined in `docs/Parts.yaml`)
 ## Wiring & Circuit Documentation
 
 - **Breadboard / Wiring Photo:** *(Add a clear top-down photo of your wired circuit in `docs/images/` and embed it here.)*
-- **Pin Mapping:** *(List which microcontroller pins connect to each input, actuator, driver, and external DC power supply with shared `GND`.)*
+- **Pin Mapping** <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> — *(List which microcontroller pins connect to each input, actuator, driver, and external DC power supply with shared `GND`.)*
 - **KiCad Schematic** <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> — *(If created, link to `electronics/schematic.pdf` or your KiCanvas URL.)*
 
 ## Haptic Cue Library & Serial Protocol

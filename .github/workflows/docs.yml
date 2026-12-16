@@ -40,6 +40,7 @@ jobs:
         working-directory: docs
         run: |
           gitbuilding build-html
+          python scripts/render_bom_table.py
           mkdir -p _site/images/actuators
           cp -r images/actuators/* _site/images/actuators/
 

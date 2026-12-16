@@ -5,3 +5,41 @@
     margin-top: 4px;
     padding-top: 12px;
 }
+
+/* Clean table styling for the unified Bill of Materials page */
+.bom-table-wrap {
+    overflow-x: auto;
+    margin: 16px 0 24px 0;
+}
+
+table.bom-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+table.bom-table th,
+table.bom-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: middle;
+}
+
+table.bom-table thead th {
+    background: #f1f5f9;
+    border-bottom: 2px solid #cbd5e1;
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+}
+
+table.bom-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+table.bom-table .bom-qty {
+    text-align: center;
+    white-space: nowrap;
+    font-weight: 600;
+}

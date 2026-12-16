@@ -1,0 +1,124 @@
+"""Convert GitBuilding's generated index_BOM.html list into a clean HTML table."""
+
+import csv
+import html
+import re
+from pathlib import Path
+
+CATEGORY_LABELS = {
+    "electronics": "Electronics & Modules",
+    "printedpart": "3D Printed Parts",
+    "fastener": "Mechanical & Fasteners",
+    "material": "Prototyping Materials",
+    "tool": "Tools",
+}
+
+CATEGORY_ORDER = [
+    "electronics",
+    "printedpart",
+    "fastener",
+    "material",
+    "tool",
+]
+
+
+def main() -> None:
+    site_dir = Path("_site")
+    bom_html_path = site_dir / "index_BOM.html"
+    bom_csv_path = site_dir / "index_BOM.csv"
+
+    if not bom_html_path.exists() or not bom_csv_path.exists():
+        print("index_BOM.html or index_BOM.csv not found; skipping BOM table render.")
+        return
+
+    bom_html = bom_html_path.read_text(encoding="utf-8")
+
+    # Map part display name -> Parts/*.html link from GitBuilding's generated HTML
+    part_links: dict[str, str] = {}
+    for href, label in re.findall(
+        r'<a[^>]*class="bom"[^>]*href="([^"]+)"[^>]*>([^<]+)</a>',
+        bom_html,
+        flags=re.IGNORECASE,
+    ):
+        part_links[html.unescape(label.strip())] = href
+
+    # Read GitBuilding's tab-separated BOM CSV
+    with bom_csv_path.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f, delimiter="\t"))
+
+    def sort_key(row: dict[str, str]) -> tuple[int, str]:
+        cat = (row.get("Category") or "").strip().lower()
+        idx = CATEGORY_ORDER.index(cat) if cat in CATEGORY_ORDER else len(CATEGORY_ORDER)
+        name = (row.get("Full Name") or row.get("Name in documentation") or "").strip().lower()
+        return (idx, name)
+
+    rows.sort(key=sort_key)
+
+    table_rows = []
+    for row in rows:
+        doc_name = (row.get("Name in documentation") or "").strip()
+        full_name = (row.get("Full Name") or doc_name).strip()
+        cat_raw = (row.get("Category") or "").strip().lower()
+        cat_label = CATEGORY_LABELS.get(cat_raw, cat_raw.title() or "Other")
+        qty = (row.get("Qty") or "").strip()
+        supplier = (row.get("Supplier 1") or "").strip()
+        part_no = (row.get("Part No") or "").strip()
+        link = (row.get("Link") or "").strip()
+
+        href = part_links.get(doc_name)
+        if href:
+            name_cell = f'<a href="{html.escape(href)}">{html.escape(full_name)}</a>'
+        else:
+            name_cell = html.escape(full_name)
+
+        link_cell = (
+            f'<a href="{html.escape(link)}" target="_blank" rel="noopener">Supplier</a>'
+            if link
+            else "—"
+        )
+
+        part_no_cell = f"<code>{html.escape(part_no)}</code>" if part_no else "—"
+        supplier_cell = html.escape(supplier) if supplier else "—"
+
+        table_rows.append(
+            "<tr>"
+            f"<td>{name_cell}</td>"
+            f"<td>{html.escape(cat_label)}</td>"
+            f'<td class="bom-qty">{html.escape(qty)}</td>'
+            f"<td>{supplier_cell}</td>"
+            f"<td>{part_no_cell}</td>"
+            f"<td>{link_cell}</td>"
+            "</tr>"
+        )
+
+    table_html = (
+        '\n<div class="bom-table-wrap">\n'
+        '<table class="bom-table">\n'
+        "<thead><tr>"
+        "<th>Component</th>"
+        "<th>Category</th>"
+        '<th class="bom-qty">Qty</th>'
+        "<th>Supplier</th>"
+        "<th>Part No.</th>"
+        "<th>Link</th>"
+        "</tr></thead>\n"
+        "<tbody>\n"
+        + "\n".join(table_rows)
+        + "\n</tbody>\n</table>\n</div>\n"
+    )
+
+    pattern = re.compile(
+        r'(<p>Download this as a <a href="index_BOM\.csv">CSV file</a></p>)([\s\S]*?)(<!-- GitBuilding Nav -->)',
+        flags=re.IGNORECASE,
+    )
+    updated_html, count = pattern.subn(r"\1" + table_html + r"\3", bom_html, count=1)
+    if count != 1:
+        print("Warning: Could not locate BOM list block in index_BOM.html; leaving unchanged.")
+        return
+
+    bom_html_path.write_text(updated_html, encoding="utf-8")
+    print(f"Rendered HTML BOM table with {len(rows)} rows into {bom_html_path}.")
+
+
+if __name__ == "__main__":
+    main()

@@ -50,14 +50,14 @@ To fulfill the requirement of **two different kinds of haptic output**, choose a
   text-align: center;
   font-size: 0.8rem;
   color: #5a6676;
-  padding: 8px 12px 0 12px;
+  padding: 0 12px 12px 12px;
 }
 .hc-cat-pills {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  padding: 10px 12px 14px 12px;
+  padding: 14px 12px 10px 12px;
 }
 .hc-cat-pill {
   display: inline-block;
@@ -75,17 +75,16 @@ To fulfill the requirement of **two different kinds of haptic output**, choose a
 <div class="hc-cat-grid">
   <div class="hc-cat-card">
     <div class="hc-cat-hdr hc-cat-cut">Cutaneous</div>
-    <div class="hc-cat-sub">Localized skin stimulation (mechanoreceptors &amp; thermoreceptors)</div>
     <div class="hc-cat-pills">
       <span class="hc-cat-pill hc-cat-pill-cut">thermal</span>
       <span class="hc-cat-pill hc-cat-pill-cut">stiffness</span>
       <span class="hc-cat-pill hc-cat-pill-cut">friction</span>
       <span class="hc-cat-pill hc-cat-pill-cut">vibration</span>
     </div>
+    <div class="hc-cat-sub">Localized skin stimulation (mechanoreceptors &amp; thermoreceptors)</div>
   </div>
   <div class="hc-cat-card">
     <div class="hc-cat-hdr hc-cat-kin">Kinesthetic</div>
-    <div class="hc-cat-sub">Forces, posture &amp; limb movement (muscles, tendons &amp; joints)</div>
     <div class="hc-cat-pills">
       <span class="hc-cat-pill hc-cat-pill-kin">impact</span>
       <span class="hc-cat-pill hc-cat-pill-kin">motion</span>
@@ -94,6 +93,7 @@ To fulfill the requirement of **two different kinds of haptic output**, choose a
       <span class="hc-cat-pill hc-cat-pill-kin">weight distribution</span>
       <span class="hc-cat-pill hc-cat-pill-kin">shape</span>
     </div>
+    <div class="hc-cat-sub">Forces, posture &amp; limb movement (muscles, tendons &amp; joints)</div>
   </div>
 </div>
 

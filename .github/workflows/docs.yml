@@ -38,7 +38,10 @@ jobs:
 
       - name: Build GitBuilding HTML site & BOM
         working-directory: docs
-        run: gitbuilding build-html
+        run: |
+          gitbuilding build-html
+          mkdir -p _site/images/actuators
+          cp -r images/actuators/* _site/images/actuators/
 
       - name: Build GitBuilding PDF (for offline / private submission)
         working-directory: docs

@@ -1,9 +1,9 @@
 # M1: Concept Prototype
 
-Before writing code or modeling in 3D, define your haptic interaction concept (improving **realism** or **accessibility/usability**) and explore physical affordances, grip ergonomics, and actuator placement using low-fidelity materials.
+Before writing code or modeling in 3D, define your haptic interaction concept (improving realism or accessibility/usability) and explore physical affordances, grip ergonomics, and actuator placement using low-fidelity materials.
 
-- **Ideation Tool:** Use the **[Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html)** deck to select and combine cutaneous and kinesthetic sensations.
-- **Minimum Requirements:** At least **two different kinds of haptic output** and at least **one input**, in a **handheld**, **wearable**, or **grounded** form factor.
+- **Ideation Tool:** Use the [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html) deck to select and combine cutaneous and kinesthetic sensations.
+- **Minimum Requirements:** At least **two different kinds of haptic output** and at least one user input, in a handheld, wearable, or grounded form factor.
 
 {{BOM}}
 
@@ -15,6 +15,6 @@ Before writing code or modeling in 3D, define your haptic interaction concept (i
 ## Documentation Checklist
 
 - Summarize your concept, target users/scenario, and related work / research gap.
-- List your planned input(s) and at least two haptic output modalities mapped to interactive mechanics.
+- List your planned user input(s) and at least **two different kinds of haptic output** mapped to interactive mechanics.
 - Add 2–3 photos of your cardboard iterations (place images in `docs/images/`).
-- Note approximate dimensions (width, height, diameter, cable exit) measured with a [Digital Caliper](Parts.yaml#Digital_Caliper){Qty: 1, Cat: Tool} to carry into [3. First Iteration (3D CAD)](03-cad.md).
+- Note approximate dimensions (width, height, diameter, cable exit) measured with a [Digital Caliper](Parts.yaml#Digital_Caliper){Qty: 1, Cat: Tool} to carry into [M3: First iteration](03-cad.md).

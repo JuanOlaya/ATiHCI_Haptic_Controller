@@ -1,6 +1,6 @@
 # Advanced Topics in Human Computer Interaction
 
-Welcome to the project documentation and Bill of Materials (BOM) for **Advanced Topics in Human Computer Interaction (ATiHCI)** at **BHT Berlin**.
+Welcome to the project documentation and Bill of Materials (BOM) for Advanced Topics in Human Computer Interaction (ATiHCI) at BHT Berlin.
 
 ## Project Overview
 
@@ -100,11 +100,11 @@ To fulfill the requirement of **two different kinds of haptic output**, choose a
   </div>
 </div>
 
-> **Haptic Sensation vs. Haptic Cue:** A **haptic sensation** is *what the user perceives* (e.g., `vibration`, `impact`, `resistance`, `shape`). A **haptic cue** is a *specific, parameterized signal* (intensity, frequency, angle, duration, timing) triggered by an interactive or game event to communicate meaning (for example, a 60 ms vibration pulse when hitting a wall, or a 45° servo lever shift when picking up an object).
+> **Haptic Sensation vs. Haptic Cue:** A haptic sensation is *what the user perceives* (e.g., `vibration`, `impact`, `resistance`, `shape`). A haptic cue is a *specific, parameterized signal* (intensity, frequency, angle, duration, timing) triggered by an interactive or game event to communicate meaning (for example, a 60 ms vibration pulse when hitting a wall, or a 45° servo lever shift when picking up an object).
 
 ## Build & Development Milestones
 
-Follow the milestones in order. GitBuilding automatically aggregates every referenced part into the complete **Bill of Materials**.
+Follow the milestones in order. GitBuilding automatically aggregates every referenced part into the complete Bill of Materials.
 
 - [M1: Concept Prototype](01-cardboard.md){step} — Form factor, ergonomics, Haptic Controller Cards ideation, and low-fidelity (e.g., cardboard) prototype.
 - [M2: Haptic & Visual Experience](02-electronics.md){step} — Initial BOM, breadboard wiring (no PCB) with Arduino UNO / ESP32, KiCad schematic (KiCanvas), defining haptic cues, and Processing / p5.js / Unity / Three.js connection.
@@ -130,4 +130,4 @@ Follow the milestones in order. GitBuilding automatically aggregates every refer
 ## Optional Tools & AI Policy
 
 - See [Optional Tools & AI](optional-ai-tools.md) for voluntary tools (Wokwi freemium simulator and AI guidelines).
-- All AI usage must comply with the **BHT Berlin AI Guideline** — [*Leitlinie für den Einsatz von Künstlicher Intelligenz in der Hochschullehre an der Berliner Hochschule für Technik (BHT)* (Amtliche Mitteilung Nr. 26/2026, PDF)](https://www.bht-berlin.de/fileadmin/oe/pressestelle/amtliche_mitteilung/2026/amtliche_mitteilung_26-2026.pdf) — and be recorded in `AI_USAGE.md` at the repository root.
+- All AI usage must comply with the BHT Berlin AI Guideline — [*Leitlinie für den Einsatz von Künstlicher Intelligenz in der Hochschullehre an der Berliner Hochschule für Technik (BHT)* (Amtliche Mitteilung Nr. 26/2026, PDF)](https://www.bht-berlin.de/fileadmin/oe/pressestelle/amtliche_mitteilung/2026/amtliche_mitteilung_26-2026.pdf) — and be recorded in `AI_USAGE.md` at the repository root.

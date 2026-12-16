@@ -1,8 +1,8 @@
 # M4: Mid-Term Demo
 
-This milestone accounts for **30% of the final grade** and brings together your **electronics**, **haptic cues**, **3D-printed enclosure**, and **visual / interactive experience** into a working mid-term prototype for live demonstration and coaching feedback.
+This milestone accounts for 30% of the final grade and brings together your electronics, haptic cues, 3D-printed enclosure, and visual / interactive experience into a working mid-term prototype for live demonstration and coaching feedback.
 
-- **Design Reference:** Revisit the **[Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html)** deck when tuning cutaneous and kinesthetic cues.
+- **Design Reference:** Revisit the [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html) deck when tuning cutaneous and kinesthetic cues.
 
 ## Serial Protocol Reference (Arduino / ESP32 ↔ Visual Experience)
 
@@ -25,6 +25,6 @@ Document each haptic cue (e.g., *click*, *detent*, *texture*, *impact*, *resista
 ## Mid-Term Demo Checklist
 
 - Complete wiring and Arduino / ESP32 code for all remaining electronic features defined in Milestone 3.
-- Mount all internal components inside the two hollow 3D-printed halves using screws and threaded inserts (**M3 is the standard**; M2 / M4 as needed).
+- Mount all internal components inside the two hollow 3D-printed halves using screws and threaded inserts (M3 is the standard; M2 / M4 as needed).
 - Test the full end-to-end interactive loop (user input → visual experience → haptic output).
-- Present your working prototype during the **Mid-Term Demo (30%)**, capture feedback, and open GitHub Issues for final-iteration improvements.
+- Present your working prototype during the Mid-Term Demo (30%), capture feedback, and open GitHub Issues for final-iteration improvements.

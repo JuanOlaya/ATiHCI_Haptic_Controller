@@ -29,8 +29,6 @@ To fulfill the requirement of **two different kinds of haptic output**, choose a
 - **Cutaneous:** `thermal`, `stiffness`, `friction`, `vibration`
 - **Kinesthetic:** `impact`, `motion`, `resistance`, `weight magnitude`, `weight distribution`, `shape`
 
-*Reference:* Olaya-Figueroa, J. F., Kalus, A., Streicher, F., & Wolf, K. (2026). *LeverForce: Rendering Versatile Haptic Feedback for VR Controllers using Weight-Shifting*. In Proceedings of the 25th International Conference on Mobile and Ubiquitous Multimedia (MUM '26), Glasgow, UK. [https://doi.org/10.1145/3861188.3861231](https://doi.org/10.1145/3861188.3861231)
-
 ---
 
 ## Core Toolchain (100% Free & Open Source)

@@ -97,8 +97,6 @@ To fulfill the requirement of **two different kinds of haptic output**, choose a
   </div>
 </div>
 
-*Reference:* Olaya-Figueroa, J. F., Kalus, A., Streicher, F., & Wolf, K. (2026). *LeverForce: Rendering Versatile Haptic Feedback for VR Controllers using Weight-Shifting*. In Proceedings of the 25th International Conference on Mobile and Ubiquitous Multimedia (MUM '26), Glasgow, UK. [https://doi.org/10.1145/3861188.3861231](https://doi.org/10.1145/3861188.3861231)
-
 ## Build & Development Milestones
 
 Follow the milestones in order. GitBuilding automatically aggregates every referenced part into the complete **Bill of Materials**.

@@ -32,6 +32,8 @@ To fulfill the requirement of **two different kinds of haptic output**, choose a
 }
 .hc-cat-card {
   flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
   border: 1px solid #dce2ea;
   border-radius: 10px;
   overflow: hidden;
@@ -47,6 +49,7 @@ To fulfill the requirement of **two different kinds of haptic output**, choose a
 .hc-cat-cut { background: #2B78C5; }
 .hc-cat-kin { background: #DF6528; }
 .hc-cat-sub {
+  margin-top: auto;
   text-align: center;
   font-size: 0.8rem;
   color: #5a6676;

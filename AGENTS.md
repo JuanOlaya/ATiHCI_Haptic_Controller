@@ -1,0 +1,30 @@
+# Repository Guidelines — Advanced Topics in Human Computer Interaction (ATiHCI)
+
+Project context and technical guidelines for **Advanced Topics in Human Computer Interaction (ATiHCI)** at the **Berliner Hochschule für Technik (BHT)**.
+
+## Technical Stack
+- **Documentation & BOM:** GitBuilding (`docs/buildconf.yaml`, `docs/Parts.yaml`, `docs/*.md`), deployed to GitHub Pages via `.github/workflows/docs.yml` (with automatic PDF export via `gitbuilding build-pdf` for private submissions).
+- **Electronics:** KiCad schematic (`.kicad_sch`, `.kicad_pro`) inside `electronics/`, reviewed in browser via **KiCanvas**. A custom PCB is not required (breadboard and modular wiring are sufficient), but is welcome if needed.
+- **3D Parametric CAD:** **Autodesk Fusion** (free BHT educational license) in `cad/` (`.f3d` + exported `.step` / `.stl`), split into two hollow halves with wall-connected screw and threaded insert supports (M3 standard; M2 or M4 as needed).
+- **Microcontrollers:** **Arduino UNO**, **ESP32**, or **Raspberry Pi** in `firmware/`, powered with an external DC power supply (keeping the microcontroller outside compact enclosures is recommended).
+- **Visual / Interactive Experience:** **Processing** (`software/processing/`), **p5.js** (`software/p5js/`), **Unity 3D** (`software/unity/`), or **Three.js**.
+
+## Optional Tools (Strictly Voluntary)
+- **Wokwi (Freemium — Community Plan €0/mo):** Optional browser simulator for basic Arduino/ESP32 logic only; never mandatory.
+- **ROS 2 (Open Source — Optional):** Optional robotics framework (Ubuntu Linux or Windows WSL 2) for simulating robotic arms / multi-DoF mechanisms.
+- **Autodesk Fusion MCP Server (Optional):** Voluntary AI CAD integration; students must still master the Fusion Timeline, 2D sketches, and core CAD tools taught in class independently.
+
+## Canonical Milestone Titles
+1. `M1: Concept Prototype`
+2. `M2: Haptic & Visual Experience`
+3. `M3: First iteration`
+4. `M4: Mid-Term Demo`
+5. `M5: Final Project Demo`
+6. `M6: Final Documentation`
+
+## Institutional AI Guidelines (BHT Berlin AM 26/2026)
+All work in this repository complies with [*Leitlinie für den Einsatz von Künstlicher Intelligenz in der Hochschullehre an der Berliner Hochschule für Technik (BHT)* (Amtliche Mitteilung Nr. 26/2026, PDF)](https://www.bht-berlin.de/fileadmin/oe/pressestelle/amtliche_mitteilung/2026/amtliche_mitteilung_26-2026.pdf):
+1. **External AI is always voluntary (§ 9):** The full project workflow works 100% without external AI tools.
+2. **Transparency & Labeling (§ 5, § 7, § 8):** Keep `AI_USAGE.md` up to date; AI outputs are not independent work (*keine Eigenleistung*) and must be verified, revised, and logged.
+3. **Data Protection (§ 4):** Never commit personal data (names, emails, matriculation numbers) to Git or send it to external AI systems.
+4. **Language:** Repository and documentation are in **English** (retaining the official German title and section references to BHT AM 26/2026).

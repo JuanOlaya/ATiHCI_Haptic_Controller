@@ -1,4 +1,4 @@
-# M3: First iteration — 3D CAD, Printing & Initial Working Electronics
+# M3: First iteration
 
 This milestone delivers your **First Iteration**: a customized, modular **3D-printed enclosure (two hollow halves)** fastened with **M3 screws and threaded inserts**, your **first working electronic features**, and a clear list of the **remaining electronic & haptic features** needed for the Mid-Term Demo.
 

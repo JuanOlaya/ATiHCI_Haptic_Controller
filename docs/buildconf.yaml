@@ -20,6 +20,8 @@ CustomCategories:
     DisplayName: Prototyping Materials
 
 Navigation:
+  - Title: Home
+    Link: index.md
   - Title: M1: Concept Prototype
     Link: 01-cardboard.md
   - Title: M2: Haptic & Visual Experience

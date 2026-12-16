@@ -2,7 +2,7 @@
 
 Before writing code or modeling in 3D, define your haptic interaction concept (improving **realism** or **accessibility/usability**) and explore physical affordances, grip ergonomics, and actuator placement using low-fidelity materials.
 
-- **Ideation Tool:** Use the **[Haptic Cards](https://juanolaya.github.io/Haptic_Cards/index.html)** deck to select and combine cutaneous and kinesthetic sensations.
+- **Ideation Tool:** Use the **[Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html)** deck to select and combine cutaneous and kinesthetic sensations.
 - **Minimum Requirements:** At least **two different kinds of haptic output** and at least **one input**, in a **handheld**, **wearable**, or **grounded** form factor.
 
 {{BOM}}

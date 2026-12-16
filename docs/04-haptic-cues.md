@@ -2,7 +2,7 @@
 
 This guide covers completing your **haptic cue library**, preparing the **Mid-Term Demo (30%)**, and delivering the **Final Project Demo & Documentation (30%)**.
 
-- **Design Reference:** Revisit the **[Haptic Cards](https://juanolaya.github.io/Haptic_Cards/index.html)** deck when tuning cutaneous and kinesthetic cues.
+- **Design Reference:** Revisit the **[Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html)** deck when tuning cutaneous and kinesthetic cues.
 
 ## Serial Protocol Example (Arduino / ESP32 ↔ Visual Experience)
 

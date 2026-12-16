@@ -22,10 +22,6 @@ CustomCategories:
 Navigation:
   - Title: "Home"
     Link: index.html
-  - Title: "Haptic Controller Categorization"
-    Link: haptic-categorization.md
-  - Title: "Project Requirements"
-    Link: project-requirements.md
   - Title: "M1: Concept Prototype"
     Link: 01-cardboard.md
   - Title: "M2: Haptic & Visual Experience"
@@ -40,6 +36,10 @@ Navigation:
     Link: 06-final-docs.md
   - Title: "Bill of Materials"
     Link: index_BOM.html
+  - Title: "Project Requirements"
+    Link: project-requirements.md
+  - Title: "Haptic Controller Categorization"
+    Link: haptic-categorization.md
   - Title: "Technical Stack"
     Link: technical-stack.md
   - Title: "Lab Components"

@@ -1,9 +1,24 @@
-/* Subtle dividers separating Overview/Requirements, Milestones (M1-M6), and Lab/Tools pages in the sidebar */
-.nav-list a[href$="01-cardboard.html"],
-.nav-list a[href$="index_BOM.html"] {
+/* Section headers and subtle dividers in the sidebar navigation */
+.nav-list li:has(> a[href$="01-cardboard.html"])::before,
+.nav-list li:has(> a[href$="project-requirements.html"])::before {
+    display: block;
+    margin-top: 6px;
+    padding: 12px 16px 4px 16px;
     border-top: 1px solid #e2e8f0;
-    margin-top: 4px;
-    padding-top: 12px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #64748b;
+    background: transparent;
+}
+
+.nav-list li:has(> a[href$="01-cardboard.html"])::before {
+    content: "Project Documentation";
+}
+
+.nav-list li:has(> a[href$="project-requirements.html"])::before {
+    content: "Course Reference";
 }
 
 /* Clean table styling for the unified Bill of Materials page */

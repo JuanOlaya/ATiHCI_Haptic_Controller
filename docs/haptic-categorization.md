@@ -1,4 +1,7 @@
+<!-- COURSE REFERENCE (READ-ONLY): Do not modify this file during student project work. -->
 # Haptic Controller Categorization
+
+*(Course Reference — read-only guide; students do not need to edit this page.)*
 
 This categorization groups 92 actuated handheld VR controllers by haptic modality (Cutaneous and Kinesthetic), perceived haptic sensations, actuation mechanism pattern, and the area of the hand addressed. Although originally compiled for VR controllers, it serves as a general reference for selecting and combining haptic sensations in your semester project. A checkmark (`✓`) indicates a sensation demonstrated or evaluated in the cited publication.
 

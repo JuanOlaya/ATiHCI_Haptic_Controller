@@ -1,4 +1,7 @@
+<!-- COURSE REFERENCE (READ-ONLY): Do not modify this file during student project work. -->
 # Project Requirements
+
+*(Course Reference — read-only guide; students do not need to edit this page.)*
 
 Every semester project in **Advanced Topics in Human Computer Interaction (ATiHCI)** must fulfill the following core requirements:
 

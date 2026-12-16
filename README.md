@@ -76,14 +76,14 @@ advanced-topics-in-hci/
 │   ├── buildconf.yaml         # GitBuilding site & BOM configuration
 │   ├── index.md               # Documentation home & full project BOM entry point
 │   ├── Parts.yaml             # Central BOM parts library (lab components, 3D parts, M3 fasteners)
-│   ├── concept-haptic-interaction.md # Concept, Related Work, Haptic Interaction Mapping & cardboard prototype
-│   ├── electronics-software.md       # Hardware BOM, wiring, optional KiCad schematic, cues, firmware & software
-│   ├── 3d-modelling-assembly.md      # Autodesk Fusion 3D model (two hollow halves), M3 inserts & assembly
-│   ├── demo-results.md               # Final photos, demo video, peer testing, credits & AI disclosure
-│   ├── project-requirements.md       # Course requirements, milestones roadmap, grading & actuator overview
-│   ├── haptic-categorization.md      # 92-VR-controller Haptic Controller Categorization
-│   ├── technical-stack.md            # Core technical stack, workflows, optional tools & AI guidelines
-│   └── lab-components.md             # HCI Lab hardware catalog & Starter Kit reference
+│   ├── concept-haptic-interaction.md # [Edit] Concept, Related Work, Haptic Interaction Mapping & cardboard prototype
+│   ├── electronics-software.md       # [Edit] Hardware BOM, wiring, optional KiCad schematic, cues, Arduino code & software
+│   ├── 3d-modelling-assembly.md      # [Edit] Autodesk Fusion 3D model (two hollow halves), M3 inserts & assembly
+│   ├── demo-results.md               # [Edit] Final photos, demo video, peer testing, credits & AI disclosure
+│   ├── project-requirements.md       # [Read-only] Course requirements, milestones roadmap, grading & actuator overview
+│   ├── haptic-categorization.md      # [Read-only] 92-VR-controller Haptic Controller Categorization
+│   ├── technical-stack.md            # [Read-only] Core technical stack, workflows, optional tools & AI guidelines
+│   └── lab-components.md             # [Read-only] HCI Lab hardware catalog & Starter Kit reference
 ├── electronics/               # KiCad schematic files (.kicad_pro, .kicad_sch) & lab inventory.md
 ├── cad/                       # Autodesk Fusion source files (.f3d) + exported .step / .stl
 ├── firmware/                  # Microcontroller code

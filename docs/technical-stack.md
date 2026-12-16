@@ -1,4 +1,7 @@
+<!-- COURSE REFERENCE (READ-ONLY): Do not modify this file during student project work. -->
 # Technical Stack
+
+*(Course Reference — read-only guide; students do not need to edit this page.)*
 
 This page summarizes the core tools used across the semester project as well as strictly optional tools and AI guidelines.
 

@@ -23,6 +23,22 @@ Project context and technical guidelines for **Advanced Topics in Human Computer
 5. `M5: Final Project Demo`
 6. `M6: Final Documentation`
 
+## Editable vs. Read-Only Documentation Files
+- **Student-editable project documentation (modify these to document the team's controller):**
+  - `docs/index.md` (`Home` — Project Overview)
+  - `docs/concept-haptic-interaction.md` (`Concept & Haptic Interaction`)
+  - `docs/electronics-software.md` (`Electronics & Software`)
+  - `docs/3d-modelling-assembly.md` (`3D Modelling & Assembly`)
+  - `docs/demo-results.md` (`Demo & Results`)
+  - `docs/Parts.yaml` (central Bill of Materials library; auto-generates `index_BOM.html` & `index_BOM.csv`)
+  - `AI_USAGE.md` (mandatory AI disclosure log)
+- **Course Reference files (READ-ONLY — do NOT edit during student project work):**
+  - `docs/project-requirements.md`
+  - `docs/haptic-categorization.md`
+  - `docs/technical-stack.md`
+  - `docs/lab-components.md`
+  - *(Optional: before publishing a final public portfolio, a team may remove these four Course Reference entries from `docs/buildconf.yaml`.)*
+
 ## Institutional AI Guidelines (BHT Berlin AM 26/2026)
 All work in this repository complies with [*Leitlinie für den Einsatz von Künstlicher Intelligenz in der Hochschullehre an der Berliner Hochschule für Technik (BHT)* (Amtliche Mitteilung Nr. 26/2026, PDF)](https://www.bht-berlin.de/fileadmin/oe/pressestelle/amtliche_mitteilung/2026/amtliche_mitteilung_26-2026.pdf):
 1. **External AI is always voluntary (§ 9):** The full project workflow works 100% without external AI tools.

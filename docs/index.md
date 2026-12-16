@@ -6,16 +6,18 @@ Welcome to the project documentation and Bill of Materials (BOM) for **Advanced 
 
 *(Replace this section with a short description of your haptic controller concept, the target video game or interactive experience, your user input(s), and at least **two different kinds of haptic output**. You can also embed a hero photo of your finished controller here.)*
 
-## Project Documentation
+## Project Documentation *(Editable — Student Deliverables)*
 
-GitBuilding automatically aggregates every part referenced in these pages into the unified [Bill of Materials]{BOM}:
+Edit these pages and `docs/Parts.yaml` to document your controller. GitBuilding automatically aggregates every referenced part into the unified [Bill of Materials]{BOM}:
 
 - [Concept & Haptic Interaction](concept-haptic-interaction.md){step} — Concept & goal, Related Work, Haptic Interaction Mapping table, and low-fidelity cardboard prototype.
 - [Electronics & Software](electronics-software.md){step} — Hardware components (`Parts.yaml`), wiring, optional pin mapping & KiCad schematic, Haptic Cue Library, Arduino code, and visual/interactive prototype.
 - [3D Modelling & Assembly](3d-modelling-assembly.md){step} — Autodesk Fusion 3D model (two hollow halves, M3 screws & threaded inserts), Bambu Studio preview, 3D printing, and internal assembly.
 - [Demo & Results](demo-results.md){step} — Final photos (hands-on interaction + internal hardware), demo video, peer-testing observations, GLASBOX credit, and `AI_USAGE.md`.
 
-## Course Reference
+## Course Reference *(Read-Only Course Guides)*
+
+Do not edit these reference pages during the semester (optional: remove them from `docs/buildconf.yaml` before publishing a standalone portfolio):
 
 - **Requirements & Grading:** [Project Requirements](project-requirements.md)
 - **Haptics Taxonomy:** [Haptic Controller Categorization](haptic-categorization.md) and [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html)

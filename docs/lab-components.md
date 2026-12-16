@@ -1,4 +1,7 @@
+<!-- COURSE REFERENCE (READ-ONLY): Do not modify this file during student project work. -->
 # Lab Components
+
+*(Course Reference — read-only catalog; students do not need to edit this page.)*
 
 Reference catalog of the hardware components, actuators, sensors, and tools available in the HCI Lab. Click any component to open its detailed page with specifications, **German translation**, and supplier links. Items marked with <span style="display:inline-block;padding:1px 7px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span> are included in each team's Starter Kit.
 

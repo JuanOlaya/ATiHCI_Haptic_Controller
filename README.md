@@ -15,7 +15,8 @@ Build a customized, modular (two hollow halves), 3D-printed haptic controller fo
 Every semester project (individual or groups of **up to 3 students**) must fulfill the following requirements:
 
 - **Goal:** Build a customized haptic controller or device for a **video game or interactive experience** that improves **realism** or **usability / accessibility** (including for people with disabilities).
-- **Haptic Output & Input:** Include **at least two different kinds of haptic output** (cutaneous and/or kinesthetic) and **at least one input**.
+- **Haptic Output:** Implement a minimum of **two different kinds of haptic output** (cutaneous and/or kinesthetic).
+- **User Input:** Include at least one user input (e.g., button, joystick, rotary encoder, or IMU).
 - **Interaction Mapping:** Explicitly **map interactive / game mechanics to haptic feedback** (distinct haptic cues).
 - **Microcontroller & Power:** **Arduino UNO**, **ESP32**, or **Raspberry Pi**, powered via USB and/or an **external DC power supply** (no internal battery pack needed). Keeping the **Arduino outside the 3D-printed controller** is recommended — especially for compact devices — to avoid extra internal wiring and integration complexity.
 - **Visual / Interactive Experience:** **Processing** or **p5.js** (2D), alternatively **Unity 3D**. *(Only the serial port connection between **Processing and Arduino** is shown in class; students who choose **p5.js** or **Unity 3D** can explore and implement the connection on their own.)*

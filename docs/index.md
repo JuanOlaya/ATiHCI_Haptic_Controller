@@ -12,7 +12,8 @@ Replace this section with a short description of your haptic controller concept 
 ## Project Requirements
 
 - **Goal:** Improve **realism** or **usability / accessibility** (including for people with disabilities) in a video game or interactive experience.
-- **Haptic Output & Input:** **Minimum two different kinds of haptic output** and **at least one input**.
+- **Haptic Output:** Implement a minimum of **two different kinds of haptic output** (cutaneous and/or kinesthetic).
+- **User Input:** Include at least one user input (e.g., button, joystick, rotary encoder, or IMU).
 - **Interaction Mapping:** Map interactive / game mechanics to distinct haptic cues.
 - **Microcontroller, Power & Software:** **Arduino UNO**, **ESP32**, or **Raspberry Pi** powered with an **external power supply** (keeping the **Arduino outside the device** is recommended, especially for compact controllers, to avoid unnecessary integration complexity) + **Processing** / **p5.js** (2D) or **Unity 3D**. *(Note: only the serial port connection between **Processing and Arduino** is shown in the course; teams choosing **p5.js** or **Unity 3D** are responsible for setting up their own connection.)*
 - **Physical Enclosure & Mounting:** **Customized, modular (two hollow halves), and 3D printed** — handheld, wearable (compact), or grounded. All components mounted inside the enclosure (such as vibration motors, servos, and sensors) and the enclosure halves must be fastened with **screws and threaded inserts** (**M3 is the standard**; **M2** or **M4** may also be used as needed).

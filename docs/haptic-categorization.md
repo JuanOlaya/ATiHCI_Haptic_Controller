@@ -111,7 +111,8 @@ table.hc-tax thead th.hc-shead .hc-pill {
 }
 table.hc-tax tr.hc-group-base { background: #ffffff; }
 table.hc-tax tr.hc-group-alt  { background: #f1f5f9; }
-table.hc-tax tr.hc-thesis-row { background: #fef3c7; }
+table.hc-tax tr.hc-thesis-row td.hc-dev,
+table.hc-tax tr.hc-thesis-row td.hc-tick { background: #fef3c7; }
 table.hc-tax tr.hc-group-start td { border-top: 1.5px solid #cbd5e1; }
 table.hc-tax td.hc-dev { white-space: nowrap; text-align: left; padding-left: 8px; padding-right: 8px; }
 table.hc-tax td.hc-dev a { color: inherit; text-decoration: none; border-bottom: 1px dotted #94a3b8; }

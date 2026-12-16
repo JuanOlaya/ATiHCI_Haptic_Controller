@@ -5,7 +5,7 @@ This milestone accounts for 25% of the final grade and focuses on your final 3D-
 ## Final Prototype Polish
 
 - Incorporate feedback from the Mid-Term Demo (ergonomics, cable routing, M3 screw/insert tolerances, actuator mounting).
-- Print the final 3D-printed enclosure halves (via [GLASBOX](https://projekt.bht-berlin.de/zukunftstadt/glasbox) or the HCI Lab) and complete clean mechanical assembly.
+- Print the final 3D-printed housing halves (via [GLASBOX](https://projekt.bht-berlin.de/zukunftstadt/glasbox)) and complete clean mechanical assembly.
 - Polish game / interactive mechanics and fine-tune haptic cue intensity, timing, and responsiveness.
 
 ## Live Demo Guidelines

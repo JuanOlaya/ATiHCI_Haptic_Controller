@@ -19,10 +19,9 @@ This milestone delivers your first iteration: a customized, modular 3D-printed h
 - Connect screw and insert supports to the device walls to make them stronger, and make the rings thick enough around the threaded inserts.
 - Avoid modeling printer supports in CAD: the slicer software (Bambu Studio) handles print supports automatically.
 
-### 3D Printing Options (BHT Berlin)
+### 3D Printing (GLASBOX Makerspace)
 
-- **Option 1 — [GLASBOX](https://projekt.bht-berlin.de/zukunftstadt/glasbox):** Open every Wednesday, 14:00–18:00, where the team can help you improve the 3D model and 3D print your prototype.
-- **Option 2 — HCI Lab:** Upload all `.stl` files to BHT Cloud and share the link with your instructor.
+- **[GLASBOX](https://projekt.bht-berlin.de/zukunftstadt/glasbox):** Open every Wednesday, 14:00–18:00, where the team can help you improve the 3D model and 3D print your prototype.
 - Preview your `.stl` in Bambu Studio beforehand to check walls, overhangs, and estimated print time.
 
 ## First Iteration (Project Progress Check) Checklist

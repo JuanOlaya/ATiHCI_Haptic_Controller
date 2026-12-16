@@ -2,7 +2,7 @@
 name: Task
 about: Plan a deliverable or feature for your haptic controller project
 title: "[Task] "
-labels: task
+labels: ""
 assignees: ""
 ---
 
@@ -10,8 +10,8 @@ assignees: ""
 Describe what needs to be built, tested, or documented.
 
 ## Milestone & Domain
-- Select the appropriate **Milestone** (`M1`–`M5`).
-- Add at least one domain label (`haptic-experience`, `visual-experience`, `electronics`, `3d-modelling-printing`, `prototyping`, `documentation`).
+- Select the appropriate **Milestone** (`M1`–`M6`).
+- Add at least one domain label (`haptic-experience`, `visual-experience`, `electronics`, `3d-modelling`, `3d-printing`, `documentation`).
 
 ## Checklist
 - [ ] Implementation / physical work completed

@@ -38,12 +38,12 @@ Navigation:
     Link: 05-final-demo.md
   - Title: "M6: Final Documentation"
     Link: 06-final-docs.md
-  - Title: "Optional Tools & AI"
-    Link: optional-ai-tools.md
+  - Title: "Technical Stack"
+    Link: technical-stack.md
   - Title: "Lab Components"
     Link: lab-components.md
 
 ExtraPagesForPDF:
   - project-requirements.md
   - haptic-categorization.md
-  - optional-ai-tools.md
+  - technical-stack.md

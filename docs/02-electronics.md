@@ -238,4 +238,4 @@ Use a table like the one below to define your cues early (revisit [Haptic Contro
 | Wall collision | `vibration` (cutaneous) | Vibration motor | 180/255 intensity, 60 ms pulse | `P,180,60` |
 | Pick up heavy object | `shape` / `motion` (kinesthetic) | MG90S micro servo | Rotate lever to 45° while held | `S,45` |
 
-> **Optional Simulation:** If you want to test basic Arduino/ESP32 wiring and code logic in the browser before connecting hardware, see the optional Wokwi (freemium) note in [Optional Tools & AI](optional-ai-tools.md).
+> **Optional Simulation:** If you want to test basic Arduino/ESP32 wiring and code logic in the browser before connecting hardware, see the optional Wokwi (freemium) note in [Technical Stack](technical-stack.md).

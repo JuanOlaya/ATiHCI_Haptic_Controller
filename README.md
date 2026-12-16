@@ -37,7 +37,8 @@ To fulfill the requirement of **two different kinds of haptic output**, choose a
 | :--- | :--- | :--- |
 | Microcontroller | Arduino UNO, ESP32, or Raspberry Pi | Real-time sensor reading, haptic actuator driving, and serial communication via Arduino IDE or PlatformIO. |
 | Visual / Interactive Experience | Processing, p5.js, Unity 3D, or Three.js | Video game or interactive experience with mechanics, collisions, visuals, and bidirectional communication with the haptic controller. |
-| 3D Modelling | [Autodesk Fusion](https://www.autodesk.com/products/fusion-360/overview) *(BHT Edu license)* | Design customized modular enclosures (two hollow halves, M3 screws & threaded inserts) and export `.step` / `.stl` for 3D printing. |
+| 3D Modelling | [Autodesk Fusion](https://www.autodesk.com/products/fusion-360/overview) *(BHT Edu license)* | Design customized modular housings (two hollow halves, M3 screws & threaded inserts) and export `.step` / `.stl` for 3D printing. |
+| 3D Printing (Slicing) | [Bambu Studio](https://bambulab.com/en/download/studio) | Preview `.stl` files, verify wall thickness and wall-connected screw/insert supports, generate printer supports automatically, and prepare `.3mf` print files. |
 | Electronics Schematic *(Optional)* | [KiCad](https://www.kicad.org/) + [KiCanvas](https://kicanvas.org/) | Optional `.kicad_sch` wiring schematics (custom PCB is not required, but welcome if needed) inspected directly in the browser. |
 | Documentation & BOM | [GitBuilding](https://gitbuilding.io/) | Build step-by-step hardware assembly guides and auto-generate a unified BOM (electronics + 3D prints + M3 fasteners). Publish to GitHub Pages or export as a PDF (`gitbuilding build-pdf`) for private repos. |
 

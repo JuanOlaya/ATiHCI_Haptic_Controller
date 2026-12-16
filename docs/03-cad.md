@@ -22,7 +22,7 @@ This milestone delivers your first iteration: a customized, modular 3D-printed h
 ### 3D Printing (GLASBOX Makerspace)
 
 - **[GLASBOX](https://projekt.bht-berlin.de/zukunftstadt/glasbox):** Open every Wednesday, 14:00–18:00, where the team can help you improve the 3D model and 3D print your prototype.
-- Preview your `.stl` in Bambu Studio beforehand to check walls, overhangs, and estimated print time.
+- Preview your `.stl` in [Bambu Studio](https://bambulab.com/en/download/studio) beforehand to check wall thickness, verify that screw and threaded insert supports are in contact with the device walls, and review overhangs and estimated print time.
 
 ## First Iteration (Project Progress Check) Checklist
 

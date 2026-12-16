@@ -209,7 +209,7 @@ Check the full list of available hardware in [Lab Components](lab-components.md)
 - Measurement tool: [Digital Multimeter](Parts.yaml#Digital_Multimeter){Qty: 1, Cat: Tool}
 
 > **Power & Placement Guidelines:**
-> - **External Power Supply:** Power the Arduino and high-current actuators (servos, DC/stepper motors) using an [External DC Power Supply](Parts.yaml#External_Power_Supply){Qty: 1, Cat: Electronics} with a shared ground (`GND`) — never power motors directly from the 3.3 V pin, and no internal battery pack is required.
+> - **External Power Supply:** Power the Arduino and high-current actuators (servos, DC/stepper motors) using an [External DC Power Supply](Parts.yaml#External_Power_Supply){Qty: 1, Cat: Electronics} with a shared ground (`GND`) — no internal battery pack is required.
 > - **Keep the Microcontroller Outside the Device (Recommended):** Especially when your controller is compact, keep the Arduino / ESP32 outside the 3D-printed housing (connected via a clean cable bundle) instead of squeezing the board inside. This reduces mechanical and wiring complexity and makes debugging much easier.
 
 ## Reviewing the Schematic in KiCad & KiCanvas (Optional)

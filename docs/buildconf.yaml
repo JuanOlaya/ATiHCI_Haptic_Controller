@@ -22,20 +22,16 @@ CustomCategories:
 Navigation:
   - Title: "Home"
     Link: index.html
-  - Title: "M1: Concept Prototype"
-    Link: 01-cardboard.md
-  - Title: "M2: Haptic & Visual Experience"
-    Link: 02-electronics.md
-  - Title: "M3: First iteration"
-    Link: 03-cad.md
-  - Title: "M4: Mid-Term Demo"
-    Link: 04-midterm.md
-  - Title: "M5: Final Project Demo"
-    Link: 05-final-demo.md
-  - Title: "M6: Final Documentation"
-    Link: 06-final-docs.md
+  - Title: "Concept & Haptic Interaction"
+    Link: concept-haptic-interaction.md
+  - Title: "Electronics & Software"
+    Link: electronics-software.md
+  - Title: "3D Modelling & Assembly"
+    Link: 3d-modelling-assembly.md
   - Title: "Bill of Materials"
     Link: index_BOM.html
+  - Title: "Demo & Results"
+    Link: demo-results.md
   - Title: "Project Requirements"
     Link: project-requirements.md
   - Title: "Haptic Controller Categorization"

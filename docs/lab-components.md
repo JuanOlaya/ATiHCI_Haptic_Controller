@@ -2,7 +2,7 @@
 
 Reference catalog of the hardware components, actuators, sensors, and tools available in the HCI Lab. Click any component to open its detailed page with specifications, **German translation**, and supplier links. Items marked with <span style="display:inline-block;padding:1px 7px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span> are included in each team's Starter Kit.
 
-*(Note: this page is a reference catalog and is not added to your project's BOM — only parts referenced in Milestones M1–M3 are aggregated into your project BOM.)*
+*(Note: this page is a reference catalog and is not added to your project's BOM — only parts referenced in the Project Documentation pages are aggregated into your unified Bill of Materials.)*
 
 ## Microcontrollers & Boards
 

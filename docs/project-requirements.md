@@ -12,11 +12,19 @@ Every semester project in **Advanced Topics in Human Computer Interaction (ATiHC
 
 ## Grading & Delivery Guidelines
 
-- **Mid-Term Demo (30%):** Live demonstration of your integrated mid-term prototype (electronics mounted in the 3D-printed housing + visual/interactive experience + tuned haptic cues) for coaching feedback.
-- **Final Project Demo (25%):** Live 10-minute maximum presentation of your final 3D-printed haptic controller and interactive experience (slides are optional), followed by hands-on peer testing with classmates.
-- **Final Documentation (5%):** Complete GitBuilding documentation and unified Bill of Materials (`docs/Parts.yaml`), including required photos (hands-on interaction + internal hardware), a recommended 30–60 s demo video (YouTube, Vimeo, or BHT Cloud link), [GLASBOX Makerspace](https://projekt.bht-berlin.de/zukunftstadt/glasbox) credit if used, and `AI_USAGE.md` in compliance with BHT Berlin AM 26/2026.
-  - **Public delivery:** Publish on GitHub Pages (optional: itch.io showcase or PDF).
-  - **Private delivery (no online publication):** Download the auto-generated `gitbuilding-pdf` artifact from GitHub Actions (or run `gitbuilding build-pdf` locally) and submit the PDF.
+Project development is tracked using **GitHub Milestones & Issues** (`M1`–`M6`):
+
+| Milestone | Focus | Grade Weight |
+| :--- | :--- | :--- |
+| [M1: Concept Prototype](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/1) | Concept, Related Work, haptic mapping, and cardboard prototype | — |
+| [M2: Haptic & Visual Experience](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/2) | Initial BOM (`Parts.yaml`), breadboard wiring, haptic cues, and visual connection | — |
+| [M3: First iteration](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/3) | First 3D-printed housing (two hollow halves, M3 inserts/screws) & working features | — |
+| [M4: Mid-Term Demo](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/4) | Integrated prototype (electronics inside 3D-printed housing + tuned cues) live demo | 30% |
+| [M5: Final Project Demo](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/5) | Final 3D-printed controller, max. 10-minute live demo (slides optional) & peer testing | 25% |
+| [M6: Final Documentation](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/6) | Complete GitBuilding docs, unified BOM, required photos, demo video, GLASBOX credit & `AI_USAGE.md` | 5% |
+
+- **Public delivery:** Publish this GitBuilding site on GitHub Pages (optional: itch.io showcase or PDF).
+- **Private delivery (no online publication):** Download the auto-generated `gitbuilding-pdf` artifact from GitHub Actions (or run `gitbuilding build-pdf` locally) and submit the PDF.
 
 ## Haptic Controller Categorization
 

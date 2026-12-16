@@ -1,5 +1,5 @@
 /* Section headers and subtle dividers in the sidebar navigation */
-.nav-list li:has(> a[href$="01-cardboard.html"])::before,
+.nav-list li:has(> a[href$="concept-haptic-interaction.html"])::before,
 .nav-list li:has(> a[href$="project-requirements.html"])::before {
     display: block;
     margin-top: 6px;
@@ -13,7 +13,7 @@
     background: transparent;
 }
 
-.nav-list li:has(> a[href$="01-cardboard.html"])::before {
+.nav-list li:has(> a[href$="concept-haptic-interaction.html"])::before {
     content: "Project Documentation";
 }
 

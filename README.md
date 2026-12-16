@@ -57,12 +57,12 @@ In accordance with the **BHT Berlin AI Guideline** — [*Leitlinie für den Eins
 
 ## Semester Milestones
 
-1. **[M1: Concept Prototype](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/1)** — Concept (realism or accessibility), related work, [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html), at least two haptic outputs and one input, and a low-fidelity cardboard prototype ([`docs/01-cardboard.md`](docs/01-cardboard.md)).
-2. **[M2: Haptic & Visual Experience](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/2)** — Initial BOM ([`docs/Parts.yaml`](docs/Parts.yaml)), breadboard wiring, KiCad schematic (optional), Arduino/ESP32 sketch, defining haptic cues, and Processing / p5.js / Unity / Three.js connection ([`docs/02-electronics.md`](docs/02-electronics.md)).
-3. **[M3: First iteration](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/3)** — Two hollow halves in Autodesk Fusion with M3 screws & threaded inserts, Bambu Studio preview & first 3D print, first working electronic features, and list of remaining features ([`docs/03-cad.md`](docs/03-cad.md)).
-4. **[M4: Mid-Term Demo](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/4)** — Remaining electronics integrated inside the 3D-printed housing, refined haptic cues, and working mid-term demo — 30% of the final grade ([`docs/04-midterm.md`](docs/04-midterm.md)).
-5. **[M5: Final Project Demo](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/5)** — Final 3D print & assembly, polished haptic & visual experience, and 10-minute live demo for peer testing — 25% of the final grade ([`docs/05-final-demo.md`](docs/05-final-demo.md)).
-6. **[M6: Final Documentation](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/6)** — Final photos (controller in hands + internal hardware), recommended demo video (YouTube / Vimeo / BHT Cloud), GitBuilding docs + unified BOM published on GitHub Pages (optional: itch.io or GitBuilding PDF), GLASBOX credit if applicable, and [`AI_USAGE.md`](AI_USAGE.md) — 5% of the final grade ([`docs/06-final-docs.md`](docs/06-final-docs.md)).
+1. **[M1: Concept Prototype](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/1)** — Concept (realism or accessibility), related work, [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html), at least two haptic outputs and one input, and a low-fidelity cardboard prototype (documented in [`docs/concept-haptic-interaction.md`](docs/concept-haptic-interaction.md)).
+2. **[M2: Haptic & Visual Experience](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/2)** — Initial BOM ([`docs/Parts.yaml`](docs/Parts.yaml)), breadboard wiring, KiCad schematic (optional), Arduino/ESP32 sketch, defining haptic cues, and Processing / p5.js / Unity / Three.js connection (documented in [`docs/electronics-software.md`](docs/electronics-software.md)).
+3. **[M3: First iteration](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/3)** — Two hollow halves in Autodesk Fusion with M3 screws & threaded inserts, Bambu Studio preview & first 3D print, first working electronic features, and list of remaining features (documented in [`docs/3d-modelling-assembly.md`](docs/3d-modelling-assembly.md)).
+4. **[M4: Mid-Term Demo](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/4)** — Remaining electronics integrated inside the 3D-printed housing, refined haptic cues, and working mid-term demo — 30% of the final grade.
+5. **[M5: Final Project Demo](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/5)** — Final 3D print & assembly, polished haptic & visual experience, and 10-minute live demo for peer testing — 25% of the final grade.
+6. **[M6: Final Documentation](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/6)** — Final photos (controller in hands + internal hardware), recommended demo video (YouTube / Vimeo / BHT Cloud), GitBuilding docs + unified BOM published on GitHub Pages (optional: itch.io or GitBuilding PDF), GLASBOX credit if applicable, and [`AI_USAGE.md`](AI_USAGE.md) — 5% of the final grade (documented in [`docs/demo-results.md`](docs/demo-results.md)).
 
 ---
 
@@ -76,14 +76,14 @@ advanced-topics-in-hci/
 │   ├── buildconf.yaml         # GitBuilding site & BOM configuration
 │   ├── index.md               # Documentation home & full project BOM entry point
 │   ├── Parts.yaml             # Central BOM parts library (lab components, 3D parts, M3 fasteners)
-│   ├── 01-cardboard.md        # M1: Concept Prototype (Haptic Controller Cards & cardboard prototype)
-│   ├── 02-electronics.md      # M2: Haptic & Visual Experience, KiCad Schematic & BOM
-│   ├── 03-cad.md              # M3: First Iteration — 3D CAD (Two Hollow Halves), M3 Inserts & Printing
-│   ├── 04-midterm.md          # M4: Mid-Term Demo
-│   ├── 05-final-demo.md       # M5: Final Project Demo
-│   ├── 06-final-docs.md       # M6: Final Documentation
-│   ├── haptic-categorization.md # 92-VR-controller Haptic Controller Categorization
-│   └── technical-stack.md     # Core technical stack, optional tools & AI guidelines
+│   ├── concept-haptic-interaction.md # Concept, Related Work, Haptic Interaction Mapping & cardboard prototype
+│   ├── electronics-software.md       # Hardware BOM, wiring, optional KiCad schematic, cues, firmware & software
+│   ├── 3d-modelling-assembly.md      # Autodesk Fusion 3D model (two hollow halves), M3 inserts & assembly
+│   ├── demo-results.md               # Final photos, demo video, peer testing, credits & AI disclosure
+│   ├── project-requirements.md       # Course requirements, milestones roadmap, grading & actuator overview
+│   ├── haptic-categorization.md      # 92-VR-controller Haptic Controller Categorization
+│   ├── technical-stack.md            # Core technical stack, workflows, optional tools & AI guidelines
+│   └── lab-components.md             # HCI Lab hardware catalog & Starter Kit reference
 ├── electronics/               # KiCad schematic files (.kicad_pro, .kicad_sch) & lab inventory.md
 ├── cad/                       # Autodesk Fusion source files (.f3d) + exported .step / .stl
 ├── firmware/                  # Microcontroller code

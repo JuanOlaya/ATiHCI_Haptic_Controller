@@ -1,12 +1,12 @@
 # M2: Haptic & Visual Experience
 
-*(Template — replace the italicized prompts and example rows below with your team's hardware, wiring, haptic cues, and visual prototype. See [Technical Stack](technical-stack.md) for power, KiCad, Serial protocol, and Wokwi guidelines, and [Lab Components](lab-components.md) for available hardware.)*
+*(Template — in this milestone you create your initial hardware Bill of Materials (BOM) in `docs/Parts.yaml` and document your wiring, haptic cues, and visual prototype. Replace the italicized prompts and example rows below with your team's documentation. See [Technical Stack](technical-stack.md) for power, KiCad, Serial protocol, and Wokwi guidelines, and [Lab Components](lab-components.md) for available hardware.)*
 
 {{BOM}}
 
-## Hardware Components
+## Initial Bill of Materials (BOM) & Hardware Components
 
-Update the parts and quantities below (and add any custom components to `docs/Parts.yaml`) so GitBuilding generates your accurate BOM:
+GitBuilding automatically generates the Bill of Materials box above from the parts linked below and defined in `docs/Parts.yaml`. Update the parts and quantities to match your project (and add any additional components or supplier links to `docs/Parts.yaml`):
 
 - [Arduino UNO R4](Parts.yaml#Arduino_UNO_R4){Qty: 1, Cat: Electronics} *(primary — or swap for [ESP32](Parts.yaml#ESP32){Qty: 1, Cat: Electronics})*
 - [External DC Power Supply](Parts.yaml#External_Power_Supply){Qty: 1, Cat: Electronics}

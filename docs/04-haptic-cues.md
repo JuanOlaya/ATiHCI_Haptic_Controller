@@ -27,6 +27,9 @@ Document each haptic cue (e.g., *click*, *detent*, *texture*, *impact*, *resista
 - **Required Photos (add to `docs/images/`):**
   - Photos of the **3D-printed controller while a user is interacting** (focus on their hands).
   - Photos of the **internal hardware components** and assembly.
+- **Demo Video (recommended):**
+  - Record a short demo video (30–60 s) showing the controller and haptic feedback in action alongside the visual/interactive experience.
+  - Upload it online to **YouTube** (e.g., unlisted), **Vimeo**, or **BHT Cloud** and include the link (or embed) here — avoid committing large `.mp4` video files directly to Git.
 - **Project Summary & Credits:**
   - Brief description of inputs, at least two haptic outputs, and mechanics-to-haptics mapping.
   - Credit **[GLASBOX Makerspace](https://projekt.bht-berlin.de/zukunftstadt/glasbox)** if you received support or 3D printing collaboration from them.

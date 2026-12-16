@@ -5,6 +5,9 @@ This categorization groups **92 actuated handheld haptic controllers** by haptic
 *Reference:* Olaya-Figueroa, J. F., Kalus, A., Streicher, F., & Wolf, K. (2026). *LeverForce: Rendering Versatile Haptic Feedback for VR Controllers using Weight-Shifting*. In Proceedings of the 25th International Conference on Mobile and Ubiquitous Multimedia (MUM '26), Glasgow, UK. [https://doi.org/10.1145/3861188.3861231](https://doi.org/10.1145/3861188.3861231)
 
 <style>
+.wrapper {
+  max-width: 1120px !important;
+}
 .hc-summary {
   display: flex;
   flex-wrap: wrap;
@@ -25,8 +28,8 @@ This categorization groups **92 actuated handheld haptic controllers** by haptic
   font-size: 0.95rem;
   text-align: center;
 }
-.hc-cut-bg { background: #2B78C5; }
-.hc-kin-bg { background: #DF6528; }
+.hc-cut-bg { background: #2B78C5 !important; }
+.hc-kin-bg { background: #DF6528 !important; }
 .hc-box-pills {
   display: flex;
   flex-wrap: wrap;
@@ -49,60 +52,75 @@ This categorization groups **92 actuated handheld haptic controllers** by haptic
 .hc-pill-kin { border: 1.5px solid #DF6528; }
 
 .hc-table-wrap {
-  overflow-x: auto;
+  max-height: 78vh;
+  overflow: auto;
   margin: 16px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
 }
 table.hc-tax {
   width: 100%;
-  border-collapse: collapse;
-  font-size: 0.76rem;
-  line-height: 1.28;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: none;
+  font-size: 0.80rem;
+  line-height: 1.3;
+}
+table.hc-tax thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.08);
 }
 table.hc-tax th, table.hc-tax td {
-  padding: 4px 4px;
+  padding: 4px 5px;
+  border: none;
   border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #eef2f6;
 }
 table.hc-tax thead tr.hc-cat-row th {
   border-bottom: none;
-  padding: 5px 4px;
+  padding: 6px 6px;
   text-align: center;
   color: #ffffff;
   font-weight: 700;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
 }
 table.hc-tax thead th.hc-plain-th {
-  background: transparent;
+  background: #ffffff !important;
   color: #1e293b;
   text-align: left;
   vertical-align: bottom;
+  padding: 8px 8px;
   border-bottom: 2px solid #cbd5e1;
 }
 table.hc-tax thead th.hc-shead {
   text-align: center;
   vertical-align: bottom;
-  padding: 6px 1px;
-  width: 24px;
+  padding: 8px 2px 6px 2px;
+  width: 30px;
   border-bottom: 2px solid #cbd5e1;
-  background: #ffffff;
+  background: #ffffff !important;
 }
 table.hc-tax thead th.hc-shead .hc-pill {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  padding: 6px 2px;
-  font-size: 0.70rem;
+  padding: 7px 3px;
+  font-size: 0.74rem;
+  line-height: 1.1;
 }
 table.hc-tax tr.hc-group-base { background: #ffffff; }
 table.hc-tax tr.hc-group-alt  { background: #f1f5f9; }
 table.hc-tax tr.hc-thesis-row { background: #fef3c7; }
 table.hc-tax tr.hc-group-start td { border-top: 1.5px solid #cbd5e1; }
-table.hc-tax td.hc-dev { white-space: nowrap; text-align: left; padding-right: 6px; }
+table.hc-tax td.hc-dev { white-space: nowrap; text-align: left; padding-left: 8px; padding-right: 8px; }
 table.hc-tax td.hc-dev a { color: inherit; text-decoration: none; border-bottom: 1px dotted #94a3b8; }
 table.hc-tax td.hc-dev a:hover { color: #2B78C5; border-bottom-color: #2B78C5; }
-table.hc-tax td.hc-tick { text-align: center; font-weight: 700; font-size: 0.80rem; padding: 3px 1px; width: 24px; }
+table.hc-tax td.hc-tick { text-align: center; font-weight: 700; font-size: 0.84rem; padding: 3px 2px; width: 30px; }
 table.hc-tax td.hc-cut-tick { color: #2B78C5; }
 table.hc-tax td.hc-kin-tick { color: #DF6528; }
-table.hc-tax td.hc-mech { vertical-align: middle; font-weight: 600; color: #334155; border-left: 1px solid #e2e8f0; max-width: 110px; }
-table.hc-tax td.hc-hand { white-space: nowrap; color: #475569; border-left: 1px solid #e2e8f0; font-size: 0.72rem; }
+table.hc-tax td.hc-mech { vertical-align: middle; font-weight: 600; color: #334155; border-left: 1px solid #cbd5e1; padding: 4px 8px; }
+table.hc-tax td.hc-hand { white-space: nowrap; color: #475569; border-left: 1px solid #e2e8f0; padding: 4px 8px; font-size: 0.76rem; }
 </style>
 
 <div class="hc-summary">

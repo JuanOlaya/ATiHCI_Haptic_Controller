@@ -54,12 +54,14 @@ This categorization groups **92 actuated handheld haptic controllers** by haptic
 .hc-table-wrap {
   max-height: 78vh;
   overflow: auto;
-  margin: 16px 0;
+  margin: 16px auto;
+  width: fit-content;
+  max-width: 100%;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
 }
 table.hc-tax {
-  width: 100%;
+  width: auto;
   border-collapse: separate;
   border-spacing: 0;
   border: none;
@@ -86,9 +88,9 @@ table.hc-tax thead tr.hc-cat-row th {
   font-weight: 700;
   font-size: 0.82rem;
 }
-table.hc-tax thead th.hc-plain-th {
+table.hc-tax thead tr.hc-cat-row th.hc-plain-th {
   background: #ffffff !important;
-  color: #1e293b;
+  color: #1e293b !important;
   text-align: left;
   vertical-align: bottom;
   padding: 8px 8px;
@@ -120,7 +122,7 @@ table.hc-tax td.hc-dev a:hover { color: #2870B8; border-bottom-color: #2870B8; }
 table.hc-tax td.hc-tick { text-align: center; font-weight: 700; font-size: 0.84rem; padding: 3px 2px; width: 30px; }
 table.hc-tax td.hc-cut-tick { color: #2870B8; }
 table.hc-tax td.hc-kin-tick { color: #DF6528; }
-table.hc-tax td.hc-mech { vertical-align: middle; font-weight: 600; color: #334155; border-left: 1px solid #cbd5e1; padding: 4px 8px; }
+table.hc-tax td.hc-mech { vertical-align: middle; font-weight: 600; color: #334155; border-left: 1px solid #cbd5e1; padding: 4px 8px; max-width: 150px; }
 table.hc-tax td.hc-hand { white-space: nowrap; color: #475569; border-left: 1px solid #e2e8f0; padding: 4px 8px; font-size: 0.76rem; }
 </style>
 

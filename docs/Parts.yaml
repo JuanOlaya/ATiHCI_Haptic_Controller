@@ -145,6 +145,14 @@ Cardboard_Sheet:
   Name: Cardboard Sheet (A4)
   Description: Low-fidelity prototyping material for Milestone 1 (regular cardboard, cardstock, or optionally corrugated cardboard)
 
+Hot_Glue_Sticks:
+  Name: Hot Glue Sticks
+  Description: Consumable glue sticks for assembling low-fidelity cardboard prototypes in Milestone 1
+
+Hot_Glue_Gun:
+  Name: Hot Glue Gun
+  Description: Tool for bonding cardboard pieces quickly during Milestone 1 prototyping
+
 Craft_Knife:
   Name: Craft Knife & Cutting Mat
   Description: Tool for cutting cardboard prototypes

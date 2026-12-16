@@ -10,6 +10,7 @@ Before writing code or modeling in 3D, define your haptic interaction concept (i
 ## Materials & Tools
 
 - Cut the initial form factor from [Cardboard Sheet](Parts.yaml#Cardboard_Sheet){Qty: 2, Cat: Material} using a [Craft Knife](Parts.yaml#Craft_Knife){Qty: 1, Cat: Tool}.
+- Assemble and bond the cardboard pieces using a [Hot Glue Gun](Parts.yaml#Hot_Glue_Gun){Qty: 1, Cat: Tool} with [Hot Glue Sticks](Parts.yaml#Hot_Glue_Sticks){Qty: 2, Cat: Material}.
 
 ## Documentation Checklist
 

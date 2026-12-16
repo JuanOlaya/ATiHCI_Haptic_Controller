@@ -1,18 +1,18 @@
 # Lab Components
 
-Reference catalog of the hardware components, actuators, sensors, and tools available in the HCI Lab. Click any component to open its detailed page with specifications, **German translation**, and supplier links. Items marked with <span style="display:inline-block;padding:1px 7px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">Starter Kit</span> are included in each team's Starter Kit.
+Reference catalog of the hardware components, actuators, sensors, and tools available in the HCI Lab. Click any component to open its detailed page with specifications, **German translation**, and supplier links. Items marked with <span style="display:inline-block;padding:1px 7px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span> are included in each team's Starter Kit.
 
 *(Note: this page is a reference catalog and is not added to your project's BOM — only parts referenced in Milestones M1–M3 are aggregated into your project BOM.)*
 
 ## Microcontrollers & Boards
 
-- [Arduino UNO R4](Parts.yaml#Arduino_UNO_R4){Qty: 1, Cat: Electronics} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">Starter Kit</span>
+- [Arduino UNO R4](Parts.yaml#Arduino_UNO_R4){Qty: 1, Cat: Electronics} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span>
 - [ESP32](Parts.yaml#ESP32){Qty: 2, Cat: Electronics}
 - [ESP32 Extension Board](Parts.yaml#ESP32_Extension_Board){Qty: 1, Cat: Electronics}
 
 ## Haptic Actuators & Audio Outputs
 
-- [Iduino Vibration Motor Module (TC-9520268)](Parts.yaml#Vibration_Motor_Iduino){Qty: 10, Cat: Electronics} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">Starter Kit</span>
+- [Iduino Vibration Motor Module (TC-9520268)](Parts.yaml#Vibration_Motor_Iduino){Qty: 10, Cat: Electronics} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span>
 - [MG90S Micro Servo Motor](Parts.yaml#Micro_Servo_MG90S){Qty: 3, Cat: Electronics}
 - [Waveshare N20 DC Gear Motor with Hall Encoder](Parts.yaml#N20_Gear_Motor_Encoder){Qty: 3, Cat: Electronics}
 - [Mono Enclosed Speaker (3W, 4 Ohm)](Parts.yaml#Mono_Speaker_3W){Qty: 2, Cat: Electronics}
@@ -44,20 +44,20 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
 - [Electrolytic Capacitor 470 uF 25V](Parts.yaml#Capacitor_470uF){Qty: 3, Cat: Electronics}
 - [External DC Power Supply](Parts.yaml#External_Power_Supply){Qty: 1, Cat: Electronics}
 - [Half-Size Solderless Breadboard](Parts.yaml#Breadboard_400){Qty: 1, Cat: Electronics}
-- [Pin Jumper Wire Set](Parts.yaml#Jumper_Wires_Kit){Qty: 5, Cat: Electronics} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">Starter Kit</span>
-- [USB-C Data Cable](Parts.yaml#USB_C_Data_Cable){Qty: 1, Cat: Electronics} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">Starter Kit</span>
+- [Pin Jumper Wire Set](Parts.yaml#Jumper_Wires_Kit){Qty: 5, Cat: Electronics} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span>
+- [USB-C Data Cable](Parts.yaml#USB_C_Data_Cable){Qty: 1, Cat: Electronics} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span>
 
 ## Fasteners & Mechanical
 
-- [M3 x 10 mm Machine Screw (Standard)](Parts.yaml#M3_Screw_10mm){Qty: 1, Cat: Fastener} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">Starter Kit</span>
-- [M3 Heat-Set Brass Threaded Insert (Standard)](Parts.yaml#M3_Threaded_Insert){Qty: 1, Cat: Fastener} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">Starter Kit</span>
+- [M3 x 10 mm Machine Screw (Standard)](Parts.yaml#M3_Screw_10mm){Qty: 1, Cat: Fastener} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span>
+- [M3 Heat-Set Brass Threaded Insert (Standard)](Parts.yaml#M3_Threaded_Insert){Qty: 1, Cat: Fastener} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span>
 - [M2 Machine Screw & Heat-Set Threaded Insert (Optional)](Parts.yaml#M2_Screw_And_Insert){Qty: 1, Cat: Fastener}
 - [M4 Machine Screw & Heat-Set Threaded Insert (Optional)](Parts.yaml#M4_Screw_And_Insert){Qty: 1, Cat: Fastener}
 
 ## Tools & Measurement
 
-- [Digital Multimeter](Parts.yaml#Digital_Multimeter){Qty: 2, Cat: Tool} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">Starter Kit</span>
-- [Digital Caliper](Parts.yaml#Digital_Caliper){Qty: 1, Cat: Tool} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">Starter Kit</span>
+- [Digital Multimeter](Parts.yaml#Digital_Multimeter){Qty: 2, Cat: Tool} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span>
+- [Digital Caliper](Parts.yaml#Digital_Caliper){Qty: 1, Cat: Tool} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span>
 - [Battery-Powered Soldering Iron](Parts.yaml#Soldering_Iron){Qty: 2, Cat: Tool}
 - [Hot Glue Gun](Parts.yaml#Hot_Glue_Gun){Qty: 1, Cat: Tool}
 - [Craft Knife & Cutting Mat](Parts.yaml#Craft_Knife){Qty: 1, Cat: Tool}

@@ -78,17 +78,6 @@ Mono_Speaker_3W:
       PartNo: SPEAKER-3W-4OHM
       Link: https://www.berrybase.de/mono-gehaeuselautsprecher-3w-4-ohm
 
-I2S_Amplifier_MAX98357A:
-  Name: Adafruit I2S 3W Class D Amplifier Breakout (MAX98357A)
-  Description: Digital I2S 3W Class D audio amplifier breakout board
-  Specs:
-    German: I2S 3W Class-D Verstärker-Breakout
-    Interface: I2S
-  Suppliers:
-    BerryBase:
-      PartNo: ADA-MAX98357A
-      Link: https://www.berrybase.de/adafruit-i2s-3w-class-d-verstaerker-breakout-max98357a
-
 Rotary_Encoder_KY040:
   Name: Joy-it COM-KY040RE Rotary Encoder
   Description: Unlimited-rotation rotary encoder with integrated push button

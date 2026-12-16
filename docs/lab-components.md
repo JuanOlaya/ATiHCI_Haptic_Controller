@@ -16,7 +16,6 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
 - [MG90S Micro Servo Motor](Parts.yaml#Micro_Servo_MG90S){Qty: 3, Cat: Electronics}
 - [Waveshare N20 DC Gear Motor with Hall Encoder](Parts.yaml#N20_Gear_Motor_Encoder){Qty: 3, Cat: Electronics}
 - [Mono Enclosed Speaker (3W, 4 Ohm)](Parts.yaml#Mono_Speaker_3W){Qty: 2, Cat: Electronics}
-- [Adafruit I2S 3W Class D Amplifier Breakout (MAX98357A)](Parts.yaml#I2S_Amplifier_MAX98357A){Qty: 1, Cat: Electronics}
 
 ## User Inputs & Sensors
 

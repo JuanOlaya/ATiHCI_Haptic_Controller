@@ -22,9 +22,9 @@ CustomCategories:
 Navigation:
   - Title: M1: Concept Prototype
     Link: 01-cardboard.md
-  - Title: M2: Haptic Cues, Visual Exp. & BOM
+  - Title: M2: Haptic & Visual Experience
     Link: 02-electronics.md
-  - Title: M3: First Iteration
+  - Title: M3: First iteration
     Link: 03-cad.md
   - Title: M4: Mid-Term Demo
     Link: 04-midterm.md

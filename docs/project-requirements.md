@@ -56,7 +56,7 @@ Project development is tracked using **GitHub Milestones & Issues** (`M1`–`M6`
     </tr>
     <tr>
       <td><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/6" target="_blank" rel="noopener">M6: Final Documentation</a></td>
-      <td>Complete GitBuilding docs, unified BOM, required photos, demo video, GLASBOX credit &amp; <code>AI_USAGE.md</code></td>
+      <td>Complete GitBuilding docs, unified BOM, required photos, demo video &amp; <code>AI_USAGE.md</code></td>
       <td class="bom-qty">5%</td>
     </tr>
     <tr style="background:#f1f5f9;font-weight:700;">

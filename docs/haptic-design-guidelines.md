@@ -48,6 +48,14 @@ Designing effective haptic feedback goes beyond turning an actuator on and off. 
 - **Instant cue interruption:** Sending a new number (`1`–`15`) over Serial Monitor at `115200 baud` immediately interrupts the active cue and starts the new one (works with or without a newline ending); sending `0` stops the motor and reprints the menu.
 - **Wiring:** Drives a PWM vibration motor module on pin `9` (`motorPin = 9`) and mirrors warning/error pulses on the onboard LED (`ledPin = 13`) to demonstrate visual-haptic synchronization.
 
+### Interactive Haptic Cues Player (p5.js + WebSerial)
+
+Upload `Haptic_Cues_Manager.ino` to your Arduino UNO R4, wire the Iduino Vibration Motor Module to `5V`, `GND`, and `D9`, and click **Connect Arduino** in Chrome or Edge to trigger all 15 cues directly from this page (or click any cue without hardware to preview its real-time PWM waveform). Source code: `software/p5js/haptic_cues_player/`.
+
+<div style="border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;margin:12px 0 22px 0;background:#f8fafc;">
+  <iframe src="haptic-cues-player/index.html" allow="serial" title="Interactive Haptic Cues Player (p5.js + WebSerial)" style="display:block;width:100%;height:560px;border:none;"></iframe>
+</div>
+
 ### Mapping Guidelines to `Haptic_Cues_Manager.ino`
 
 The 15 built-in cues translate Apple HIG and Google Android haptic principles into concrete Arduino patterns you can test physically on your hand, grouped by cue type (<span class="cue-tag cue-transient">transient</span> <span class="cue-tag cue-notification">notification</span> <span class="cue-tag cue-continuous">continuous</span> <span class="cue-tag cue-texture">texture</span> <span class="cue-tag cue-rhythm">rhythm</span>):

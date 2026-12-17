@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haptic Cues Player (p5.js + WebSerial)</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="title-group">
+        <h1>Haptic Cues Player</h1>
+        <span class="subtitle">p5.js + WebSerial &middot; <code>Haptic_Cues_Manager.ino</code> (115200 baud)</span>
+      </div>
+      <div class="controls">
+        <span id="status-badge" class="status-pill status-preview">Visual Preview Mode</span>
+        <button id="connect-btn" class="btn btn-primary" type="button">Connect Arduino</button>
+        <button id="stop-btn" class="btn btn-stop" type="button">Stop (0)</button>
+      </div>
+    </header>
+
+    <div id="browser-note" class="notice" hidden>
+      WebSerial requires Chrome, Edge, or Opera over HTTPS. You can still preview all 15 PWM waveforms below.
+    </div>
+
+    <div class="canvas-panel">
+      <div id="p5-container"></div>
+      <div class="telemetry">
+        <span>Active cue: <strong id="active-cue-label">None</strong></span>
+        <span>PWM: <strong id="pwm-label">0 / 255 (0%)</strong></span>
+        <span>LED (D13): <span id="led-dot" class="led-dot"></span></span>
+      </div>
+    </div>
+
+    <div id="cue-groups" class="cue-groups"></div>
+  </div>
+
+  <script src="sketch.js"></script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+/*
+ * Haptic Cues Player — p5.js + WebSerial
+ * Mirrors firmware/arduino_uno_r4/Haptic_Cues_Manager/Haptic_Cues_Manager.ino (115200 baud)
+ * Works in Visual Preview Mode without hardware, or drives an Arduino UNO R4 directly via WebSerial.
+ */
+
+const CUE_GROUPS = [
+  {
+    tag: "transient",
+    title: "Selection & Impact",
+    color: "#1d4ed8",
+    cues: [
+      { id: 1,  name: "Click" },
+      { id: 2,  name: "Double Click" },
+      { id: 8,  name: "Tick-Tick Nav" },
+      { id: 14, name: "Light Impact" },
+      { id: 15, name: "Heavy Impact" }
+    ]
+  },
+  {
+    tag: "notification",
+    title: "Semantic Feedback",
+    color: "#b45309",
+    cues: [
+      { id: 4,  name: "Success" },
+      { id: 13, name: "Warning" },
+      { id: 5,  name: "Error" }
+    ]
+  },
+  {
+    tag: "continuous",
+    title: "Smooth Envelopes",
+    color: "#047857",
+    cues: [
+      { id: 6, name: "Breathing" },
+      { id: 7, name: "Fade In / Out" }
+    ]
+  },
+  {
+    tag: "texture",
+    title: "Surface Qualities",
+    color: "#6d28d9",
+    cues: [
+      { id: 10, name: "Smooth Road" },
+      { id: 11, name: "Gravel Road" },
+      { id: 12, name: "Cobblestone" }
+    ]
+  },
+  {
+    tag: "rhythm",
+    title: "Rhythmic Patterns",
+    color: "#334155",
+    cues: [
+      { id: 3, name: "Heartbeat" },
+      { id: 9, name: "SOS" }
+    ]
+  }
+];
+
+// Exact step tables matching Haptic_Cues_Manager.ino
+const STEP_TABLES = {
+  1:  [[255, 35, false]],
+  2:  [[255, 35, false], [0, 60, false], [255, 35, false]],
+  3:  [[255, 50, false], [0, 70, false], [220, 60, false]],
+  4:  [[100, 60, false], [180, 60, false], [255, 80, false]],
+  5:  [[255, 40, true], [0, 50, false], [255, 40, true], [0, 50, false], [255, 40, true], [0, 50, false]],
+  8:  [[255, 50, false], [0, 150, false], [255, 50, false], [0, 150, false], [255, 50, false], [0, 150, false], [255, 50, false], [0, 150, false], [255, 50, false]],
+  9:  [
+    [255, 80, false], [0, 80, false], [255, 80, false], [0, 80, false], [255, 80, false], [0, 200, false],
+    [255, 250, false], [0, 80, false], [255, 250, false], [0, 80, false], [255, 250, false], [0, 200, false],
+    [255, 80, false], [0, 80, false], [255, 80, false], [0, 80, false], [255, 80, false]
+  ],
+  13: [[190, 55, true], [0, 90, false], [190, 55, true]],
+  14: [[140, 25, false]],
+  15: [[255, 90, false]]
+};
+
+// --- WebSerial state ---
+let serialPort = null;
+let serialWriter = null;
+const textEncoder = new TextEncoder();
+
+// --- Active cue simulation state (mirrors Arduino millis() engine) ---
+let activeCue = 0;
+let activeCueName = "None";
+let activeColor = "#2870B8";
+let stepIndex = 0;
+let stepStartMs = 0;
+let stepDurationMs = 0;
+let breathT = 0;
+let rampVal = 0;
+let rampDir = 1;
+let currentPwm = 0;
+let currentLed = false;
+
+// Waveform history buffer for p5.js oscilloscope
+const HISTORY_LEN = 220;
+const pwmHistory = new Array(HISTORY_LEN).fill(0);
+
+// --- DOM setup ---
+function buildCueButtons() {
+  const container = document.getElementById("cue-groups");
+  const allButtons = [];
+
+  CUE_GROUPS.forEach((group) => {
+    const card = document.createElement("div");
+    card.className = "group-card";
+
+    const hdr = document.createElement("div");
+    hdr.className = "group-hdr";
+    hdr.innerHTML = `<span class="cue-tag cue-${group.tag}">${group.tag}</span><span>${group.title}</span>`;
+    card.appendChild(hdr);
+
+    const btnWrap = document.createElement("div");
+    btnWrap.className = "cue-buttons";
+
+    group.cues.forEach((cue) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cue-btn";
+      btn.dataset.cueId = String(cue.id);
+      btn.innerHTML = `<span class="cue-num">[${cue.id}]</span>${cue.name}`;
+      btn.addEventListener("click", () => triggerCue(cue.id, cue.name, group.color));
+      btnWrap.appendChild(btn);
+      allButtons.push(btn);
+    });
+
+    card.appendChild(btnWrap);
+    container.appendChild(card);
+  });
+
+  if (!("serial" in navigator)) {
+    document.getElementById("browser-note").hidden = false;
+    const connectBtn = document.getElementById("connect-btn");
+    connectBtn.disabled = true;
+    connectBtn.style.opacity = "0.55";
+    connectBtn.style.cursor = "not-allowed";
+  }
+
+  document.getElementById("connect-btn").addEventListener("click", toggleSerialConnection);
+  document.getElementById("stop-btn").addEventListener("click", () => stopCue(true));
+}
+
+function highlightButton(cueId) {
+  document.querySelectorAll(".cue-btn").forEach((btn) => {
+    btn.classList.toggle("active", Number(btn.dataset.cueId) === cueId);
+  });
+}
+
+function updateTelemetry() {
+  const pct = Math.round((currentPwm / 255) * 100);
+  document.getElementById("active-cue-label").textContent = activeCue ? `[${activeCue}] ${activeCueName}` : "None";
+  document.getElementById("pwm-label").textContent = `${currentPwm} / 255 (${pct}%)`;
+  document.getElementById("led-dot").classList.toggle("on", currentLed);
+}
+
+// --- WebSerial connection ---
+async function toggleSerialConnection() {
+  const btn = document.getElementById("connect-btn");
+  const badge = document.getElementById("status-badge");
+
+  if (serialPort) {
+    try {
+      if (serialWriter) {
+        await sendSerial("0\n");
+        serialWriter.releaseLock();
+      }
+      await serialPort.close();
+    } catch (err) {
+      console.warn("Serial disconnect warning:", err);
+    }
+    serialPort = null;
+    serialWriter = null;
+    btn.textContent = "Connect Arduino";
+    btn.classList.remove("connected");
+    badge.textContent = "Visual Preview Mode";
+    badge.className = "status-pill status-preview";
+    return;
+  }
+
+  try {
+    serialPort = await navigator.serial.requestPort();
+    await serialPort.open({ baudRate: 115200 });
+    serialWriter = serialPort.writable.getWriter();
+
+    btn.textContent = "Disconnect";
+    btn.classList.add("connected");
+    badge.textContent = "Arduino Connected (115200 baud)";
+    badge.className = "status-pill status-connected";
+  } catch (err) {
+    serialPort = null;
+    serialWriter = null;
+    if (err.name !== "NotFoundError") {
+      console.error("WebSerial error:", err);
+      alert("Could not connect to Arduino: " + err.message);
+    }
+  }
+}
+
+async function sendSerial(cmd) {
+  if (!serialWriter) return;
+  try {
+    await serialWriter.write(textEncoder.encode(cmd));
+  } catch (err) {
+    console.error("Serial write error:", err);
+  }
+}
+
+// --- Cue playback engine (mirrors Arduino non-blocking state machine) ---
+function stopCue(sendToHardware = false) {
+  activeCue = 0;
+  activeCueName = "None";
+  stepIndex = 0;
+  currentPwm = 0;
+  currentLed = false;
+  highlightButton(0);
+  updateTelemetry();
+  if (sendToHardware) {
+    sendSerial("0\n");
+  }
+}
+
+function triggerCue(id, name, color) {
+  sendSerial(`${id}\n`);
+
+  activeCue = id;
+  activeCueName = name;
+  activeColor = color;
+  stepIndex = 0;
+  stepStartMs = performance.now();
+  highlightButton(id);
+
+  if (STEP_TABLES[id]) {
+    const [pwm, dur, led] = STEP_TABLES[id][0];
+    currentPwm = pwm;
+    stepDurationMs = dur;
+    currentLed = led;
+  } else if (id === 6) {
+    breathT = 0.0;
+    stepDurationMs = 10;
+    currentPwm = 127;
+    currentLed = false;
+  } else if (id === 7) {
+    rampVal = 0;
+    rampDir = 1;
+    stepDurationMs = 5;
+    currentPwm = 0;
+    currentLed = false;
+  } else if (id === 10) {
+    currentPwm = 140;
+    stepDurationMs = 40;
+    currentLed = false;
+  } else if (id === 11) {
+    currentPwm = Math.floor(170 + Math.random() * 86);
+    stepDurationMs = Math.floor(20 + Math.random() * 30);
+    currentLed = false;
+  } else if (id === 12) {
+    currentPwm = 255;
+    stepDurationMs = 70;
+    currentLed = false;
+  }
+
+  updateTelemetry();
+}
+
+function stepCueSimulation() {
+  if (activeCue === 0) return;
+
+  const now = performance.now();
+  if (now - stepStartMs < stepDurationMs) return;
+
+  if (STEP_TABLES[activeCue]) {
+    stepIndex++;
+    const table = STEP_TABLES[activeCue];
+    if (stepIndex >= table.length) {
+      stopCue(false);
+    } else {
+      const [pwm, dur, led] = table[stepIndex];
+      currentPwm = pwm;
+      stepDurationMs = dur;
+      currentLed = led;
+      stepStartMs = now;
+    }
+  } else if (activeCue === 6) {
+    const stepsElapsed = Math.max(1, Math.floor((now - stepStartMs) / 10));
+    breathT += 0.05 * stepsElapsed;
+    if (breathT >= 2.0 * Math.PI) {
+      stopCue(false);
+    } else {
+      currentPwm = Math.round(127 + 127 * Math.sin(breathT));
+      stepStartMs = now;
+    }
+  } else if (activeCue === 7) {
+    const stepsElapsed = Math.max(1, Math.floor((now - stepStartMs) / 5));
+    for (let i = 0; i < stepsElapsed; i++) {
+      rampVal += rampDir;
+      if (rampVal >= 255) {
+        rampVal = 255;
+        rampDir = -1;
+      } else if (rampVal <= 0 && rampDir === -1) {
+        stopCue(false);
+        return;
+      }
+    }
+    currentPwm = rampVal;
+    stepStartMs = now;
+  } else if (activeCue === 10) {
+    stepIndex++;
+    if (stepIndex >= 200) {
+      stopCue(false);
+    } else {
+      currentPwm = stepIndex % 2 === 0 ? 140 : 120;
+      stepStartMs = now;
+      stepDurationMs = 40;
+    }
+  } else if (activeCue === 11) {
+    stepIndex++;
+    if (stepIndex >= 120) {
+      stopCue(false);
+    } else if (stepIndex % 2 === 0) {
+      currentPwm = Math.floor(170 + Math.random() * 86);
+      stepStartMs = now;
+      stepDurationMs = Math.floor(20 + Math.random() * 30);
+    } else {
+      currentPwm = 0;
+      stepStartMs = now;
+      stepDurationMs = Math.floor(20 + Math.random() * 40);
+    }
+  } else if (activeCue === 12) {
+    stepIndex++;
+    if (stepIndex >= 40) {
+      stopCue(false);
+    } else if (stepIndex % 2 === 0) {
+      currentPwm = 255;
+      stepStartMs = now;
+      stepDurationMs = 70;
+    } else {
+      currentPwm = 0;
+      stepStartMs = now;
+      stepDurationMs = 120;
+    }
+  }
+
+  updateTelemetry();
+}
+
+// --- p5.js sketch ---
+function setup() {
+  buildCueButtons();
+  const container = document.getElementById("p5-container");
+  const cnv = createCanvas(container.clientWidth || 720, 140);
+  cnv.parent("p5-container");
+  frameRate(60);
+}
+
+function windowResized() {
+  const container = document.getElementById("p5-container");
+  if (container && container.clientWidth > 0) {
+    resizeCanvas(container.clientWidth, 140);
+  }
+}
+
+function draw() {
+  stepCueSimulation();
+
+  pwmHistory.shift();
+  pwmHistory.push(currentPwm);
+
+  background(255);
+
+  const padLeft = 42;
+  const padRight = 92;
+  const padTop = 16;
+  const padBottom = 18;
+  const plotW = Math.max(100, width - padLeft - padRight);
+  const plotH = height - padTop - padBottom;
+
+  // Grid lines (0%, 50%, 100%)
+  stroke(226, 232, 240);
+  strokeWeight(1);
+  [0, 0.5, 1].forEach((f) => {
+    const y = padTop + plotH * (1 - f);
+    line(padLeft, y, padLeft + plotW, y);
+  });
+
+  // Y-axis labels
+  noStroke();
+  fill(100, 116, 139);
+  textSize(10);
+  textAlign(RIGHT, CENTER);
+  text("100%", padLeft - 6, padTop);
+  text("50%", padLeft - 6, padTop + plotH * 0.5);
+  text("0%", padLeft - 6, padTop + plotH);
+
+  // Filled PWM waveform
+  const c = color(activeColor);
+  fill(red(c), green(c), blue(c), 34);
+  noStroke();
+  beginShape();
+  vertex(padLeft, padTop + plotH);
+  for (let i = 0; i < HISTORY_LEN; i++) {
+    const x = padLeft + (i / (HISTORY_LEN - 1)) * plotW;
+    const y = padTop + plotH * (1 - pwmHistory[i] / 255);
+    vertex(x, y);
+  }
+  vertex(padLeft + plotW, padTop + plotH);
+  endShape(CLOSE);
+
+  // Waveform stroke
+  noFill();
+  stroke(activeColor);
+  strokeWeight(2.2);
+  beginShape();
+  for (let i = 0; i < HISTORY_LEN; i++) {
+    const x = padLeft + (i / (HISTORY_LEN - 1)) * plotW;
+    const y = padTop + plotH * (1 - pwmHistory[i] / 255);
+    vertex(x, y);
+  }
+  endShape();
+
+  // Animated vibromotor icon on the right
+  const cx = padLeft + plotW + padRight / 2;
+  const cy = height / 2;
+  const amp = (currentPwm / 255) * 4.5;
+  const jx = amp > 0 ? random(-amp, amp) : 0;
+  const jy = amp > 0 ? random(-amp, amp) : 0;
+
+  // Outer ripple when vibrating
+  if (currentPwm > 0) {
+    noFill();
+    stroke(red(c), green(c), blue(c), 90);
+    strokeWeight(1.5);
+    const r = 24 + (currentPwm / 255) * 14;
+    circle(cx, cy, r * 2);
+  }
+
+  // Motor disc
+  fill(currentPwm > 0 ? activeColor : "#e2e8f0");
+  stroke(currentPwm > 0 ? activeColor : "#94a3b8");
+  strokeWeight(1.5);
+  circle(cx + jx, cy + jy, 34);
+
+  noStroke();
+  fill(currentPwm > 0 ? "#ffffff" : "#475569");
+  textAlign(CENTER, CENTER);
+  textSize(10);
+  text(currentPwm > 0 ? "ON" : "IDLE", cx + jx, cy + jy);
+}

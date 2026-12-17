@@ -41,9 +41,10 @@ jobs:
         run: |
           gitbuilding build-html
           python scripts/render_bom_table.py
-          mkdir -p _site/images/actuators _site/electronics
+          mkdir -p _site/images/actuators _site/electronics _site/haptic-cues-player
           cp -r images/actuators/* _site/images/actuators/
           cp ../electronics/*.kicad_sch _site/electronics/ 2>/dev/null || true
+          cp -r ../software/p5js/haptic_cues_player/* _site/haptic-cues-player/
 
       - name: Build GitBuilding PDF (for offline / private submission)
         working-directory: docs

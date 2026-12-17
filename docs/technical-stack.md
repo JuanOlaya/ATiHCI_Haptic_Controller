@@ -50,6 +50,13 @@ This page summarizes the core tools used across the semester project as well as 
 - **Automatic CI/CD Pipeline (`.github/workflows/docs.yml`):** On every push to `main`, GitHub Actions automatically runs `gitbuilding build-html`, renders the unified [Bill of Materials](index_BOM.html) as an HTML table + downloadable CSV (`index_BOM.csv`) from the parts referenced in your Project Documentation pages, generates an offline PDF (`gitbuilding-pdf` artifact for private submissions), and deploys the updated site to GitHub Pages.
 - **Keep Course Reference Read-Only:** Do not edit the four Course Reference pages (`project-requirements.md`, `haptic-categorization.md`, `technical-stack.md`, `lab-components.md`) during the semester. Before publishing a standalone public portfolio at the end of the course, you may optionally remove them from `docs/buildconf.yaml`.
 
+### Repository & Team Workflow (Git & GitHub)
+
+- **Start from the Template & Enable Pages:** Click **Use this template → Create a new repository** (public or private). For public repositories, enable **Settings → Pages → Source: GitHub Actions** once so your documentation publishes automatically on every push. (For private repositories, download the `gitbuilding-pdf` artifact from GitHub Actions instead.)
+- **Project Development with Issues & Milestones:** Track development tasks across Milestones `M1`–`M6` using GitHub Issues and the templates in `.github/ISSUE_TEMPLATE/`. Assign tasks across your team (1–3 students), commit in small focused steps, and reference issues in commit messages (e.g., `Closes #12`).
+- **Media & File Hygiene:** Never commit large video or audio files (`.mp4`, `.mov`, `.wav` are ignored in `.gitignore` — upload demo videos to YouTube unlisted, Vimeo, or BHT Cloud and link them in `docs/demo-results.md`). Keep photos in `docs/images/` reasonably compressed (`< 1 MB` `.jpg`/`.png`) and store `.f3d` and `.STL` files neatly in `cad/`.
+- **Data Protection & `AI_USAGE.md` (BHT AM 26/2026 § 4, § 7–8):** Never commit personal data (emails, matriculation numbers, or identifiable raw participant recordings/photos) to Git. If your team uses optional AI tools, update `AI_USAGE.md` continuously throughout the semester rather than reconstructing it at the end.
+
 ---
 
 ## Optional Tools & AI Workflows

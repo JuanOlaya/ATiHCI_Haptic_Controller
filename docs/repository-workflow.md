@@ -67,7 +67,7 @@ The template repository comes with six Milestones (`M1`–`M6`) and a starter se
   <tbody class="ms-group">
     <tr class="ms-head"><td colspan="3"><div class="ms-headwrap"><label><input type="checkbox" aria-label="Show issues for M6: Final Documentation"><strong>M6: Final Documentation</strong><span class="ms-count">3 issues</span></label><a class="ms-gh" href="https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/6" target="_blank" rel="noopener" title="Open milestone on GitHub">GitHub ↗</a></div></td></tr>
     <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/25" target="_blank" rel="noopener">#25</a></td><td>Take final photos &amp; record demo video (YouTube / Vimeo / BHT Cloud)</td></tr>
-    <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/26" target="_blank" rel="noopener">#26</a></td><td>Finalize GitBuilding docs, unified BOM (docs/demo-results.md), GLASBOX credit &amp; AI_USAGE.md</td></tr>
+    <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/26" target="_blank" rel="noopener">#26</a></td><td>Finalize GitBuilding docs, unified BOM, GLASBOX credit &amp; AI_USAGE.md</td></tr>
     <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/27" target="_blank" rel="noopener">#27</a></td><td>Publish final documentation (GitHub Pages + optional itch.io, OR export GitBuilding PDF)</td></tr>
   </tbody>
 </table>

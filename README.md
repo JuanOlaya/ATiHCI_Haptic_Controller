@@ -2,22 +2,40 @@
 
 Template repository for semester projects in **Advanced Topics in Human Computer Interaction (ATiHCI)** at the **Berliner Hochschule für Technik (BHT)**: a customized, 3D-printed haptic controller for a video game or interactive experience.
 
-> **Full documentation & BOM:** [juanolaya.github.io/advanced-topics-in-hci](https://juanolaya.github.io/advanced-topics-in-hci/)  
-> **Design resource:** [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html)
+> **Full documentation & BOM:** [juanolaya.github.io/advanced-topics-in-hci](https://juanolaya.github.io/advanced-topics-in-hci/)
 
-Requirements, grading, technical stack, lab components, milestones, and workflow are all described on the documentation site:
+## Documentation Site
 
-- [Project Requirements](https://juanolaya.github.io/advanced-topics-in-hci/project-requirements.html)
-- [Technical Stack](https://juanolaya.github.io/advanced-topics-in-hci/technical-stack.html)
-- [Repository & Workflow](https://juanolaya.github.io/advanced-topics-in-hci/repository-workflow.html) (Milestones `M1`–`M6` & Issues)
-- [Optional Tools & AI](https://juanolaya.github.io/advanced-topics-in-hci/optional-ai-tools.html)
+The [documentation site](https://juanolaya.github.io/advanced-topics-in-hci/) has two sections:
 
-## Quick Start
+- **Course Guide (read-only):** requirements, grading, haptic design guidelines, technical stack, lab components, and workflow. Read it; do not edit it. Start with [Project Requirements](https://juanolaya.github.io/advanced-topics-in-hci/project-requirements.html) and [Repository & Workflow](https://juanolaya.github.io/advanced-topics-in-hci/repository-workflow.html).
+- **Project Deliverables (editable):** your team's documentation. These pages are the result of working through the issues: the issues of each milestone include documenting that stage in its page (for example, #4 for M1, #11 for M2, #17 for M3, and #26 for M6).
 
-1. Click **Use this template → Create a new repository**.
-2. Public repository: set **Settings → Pages → Source** to **GitHub Actions**. Every push to `main` publishes the site. Private repository: download the `gitbuilding-pdf` artifact from **Actions** instead.
-3. Document your project in `docs/` (`index.md`, `concept-haptic-interaction.md`, `electronics-software.md`, `3d-modelling-assembly.md`, `demo-results.md`) and list your components in `docs/Parts.yaml`.
-4. Keep [`AI_USAGE.md`](AI_USAGE.md) up to date if you use optional AI tools.
+| Project Deliverable | Milestones |
+|---|---|
+| [Concept & Haptic Interaction](https://juanolaya.github.io/advanced-topics-in-hci/concept-haptic-interaction.html) | M1 |
+| [Electronics & Haptic Cues](https://juanolaya.github.io/advanced-topics-in-hci/electronics-software.html) | M2 |
+| [3D Modelling & Printing](https://juanolaya.github.io/advanced-topics-in-hci/3d-modelling-assembly.html) | M3 |
+| [Demo & Results](https://juanolaya.github.io/advanced-topics-in-hci/demo-results.html) | M4–M6 |
+| [Bill of Materials](https://juanolaya.github.io/advanced-topics-in-hci/index_BOM.html) | Generated automatically from `docs/Parts.yaml` |
+
+Because development is iterative, update earlier pages when your concept or prototype changes.
+
+## Set Up Your Team Repository
+
+Do this once per team, at the start of the semester:
+
+1. **Create the repository:** click **Use this template → Create a new repository** (public or private).
+2. **Add your team:** add your teammates and the lecturer under **Settings → Collaborators**.
+3. **Copy milestones, labels & issues:** open **Actions → Set up milestones & issues → Run workflow**. *Use this template* copies files only, so this step creates the course milestones (`M1`–`M6`), labels, and starter issues in your repository. Running it again does not create duplicates.
+4. **Publish your documentation:** public repository — set **Settings → Pages → Source** to **GitHub Actions**; every push to `main` then publishes the site. Private repository — download the `gitbuilding-pdf` artifact from **Actions** instead.
+5. **Name your project:** replace `Student Team Name` in `docs/buildconf.yaml` and write your project title and overview in `docs/index.md`. Push, then check that the GitHub Actions run succeeds.
+
+## Work on Your Project
+
+1. Work through the issues milestone by milestone (`M1`–`M6`); the concept and prototype are expected to change as you iterate.
+2. Document your project in `docs/` (`index.md`, `concept-haptic-interaction.md`, `electronics-software.md`, `3d-modelling-assembly.md`, `demo-results.md`) and list your components in `docs/Parts.yaml`.
+3. Keep [`AI_USAGE.md`](AI_USAGE.md) up to date if you use optional AI tools.
 
 Optional local preview:
 

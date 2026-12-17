@@ -20,7 +20,7 @@ Do not edit these reference pages during the semester (optional: remove them fro
 
 ## Project Deliverables *(Editable)*
 
-Edit these pages and `docs/Parts.yaml` to document your controller. GitBuilding automatically aggregates every referenced part into the unified [Bill of Materials]{BOM}:
+These pages are the result of working through the GitHub issues: the issues of each milestone include documenting that stage here, and earlier pages are updated as the concept and prototype change. Edit these pages and `docs/Parts.yaml` to document your controller. GitBuilding automatically aggregates every referenced part into the unified [Bill of Materials]{BOM}:
 
 - [Concept & Haptic Interaction](concept-haptic-interaction.md){step} — Concept & goal, Related Work, Haptic Interaction Mapping table, and low-fidelity cardboard prototype.
 - [Electronics & Haptic Cues](electronics-software.md){step} — Hardware components (`Parts.yaml`), wiring, optional KiCad schematic, Haptic Cue Library, Arduino code, and visual/interactive prototype.

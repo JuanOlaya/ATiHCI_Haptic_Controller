@@ -21,7 +21,7 @@ GitBuilding aggregates the parts referenced below (defined in `docs/Parts.yaml`)
   <kicanvas-embed src="electronics/haptic_controller.kicad_sch" theme="kicad" controls="basic" controlslist="nooverlay" style="display:block;width:100%;height:460px;"></kicanvas-embed>
 </div>
 
-- **Breadboard / Wiring Photo:** *(Add a clear top-down photo of your wired circuit in `docs/images/` and embed it here.)*
+- **Wiring Photo:** *(Add a clear top-down photo of your wired electronics — on a breadboard or directly connected with jumper wires — in `docs/images/` and embed it here.)*
 
 ## Haptic Cue Library
 

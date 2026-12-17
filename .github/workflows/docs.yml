@@ -46,6 +46,7 @@ jobs:
           cp -r images/examples/* _site/images/examples/
           cp ../electronics/*.kicad_sch _site/electronics/ 2>/dev/null || true
           cp -r ../software/p5js/haptic_cues_player/* _site/haptic-cues-player/
+          mkdir -p _site/lib && cp ../software/p5js/lib/p5.min.js _site/lib/
 
       - name: Build GitBuilding PDF (for offline / private submission)
         working-directory: docs

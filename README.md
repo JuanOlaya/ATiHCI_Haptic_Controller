@@ -113,7 +113,7 @@ gitbuilding serve
 Then open `http://localhost:6178` in your browser.
 
 ### 2. Publish Online (GitHub Pages) or Export Private PDF
-- **Public repository (GitHub Pages):** Go to **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**. Every push to `main` publishes the GitBuilding site & BOM automatically.
+- **Public repository (GitHub Pages):** Go to **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**. Every push to `main` publishes the GitBuilding site & BOM automatically. *(If you forked instead of using **Use this template**, also open the **Actions** tab and enable workflows.)*
 - **Private repository (PDF submission):** Every push to `main` (or manual run via **Actions → Build and Deploy GitBuilding Docs → Run workflow**) automatically builds a `gitbuilding-pdf` artifact you can download and submit without publishing online.
 
 ### 3. Document Your Project

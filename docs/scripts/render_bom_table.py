@@ -120,6 +120,70 @@ def main() -> None:
     bom_html_path.write_text(updated_html, encoding="utf-8")
     print(f"Rendered HTML BOM table with {len(rows)} rows into {bom_html_path}.")
 
+    inject_image_lightbox(site_dir)
+
+
+LIGHTBOX_SCRIPT = """
+<script>
+(function () {
+  var overlay = document.createElement("div");
+  overlay.className = "gb-lightbox";
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.innerHTML =
+    '<button type="button" class="gb-lightbox-close" aria-label="Close">&times;</button>' +
+    '<img class="gb-lightbox-img" alt="" />' +
+    '<div class="gb-lightbox-caption"></div>';
+  document.body.appendChild(overlay);
+
+  var lbImg = overlay.querySelector(".gb-lightbox-img");
+  var lbCap = overlay.querySelector(".gb-lightbox-caption");
+  var closeBtn = overlay.querySelector(".gb-lightbox-close");
+
+  function closeLightbox() {
+    overlay.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  overlay.addEventListener("click", function (e) {
+    if (e.target === overlay || e.target === closeBtn) closeLightbox();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && overlay.classList.contains("open")) closeLightbox();
+  });
+
+  document.querySelectorAll("img").forEach(function (img) {
+    if (img.closest("nav, .nav-list, .gb-lightbox")) return;
+    img.style.cursor = "zoom-in";
+    if (!img.title) img.title = "Click to view fullscreen";
+    img.addEventListener("click", function (e) {
+      e.preventDefault();
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || "";
+      lbCap.textContent = img.alt || "";
+      lbCap.style.display = img.alt ? "block" : "none";
+      overlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+    });
+  });
+})();
+</script>
+"""
+
+
+def inject_image_lightbox(site_dir: Path) -> None:
+    count = 0
+    for html_path in site_dir.rglob("*.html"):
+        if "haptic-cues-player" in html_path.parts:
+            continue
+        content = html_path.read_text(encoding="utf-8")
+        if "gb-lightbox" in content or "</body>" not in content:
+            continue
+        updated = content.replace("</body>", LIGHTBOX_SCRIPT + "\n</body>", 1)
+        html_path.write_text(updated, encoding="utf-8")
+        count += 1
+    print(f"Injected click-to-zoom image lightbox into {count} HTML pages.")
+
 
 if __name__ == "__main__":
     main()

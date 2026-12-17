@@ -81,3 +81,78 @@ table.bom-table .bom-qty {
     white-space: nowrap;
     font-weight: 600;
 }
+
+/* Centered Markdown content images with click-to-zoom lightbox */
+p > img:only-child {
+    display: block;
+    margin: 14px auto;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    transition: box-shadow 0.15s ease;
+}
+
+p > img:only-child:hover {
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+}
+
+.gb-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(4px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: zoom-out;
+}
+
+.gb-lightbox.open {
+    display: flex;
+}
+
+.gb-lightbox-img {
+    max-width: 94vw;
+    max-height: 86vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    background: #ffffff;
+    cursor: default;
+}
+
+.gb-lightbox-caption {
+    margin-top: 12px;
+    color: #e2e8f0;
+    font-size: 0.88rem;
+    text-align: center;
+    max-width: 85vw;
+    line-height: 1.4;
+}
+
+.gb-lightbox-close {
+    position: fixed;
+    top: 16px;
+    right: 20px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(15, 23, 42, 0.78);
+    color: #ffffff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gb-lightbox-close:hover {
+    background: rgba(30, 41, 59, 0.95);
+}

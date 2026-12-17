@@ -9,6 +9,7 @@ const CUE_GROUPS = [
     tag: "transient",
     title: "Selection & Impact",
     color: "#2563eb",
+    bg: "#eff6ff",
     wide: true,
     cues: [
       { id: 1,  name: "Click" },
@@ -23,6 +24,7 @@ const CUE_GROUPS = [
     tag: "continuous",
     title: "Smooth Envelopes",
     color: "#059669",
+    bg: "#ecfdf5",
     wide: true,
     cues: [
       { id: 6,  name: "Breathing" },
@@ -36,6 +38,7 @@ const CUE_GROUPS = [
     tag: "notification",
     title: "Semantic Feedback",
     color: "#d97706",
+    bg: "#fffbeb",
     wide: false,
     cues: [
       { id: 4,  name: "Success" },
@@ -47,6 +50,7 @@ const CUE_GROUPS = [
     tag: "texture",
     title: "Surface Qualities",
     color: "#7c3aed",
+    bg: "#f5f3ff",
     wide: false,
     cues: [
       { id: 10, name: "Smooth Road" },
@@ -58,6 +62,7 @@ const CUE_GROUPS = [
     tag: "rhythm",
     title: "Rhythmic Patterns",
     color: "#475569",
+    bg: "#f1f5f9",
     wide: false,
     cues: [
       { id: 3,  name: "Heartbeat" },
@@ -210,6 +215,7 @@ function buildCueButtons() {
     const card = document.createElement("div");
     card.className = group.wide ? "group-card card-wide" : "group-card";
     card.style.setProperty("--cat-color", group.color);
+    card.style.setProperty("--cat-bg", group.bg);
 
     const hdr = document.createElement("div");
     hdr.className = "group-hdr";

@@ -14,7 +14,7 @@
 
 ## Slicing (Bambu Studio)
 
-- **Bambu Studio Preview:** *(Import your `.stl` into Bambu Studio, tick **Enable support** under **Support**, click **Slice plate**, and replace the example screenshot below with your own **Preview** tab showing wall thickness, estimated print time, and auto-generated print supports.)*
+- **Bambu Studio Preview:** *(Import your `.stl` into Bambu Studio, select the target Bambu printer profile with a `0.4 mm` nozzle, `PLA`, and `0.20mm Standard`, tick **Enable support** under **Support**, click **Slice plate**, and replace the example screenshot below with your own **Preview** tab showing wall thickness, estimated print time, and auto-generated print supports.)*
 
 ![Example Bambu Studio Preview showing Support → Enable support (tree(auto)), Slice plate, and Export plate sliced file (.3mf)](images/examples/bambu-studio-preview.png)
 

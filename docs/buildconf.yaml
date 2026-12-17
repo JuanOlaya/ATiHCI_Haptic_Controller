@@ -20,7 +20,7 @@ CustomCategories:
     DisplayName: Prototyping Materials
 
 Navigation:
-  - Title: "Home"
+  - Title: "Project Overview"
     Link: index.html
   - Title: "Concept & Haptic Interaction"
     Link: concept-haptic-interaction.md

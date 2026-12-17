@@ -55,14 +55,14 @@ The 20 built-in cues translate Apple HIG and Google Android haptic principles in
 
 | Cue Type | Apple HIG / Google Android Principle | `Haptic_Cues_Manager.ino` Cues |
 | :--- | :--- | :--- |
-| <span class="cue-tag cue-transient">transient</span> Selection & Detents | Brief, crisp pulses for UI taps and discrete steps (`UISelectionFeedbackGenerator` / `CLOCK_TICK`) | `[1]` Click, `[2]` Double Click, `[8]` Tick-Tick Navigation |
-| <span class="cue-tag cue-transient">transient</span> Impact Scaling | Varying intensity & duration to convey physical weight (`UIImpactFeedbackGenerator`: light / medium / heavy) | `[14]` Light Impact (`140` PWM, `25 ms`), `[16]` Medium Impact (`200` PWM, `50 ms`), `[15]` Heavy Impact (`255` PWM, `90 ms`) |
-| <span class="cue-tag cue-notification">notification</span> Semantic Feedback | Distinct, consistent patterns for positive, caution, and negative outcomes (`Success / Warning / Error`, `CONFIRM / REJECT`) | `[4]` Success (rising 3-step), `[13]` Warning (2 medium pulses + LED), `[5]` Error (3 sharp pulses + LED) |
-| <span class="cue-tag cue-continuous">continuous</span> Smooth Envelopes | Modulating amplitude smoothly (`CHHapticParameterCurve`, `PRIMITIVE_SLOW_RISE` + `THUD`, `PRIMITIVE_QUICK_FALL`) instead of abrupt, fatiguing constant buzzes | `[6]` Breathing (sinusoidal wave), `[7]` Fade In / Fade Out (linear ramp), `[17]` Charge & Release (slow rise + thud), `[19]` Decay / Quick Fall (exponential fall), `[20]` Double Swell (dual smooth wave) |
+| <span class="cue-tag cue-transient">transient</span> Selection & Detents | Brief, crisp pulses for UI taps and discrete steps (Apple: selection; Android: clock tick) | `[1]` Click, `[2]` Double Click, `[8]` Tick-Tick Navigation |
+| <span class="cue-tag cue-transient">transient</span> Impact Scaling | Varying intensity & duration to convey physical weight (Apple: light / medium / heavy impact) | `[14]` Light Impact (`140` PWM, `25 ms`), `[16]` Medium Impact (`200` PWM, `50 ms`), `[15]` Heavy Impact (`255` PWM, `90 ms`) |
+| <span class="cue-tag cue-notification">notification</span> Semantic Feedback | Distinct, consistent patterns for positive, caution, and negative outcomes (Apple: success / warning / error; Android: confirm / reject) | `[4]` Success (rising 3-step), `[13]` Warning (2 medium pulses + LED), `[5]` Error (3 sharp pulses + LED) |
+| <span class="cue-tag cue-continuous">continuous</span> Smooth Envelopes | Modulating amplitude smoothly instead of abrupt, fatiguing constant buzzes (Apple: parameter curves; Android: slow rise + thud, quick fall) | `[6]` Breathing (sinusoidal wave), `[7]` Fade In / Fade Out (linear ramp), `[17]` Charge & Release (slow rise + thud), `[19]` Decay / Quick Fall (exponential fall), `[20]` Double Swell (dual smooth wave) |
 | <span class="cue-tag cue-texture">texture</span> Surface Qualities | Dynamic PWM and timing variations to render tactile surface qualities | `[10]` Smooth Road, `[11]` Gravel Road, `[12]` Cobblestone |
-| <span class="cue-tag cue-rhythm">rhythm</span> Expressive Patterns | Temporal patterns for alerts, acceleration (`PRIMITIVE_SPIN`), or biological metaphors | `[3]` Heartbeat, `[9]` SOS, `[18]` Power-Up / Spin (accelerating pulses) |
+| <span class="cue-tag cue-rhythm">rhythm</span> Expressive Patterns | Temporal patterns for alerts, acceleration (Android: spin), or biological metaphors | `[3]` Heartbeat, `[9]` SOS, `[18]` Power-Up / Spin (accelerating pulses) |
 
-*(Tip: Compare short/modulated cues like `[1]`, `[4]`, `[6]`, or `[11]` against a flat constant vibration to experience why both Apple and Google recommend crisp transients and modulated envelopes to avoid sensory fatigue.)*
+*(Tip: Try cues `[1]`, `[4]`, `[6]`, or `[11]` in the interactive [Haptic Cues Player](demo-results.md#interactive-experience-video-game) and compare them against a flat constant vibration to experience why both Apple and Google recommend crisp transients and modulated envelopes to avoid sensory fatigue.)*
 
 ## Haptic Controller Cards
 

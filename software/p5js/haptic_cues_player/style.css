@@ -291,3 +291,10 @@ body {
   margin-right: 3px;
   font-weight: 700;
 }
+
+.app-caption {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #64748b;
+  padding: 2px 4px 0 4px;
+}

@@ -13,9 +13,10 @@ Do not edit these reference pages during the semester (optional: remove them fro
 - **Requirements & Grading:** [Project Requirements](project-requirements.md)
 - **Haptic Design Guidelines:** [Haptic Design Guidelines](haptic-design-guidelines.md) (Apple HIG, Google Android Haptics, and `Haptic_Cues_Manager.ino`)
 - **Haptics Taxonomy:** [Haptic Controller Categorization](haptic-categorization.md) and [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html)
-- **Tools & Workflows:** [Technical Stack](technical-stack.md) (core tools, Fusion/GLASBOX/Serial workflows, optional tools, and BHT Berlin AI guidelines)
+- **Tools & Workflows:** [Technical Stack](technical-stack.md) (core tools and Fusion/GLASBOX/Serial workflows)
 - **Lab Hardware:** [Lab Components](lab-components.md) (and `electronics/inventory.md` for the Starter Kit checklist)
 - **Git, CI/CD & Automatic BOM:** [Repository & Workflow](repository-workflow.md)
+- **Optional Tools & AI:** [Optional Tools & AI](optional-ai-tools.md) (Wokwi, ROS 2, and BHT Berlin AI guidelines)
 
 ## Project Deliverables *(Editable)*
 

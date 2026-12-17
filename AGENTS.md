@@ -39,6 +39,7 @@ Project context and technical guidelines for **Advanced Topics in Human Computer
   - `docs/technical-stack.md`
   - `docs/lab-components.md`
   - `docs/repository-workflow.md`
+  - `docs/optional-ai-tools.md`
   - *(Optional: before publishing a final public portfolio, a team may remove these Course Guide entries from `docs/buildconf.yaml`.)*
 
 ## Institutional AI Guidelines (BHT Berlin AM 26/2026)

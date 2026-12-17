@@ -39,7 +39,8 @@
 .nav-list a[href$="haptic-design-guidelines.html"],
 .nav-list a[href$="technical-stack.html"],
 .nav-list a[href$="lab-components.html"],
-.nav-list a[href$="repository-workflow.html"] {
+.nav-list a[href$="repository-workflow.html"],
+.nav-list a[href$="optional-ai-tools.html"] {
     padding-left: 22px;
 }
 

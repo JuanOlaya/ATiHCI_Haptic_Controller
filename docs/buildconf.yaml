@@ -34,6 +34,8 @@ Navigation:
     Link: lab-components.md
   - Title: "Repository & Workflow"
     Link: repository-workflow.md
+  - Title: "Optional Tools & AI"
+    Link: optional-ai-tools.md
   - Title: "Concept & Haptic Interaction"
     Link: concept-haptic-interaction.md
   - Title: "Electronics & Software"
@@ -51,3 +53,4 @@ ExtraPagesForPDF:
   - haptic-categorization.md
   - technical-stack.md
   - repository-workflow.md
+  - optional-ai-tools.md

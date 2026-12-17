@@ -49,9 +49,9 @@ To fulfill the requirement of **two different kinds of haptic output**, choose a
 
 In accordance with the **BHT Berlin AI Guideline** — [*Leitlinie für den Einsatz von Künstlicher Intelligenz in der Hochschullehre an der Berliner Hochschule für Technik (BHT)* (Amtliche Mitteilung Nr. 26/2026, PDF)](https://www.bht-berlin.de/fileadmin/oe/pressestelle/amtliche_mitteilung/2026/amtliche_mitteilung_26-2026.pdf), § 9 — the use of external AI systems or freemium cloud services is **never mandatory** and carries no grading disadvantage if omitted:
 
-- **Wokwi (Freemium — Community Plan €0/mo):** Optional browser simulator for testing basic Arduino/ESP32 logic and wiring before assembling hardware. Note: free projects are public and Wokwi does not simulate specialized haptic actuators. See [Technical Stack](docs/technical-stack.md).
-- **ROS 2 (Open Source — Optional):** Optional robotics framework for teams simulating **robotic arms** or multi-DoF mechanisms on **Ubuntu Linux** or **Windows via WSL 2 (Ubuntu)**. See [Technical Stack](docs/technical-stack.md).
-- **AI-Assisted Workflows (Optional):** Using BHT-provided AI systems (preferred) or voluntary external AI tools (e.g., Claude, Codex, Gemini, or the [Autodesk Fusion MCP Server](https://help.autodesk.com/view/ADSKMCP/ENU/?guid=ADSKMCP_FusionDesktopMcp_autodesk_fusion_mcp_server_html)) is documented in [docs/technical-stack.md](docs/technical-stack.md) and **must be transparently declared** in [AI_USAGE.md](AI_USAGE.md). Students are still expected to master the Fusion Timeline, sketches, and core CAD tools taught in class.
+- **Wokwi (Freemium — Community Plan €0/mo):** Optional browser simulator for testing basic Arduino/ESP32 logic and wiring before assembling hardware. Note: free projects are public and Wokwi does not simulate specialized haptic actuators. See [Optional Tools & AI](docs/optional-ai-tools.md).
+- **ROS 2 (Open Source — Optional):** Optional robotics framework for teams simulating **robotic arms** or multi-DoF mechanisms on **Ubuntu Linux** or **Windows via WSL 2 (Ubuntu)**. See [Optional Tools & AI](docs/optional-ai-tools.md).
+- **AI-Assisted Workflows (Optional):** Using BHT-provided AI systems (preferred) or voluntary external AI tools (e.g., Claude, Codex, Gemini, or the [Autodesk Fusion MCP Server](https://help.autodesk.com/view/ADSKMCP/ENU/?guid=ADSKMCP_FusionDesktopMcp_autodesk_fusion_mcp_server_html)) is documented in [docs/optional-ai-tools.md](docs/optional-ai-tools.md) and **must be transparently declared** in [AI_USAGE.md](AI_USAGE.md). Students are still expected to master the Fusion Timeline, sketches, and core CAD tools taught in class.
 
 ---
 
@@ -83,9 +83,10 @@ advanced-topics-in-hci/
 │   ├── project-requirements.md       # [Read-only] Course requirements, milestones roadmap, grading & actuator overview
 │   ├── haptic-categorization.md      # [Read-only] 92-VR-controller Haptic Controller Categorization
 │   ├── haptic-design-guidelines.md   # [Read-only] Apple/Google haptic guidelines & Haptic_Cues_Manager.ino
-│   ├── technical-stack.md            # [Read-only] Core technical stack, workflows, optional tools & AI guidelines
+│   ├── technical-stack.md            # [Read-only] Core technical stack & workflows
 │   ├── lab-components.md             # [Read-only] HCI Lab hardware catalog & Starter Kit reference
-│   └── repository-workflow.md        # [Read-only] Git/GitHub team workflow, automatic BOM & CI/CD guide
+│   ├── repository-workflow.md        # [Read-only] Git/GitHub team workflow, automatic BOM & CI/CD guide
+│   └── optional-ai-tools.md          # [Read-only] Optional tools (Wokwi, ROS 2) & AI workflows (BHT AM 26/2026)
 ├── electronics/               # KiCad schematic files (.kicad_pro, .kicad_sch) & lab inventory.md
 ├── cad/                       # Autodesk Fusion source files (.f3d) + exported .step / .stl
 ├── firmware/                  # Microcontroller code

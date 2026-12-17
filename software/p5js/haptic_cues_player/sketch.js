@@ -190,7 +190,7 @@ function buildCueButtons() {
 
     const hdr = document.createElement("div");
     hdr.className = "group-hdr";
-    hdr.innerHTML = `<span class="cue-tag cue-${group.tag}">${group.tag}</span><span>${group.title}</span>`;
+    hdr.innerHTML = `<span>${group.title}</span><span class="cue-tag cue-${group.tag}">${group.tag}</span>`;
     card.appendChild(hdr);
 
     const btnWrap = document.createElement("div");

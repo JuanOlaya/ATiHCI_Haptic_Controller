@@ -102,6 +102,20 @@ const STEP_TABLES = {
   20: [[60, 70, false], [130, 70, false], [205, 85, false], [135, 70, false], [70, 75, false], [145, 70, false], [225, 80, false], [255, 90, false], [175, 75, false], [95, 75, false], [40, 70, false]]
 };
 
+// Loop mode: rest (ms) before a cue repeats. Rhythmic and notification cues need a pause
+// so each repetition reads as a distinct event (e.g., Heartbeat ~66 bpm); continuous
+// envelopes and surface textures restart immediately for a seamless sensation.
+const LOOP_GAP_MS = {
+  1: 400, 2: 400, 8: 300, 14: 400, 16: 400, 15: 500,   // Selection & Impact
+  6: 0, 7: 0, 17: 400, 19: 0, 20: 0,                    // Smooth Envelopes
+  4: 600, 13: 600, 5: 600,                              // Semantic Feedback
+  10: 0, 11: 0, 12: 0,                                  // Surface Qualities
+  3: 720, 9: 700, 18: 500                               // Rhythmic Patterns
+};
+let loopEnabled = false;
+let loopTimer = null;
+let lastCue = null; // { id, name, color } of the cue selected by the user
+
 // --- WebSerial state ---
 let serialPort = null;
 let serialWriter = null;
@@ -251,6 +265,7 @@ function buildCueButtons() {
   document.getElementById("sound-btn").addEventListener("click", toggleSound);
   document.getElementById("connect-btn").addEventListener("click", toggleSerialConnection);
   document.getElementById("stop-btn").addEventListener("click", () => stopCue(true));
+  document.getElementById("loop-btn").addEventListener("click", toggleLoop);
 
   const appEl = document.querySelector(".app");
   if (appEl && typeof ResizeObserver !== "undefined") {
@@ -327,7 +342,19 @@ async function sendSerial(cmd) {
 }
 
 // --- Cue playback engine (mirrors Arduino non-blocking state machine) ---
+function clearLoopTimer() {
+  if (loopTimer !== null) {
+    clearTimeout(loopTimer);
+    loopTimer = null;
+  }
+}
+
 function stopCue(sendToHardware = false) {
+  if (sendToHardware) {
+    // Stop button: cancel any pending repetition
+    clearLoopTimer();
+    lastCue = null;
+  }
   activeCue = 0;
   activeCueName = "None";
   stepIndex = 0;
@@ -340,8 +367,39 @@ function stopCue(sendToHardware = false) {
   }
 }
 
+// Called when a cue reaches its natural end
+function finishCue() {
+  const cue = activeCue ? { id: activeCue, name: activeCueName, color: activeColor } : null;
+  stopCue(false);
+  if (!loopEnabled || !cue) return;
+  const gap = LOOP_GAP_MS[cue.id] ?? 400;
+  highlightButton(cue.id); // keep the looping cue highlighted during the rest
+  if (gap <= 0) {
+    triggerCue(cue.id, cue.name, cue.color);
+  } else {
+    loopTimer = setTimeout(() => {
+      loopTimer = null;
+      if (loopEnabled) triggerCue(cue.id, cue.name, cue.color);
+    }, gap);
+  }
+}
+
+function toggleLoop() {
+  loopEnabled = !loopEnabled;
+  const btn = document.getElementById("loop-btn");
+  btn.setAttribute("aria-pressed", String(loopEnabled));
+  btn.title = loopEnabled ? "Loop: ON (repeats until Stop)" : "Loop: repeat the selected cue until Stop";
+  if (!loopEnabled) {
+    clearLoopTimer();
+  } else if (activeCue === 0 && lastCue) {
+    triggerCue(lastCue.id, lastCue.name, lastCue.color);
+  }
+}
+
 function triggerCue(id, name, color) {
   ensureAudio();
+  clearLoopTimer();
+  lastCue = { id, name, color };
   sendSerial(`${id}\n`);
 
   activeCue = id;
@@ -394,7 +452,7 @@ function stepCueSimulation() {
     stepIndex++;
     const table = STEP_TABLES[activeCue];
     if (stepIndex >= table.length) {
-      stopCue(false);
+      finishCue();
     } else {
       const [pwm, dur, led] = table[stepIndex];
       currentPwm = pwm;
@@ -406,7 +464,7 @@ function stepCueSimulation() {
     const stepsElapsed = Math.max(1, Math.floor((now - stepStartMs) / 10));
     breathT += 0.05 * stepsElapsed;
     if (breathT >= 2.0 * Math.PI) {
-      stopCue(false);
+      finishCue();
     } else {
       currentPwm = Math.round(127 + 127 * Math.sin(breathT));
       stepStartMs = now;
@@ -419,7 +477,7 @@ function stepCueSimulation() {
         rampVal = 255;
         rampDir = -1;
       } else if (rampVal <= 0 && rampDir === -1) {
-        stopCue(false);
+        finishCue();
         return;
       }
     }
@@ -428,7 +486,7 @@ function stepCueSimulation() {
   } else if (activeCue === 10) {
     stepIndex++;
     if (stepIndex >= 200) {
-      stopCue(false);
+      finishCue();
     } else {
       currentPwm = stepIndex % 2 === 0 ? 140 : 120;
       stepStartMs = now;
@@ -437,7 +495,7 @@ function stepCueSimulation() {
   } else if (activeCue === 11) {
     stepIndex++;
     if (stepIndex >= 120) {
-      stopCue(false);
+      finishCue();
     } else if (stepIndex % 2 === 0) {
       currentPwm = Math.floor(170 + Math.random() * 86);
       stepStartMs = now;
@@ -450,7 +508,7 @@ function stepCueSimulation() {
   } else if (activeCue === 12) {
     stepIndex++;
     if (stepIndex >= 40) {
-      stopCue(false);
+      finishCue();
     } else if (stepIndex % 2 === 0) {
       currentPwm = 255;
       stepStartMs = now;

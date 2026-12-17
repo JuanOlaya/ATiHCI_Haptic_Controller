@@ -475,7 +475,7 @@
     )
   )
 
-  (text "Starter Wiring: Arduino UNO R4 + Iduino Vibration Motor Module (TC-9520268)\n- Connect 3x Jumper Wires (M-F): 5V -> VCC, GND -> GND, D9 (~PWM) -> IN\n- Power & Serial via USB-C Data Cable (115200 baud, Haptic_Cues_Manager.ino)\n- Note: When adding a 2nd actuator (e.g. MG90S servo on D6), power actuators\n  from an External 5V DC Supply with a shared GND."
+  (text "Starter Wiring: Arduino UNO R4 + Iduino Vibration Motor Module (TC-9520268)\n- Connect 3x Jumper Wires (M-F): 5V -> VCC, GND -> GND, D9 (~PWM) -> IN\n- Power & Serial via USB-C Data Cable (115200 baud, Haptic_Cues_Manager.ino)"
     (exclude_from_sim no)
     (at 63.5 48.26 0)
     (effects

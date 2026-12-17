@@ -270,3 +270,14 @@ p > img:only-child:hover {
 .ai-notice a {
     color: #92400e;
 }
+
+/* Wider sidebar so every page link stays on one line, also when bold (active/hover) */
+@media screen and (min-width: 601px) {
+    nav {
+        min-width: 280px;
+    }
+
+    .sidebar {
+        width: 280px;
+    }
+}

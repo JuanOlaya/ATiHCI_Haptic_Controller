@@ -8,7 +8,7 @@ GitBuilding aggregates the parts referenced below (defined in `docs/Parts.yaml`)
 
 - [Arduino UNO R4](Parts.yaml#Arduino_UNO_R4){Qty: 1, Cat: Electronics}
 - [Iduino Vibration Motor Module (TC-9520268)](Parts.yaml#Vibration_Motor_Iduino){Qty: 1, Cat: Electronics}
-- [Jumper Wires (Male-Female)](Parts.yaml#Jumper_Wires_Kit){Qty: 1, Cat: Electronics}
+- [Jumper Wires (M-F)](Parts.yaml#Jumper_Wires_Kit){Qty: 1, Cat: Electronics}
 
 ## Wiring & Circuit Documentation
 

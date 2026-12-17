@@ -2,8 +2,7 @@
 
 Students can obtain a free educational license for **[Autodesk Fusion](https://www.autodesk.com/products/fusion-360/overview)** using their **BHT Berlin email address**.
 
-Store your CAD source files and 3D-printable exports here:
+Store your 3D-printable exports (and optional Autodesk Fusion source files) here:
 
-- `haptic_controller.f3d` — Autodesk Fusion archive source file
-- `exports/haptic_controller.step` — Neutral CAD exchange format
-- `exports/enclosure.stl` (or `.3mf`) — Ready-to-slice mesh for 3D printing
+- `exports/housing_top.stl`, `exports/housing_bottom.stl` — Exported `.stl` meshes from Autodesk Fusion ready to preview and slice in Bambu Studio (`.3mf` sliced project files optional)
+- `haptic_controller.f3d` *(optional)* — Autodesk Fusion archive source file

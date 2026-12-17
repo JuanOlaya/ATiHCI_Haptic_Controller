@@ -1,4 +1,4 @@
-# Electronics & Software
+# Electronics & Haptic Cues
 
 *(Template — document your hardware components in `docs/Parts.yaml`, wiring, Arduino code, visual/interactive experience, and haptic cue parameters. See [Technical Stack](technical-stack.md) for power, KiCad, Serial protocol, and Wokwi guidelines, and [Lab Components](lab-components.md) for available lab hardware.)*
 

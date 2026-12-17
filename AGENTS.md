@@ -5,7 +5,7 @@ Project context and technical guidelines for **Advanced Topics in Human Computer
 ## Technical Stack
 - **Microcontrollers:** Arduino UNO, ESP32, or Raspberry Pi in `firmware/`, powered with an external DC power supply (keeping the microcontroller outside compact enclosures is recommended).
 - **Visual / Interactive Experience:** Processing (`software/processing/`), p5.js (`software/p5js/`), Unity 3D (`software/unity/`), or Three.js.
-- **3D Modelling:** Autodesk Fusion (free BHT educational license) in `cad/` (`.f3d` + exported `.step` / `.stl`), split into two hollow halves with wall-connected screw and threaded insert supports (M3 standard; M2 or M4 as needed).
+- **3D Modelling:** Autodesk Fusion (free BHT educational license) in `cad/` (exported `.stl` files for Bambu Studio + optional `.f3d` source files), split into two hollow halves with wall-connected screw and threaded insert supports (M3 standard; M2 or M4 as needed).
 - **3D Printing (Slicing):** Bambu Studio for previewing `.stl` files, checking wall thickness and wall-connected screw/insert supports, and generating printer supports automatically (`.3mf`).
 - **Electronics Schematic:** KiCad schematic (`.kicad_sch`, `.kicad_pro`) inside `electronics/`, reviewed in browser via KiCanvas. A custom PCB is not required (breadboard and modular wiring are sufficient), but is welcome if needed.
 - **Documentation & BOM:** GitBuilding (`docs/buildconf.yaml`, `docs/Parts.yaml`, `docs/*.md`), deployed to GitHub Pages via `.github/workflows/docs.yml` (with automatic PDF export via `gitbuilding build-pdf` for private submissions).
@@ -27,7 +27,7 @@ Project context and technical guidelines for **Advanced Topics in Human Computer
 - **Project Deliverables (student-editable — modify these to document the team's controller):**
   - `docs/index.md` (`Home` — Project Overview)
   - `docs/concept-haptic-interaction.md` (`Concept & Haptic Interaction`)
-  - `docs/electronics-software.md` (`Electronics & Software`)
+  - `docs/electronics-software.md` (`Electronics & Haptic Cues`)
   - `docs/3d-modelling-assembly.md` (`3D Modelling & Assembly`)
   - `docs/demo-results.md` (`Demo & Results`)
   - `docs/Parts.yaml` (central Bill of Materials library; auto-generates `index_BOM.html` & `index_BOM.csv`)

@@ -7,8 +7,9 @@
 GitBuilding aggregates the parts referenced below (defined in `docs/Parts.yaml`) into the unified [Bill of Materials](index_BOM.html). Replace or expand this starter example with your team's full hardware list (inputs, second haptic actuator, external DC power supply, drivers, etc.):
 
 - [Arduino UNO R4](Parts.yaml#Arduino_UNO_R4){Qty: 1, Cat: Electronics}
+- [USB-C Data Cable](Parts.yaml#USB_C_Data_Cable){Qty: 1, Cat: Electronics}
 - [Iduino Vibration Motor Module (TC-9520268)](Parts.yaml#Vibration_Motor_Iduino){Qty: 1, Cat: Electronics}
-- [Jumper Wires (M-F)](Parts.yaml#Jumper_Wires_Kit){Qty: 1, Cat: Electronics}
+- [Jumper Wires (M-F)](Parts.yaml#Jumper_Wires_Kit){Qty: 3, Cat: Electronics}
 
 ## Wiring & Circuit Documentation
 

@@ -14,6 +14,7 @@ const CUE_GROUPS = [
       { id: 2,  name: "Double Click" },
       { id: 8,  name: "Tick-Tick Nav" },
       { id: 14, name: "Light Impact" },
+      { id: 16, name: "Medium Impact" },
       { id: 15, name: "Heavy Impact" }
     ]
   },
@@ -32,8 +33,9 @@ const CUE_GROUPS = [
     title: "Smooth Envelopes",
     color: "#047857",
     cues: [
-      { id: 6, name: "Breathing" },
-      { id: 7, name: "Fade In / Out" }
+      { id: 6,  name: "Breathing" },
+      { id: 7,  name: "Fade In / Out" },
+      { id: 17, name: "Charge & Release" }
     ]
   },
   {
@@ -51,8 +53,9 @@ const CUE_GROUPS = [
     title: "Rhythmic Patterns",
     color: "#334155",
     cues: [
-      { id: 3, name: "Heartbeat" },
-      { id: 9, name: "SOS" }
+      { id: 3,  name: "Heartbeat" },
+      { id: 9,  name: "SOS" },
+      { id: 18, name: "Power-Up / Spin" }
     ]
   }
 ];
@@ -72,7 +75,17 @@ const STEP_TABLES = {
   ],
   13: [[190, 55, true], [0, 90, false], [190, 55, true]],
   14: [[140, 25, false]],
-  15: [[255, 90, false]]
+  15: [[255, 90, false]],
+  16: [[200, 50, false]],
+  17: [[70, 90, false], [100, 90, false], [135, 90, false], [175, 90, false], [215, 90, false], [0, 55, false], [255, 85, true]],
+  18: [
+    [110, 55, false], [0, 120, false],
+    [140, 50, false], [0, 95, false],
+    [175, 45, false], [0, 70, false],
+    [210, 40, false], [0, 50, false],
+    [240, 40, false], [0, 35, false],
+    [255, 65, true]
+  ]
 };
 
 // --- WebSerial state ---

@@ -45,22 +45,22 @@ Designing effective haptic feedback goes beyond turning an actuator on and off. 
 
 - **Where to find it:** Included in this repository at `firmware/arduino_uno_r4/Haptic_Cues_Manager/Haptic_Cues_Manager.ino` (ready to open in Arduino IDE) and available online as a [GitHub Gist](https://gist.github.com/JuanOlaya/19d38309abf783e5848dd28bf05e0185).
 - **Non-blocking architecture (`millis()`):** Uses `millis()` instead of `delay()`, so the Arduino loop stays responsive to new Serial commands or sensor inputs while a haptic pattern is playing.
-- **Instant cue interruption:** Sending a new number (`1`–`15`) over Serial Monitor at `115200 baud` immediately interrupts the active cue and starts the new one (works with or without a newline ending); sending `0` stops the motor and reprints the menu.
+- **Instant cue interruption:** Sending a new number (`1`–`18`) over Serial Monitor at `115200 baud` immediately interrupts the active cue and starts the new one (works with or without a newline ending); sending `0` stops the motor and reprints the menu.
 - **Wiring:** Drives a PWM vibration motor module on pin `9` (`motorPin = 9`) and mirrors warning/error pulses on the onboard LED (`ledPin = 13`) to demonstrate visual-haptic synchronization.
-- **Interactive WebSerial Player (p5.js):** Try all 15 cues live (with real-time PWM waveform, sound feedback, and optional WebSerial connection to your Arduino UNO R4 in Chrome/Edge) in [Demo & Results](demo-results.md#interactive-experience-video-game) (source code in `software/p5js/haptic_cues_player/`).
+- **Interactive WebSerial Player (p5.js):** Try all 18 cues live (with real-time PWM waveform, sound feedback, and optional WebSerial connection to your Arduino UNO R4 in Chrome/Edge) in [Demo & Results](demo-results.md#interactive-experience-video-game) (source code in `software/p5js/haptic_cues_player/`).
 
 ### Mapping Guidelines to `Haptic_Cues_Manager.ino`
 
-The 15 built-in cues translate Apple HIG and Google Android haptic principles into concrete Arduino patterns you can test physically on your hand, grouped by cue type (<span class="cue-tag cue-transient">transient</span> <span class="cue-tag cue-notification">notification</span> <span class="cue-tag cue-continuous">continuous</span> <span class="cue-tag cue-texture">texture</span> <span class="cue-tag cue-rhythm">rhythm</span>):
+The 18 built-in cues translate Apple HIG and Google Android haptic principles into concrete Arduino patterns you can test physically on your hand, grouped by cue type (<span class="cue-tag cue-transient">transient</span> <span class="cue-tag cue-notification">notification</span> <span class="cue-tag cue-continuous">continuous</span> <span class="cue-tag cue-texture">texture</span> <span class="cue-tag cue-rhythm">rhythm</span>):
 
 | Cue Type | Apple HIG / Google Android Principle | `Haptic_Cues_Manager.ino` Cues |
 | :--- | :--- | :--- |
 | <span class="cue-tag cue-transient">transient</span> Selection & Detents | Brief, crisp pulses for UI taps and discrete steps (`UISelectionFeedbackGenerator` / `CLOCK_TICK`) | `[1]` Click, `[2]` Double Click, `[8]` Tick-Tick Navigation |
-| <span class="cue-tag cue-transient">transient</span> Impact Scaling | Varying intensity & duration to convey physical weight (`UIImpactFeedbackGenerator`: light vs. heavy) | `[14]` Light Impact (`140` PWM, `25 ms`), `[15]` Heavy Impact (`255` PWM, `90 ms`) |
+| <span class="cue-tag cue-transient">transient</span> Impact Scaling | Varying intensity & duration to convey physical weight (`UIImpactFeedbackGenerator`: light / medium / heavy) | `[14]` Light Impact (`140` PWM, `25 ms`), `[16]` Medium Impact (`200` PWM, `50 ms`), `[15]` Heavy Impact (`255` PWM, `90 ms`) |
 | <span class="cue-tag cue-notification">notification</span> Semantic Feedback | Distinct, consistent patterns for positive, caution, and negative outcomes (`Success / Warning / Error`, `CONFIRM / REJECT`) | `[4]` Success (rising 3-step), `[13]` Warning (2 medium pulses + LED), `[5]` Error (3 sharp pulses + LED) |
-| <span class="cue-tag cue-continuous">continuous</span> Smooth Envelopes | Modulating amplitude smoothly instead of abrupt, fatiguing constant buzzes | `[6]` Breathing (sinusoidal wave), `[7]` Fade In / Fade Out (linear ramp) |
+| <span class="cue-tag cue-continuous">continuous</span> Smooth Envelopes | Modulating amplitude smoothly (`PRIMITIVE_SLOW_RISE` + `PRIMITIVE_THUD`) instead of abrupt, fatiguing constant buzzes | `[6]` Breathing (sinusoidal wave), `[7]` Fade In / Fade Out (linear ramp), `[17]` Charge & Release (slow rise + thud) |
 | <span class="cue-tag cue-texture">texture</span> Surface Qualities | Dynamic PWM and timing variations to render tactile surface qualities | `[10]` Smooth Road, `[11]` Gravel Road, `[12]` Cobblestone |
-| <span class="cue-tag cue-rhythm">rhythm</span> Expressive Patterns | Temporal patterns for alerts or biological metaphors | `[3]` Heartbeat, `[9]` SOS |
+| <span class="cue-tag cue-rhythm">rhythm</span> Expressive Patterns | Temporal patterns for alerts, acceleration (`PRIMITIVE_SPIN`), or biological metaphors | `[3]` Heartbeat, `[9]` SOS, `[18]` Power-Up / Spin (accelerating pulses) |
 
 *(Tip: Compare short/modulated cues like `[1]`, `[4]`, `[6]`, or `[11]` against a flat constant vibration to experience why both Apple and Google recommend crisp transients and modulated envelopes to avoid sensory fatigue.)*
 

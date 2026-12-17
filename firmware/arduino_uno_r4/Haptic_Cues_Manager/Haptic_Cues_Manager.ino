@@ -4,7 +4,7 @@
 // Haptics Design Principles.
 //
 // Open Serial Monitor at 115200 baud (any line ending works!)
-// Send a number (1-15) to trigger a cue immediately, or 0 to stop.
+// Send a number (1-18) to trigger a cue immediately, or 0 to stop.
 // ============================================================
 
 const int motorPin = 9;
@@ -44,8 +44,27 @@ const Step LIGHT_IMPACT_STEPS[] = {
   {140, 25, false}
 };
 
+const Step MEDIUM_IMPACT_STEPS[] = {
+  {200, 50, false}
+};
+
 const Step HEAVY_IMPACT_STEPS[] = {
   {255, 90, false}
+};
+
+const Step CHARGE_RELEASE_STEPS[] = {
+  {70, 90, false}, {100, 90, false}, {135, 90, false},
+  {175, 90, false}, {215, 90, false}, {0, 55, false},
+  {255, 85, true}
+};
+
+const Step SPIN_STEPS[] = {
+  {110, 55, false}, {0, 120, false},
+  {140, 50, false}, {0, 95, false},
+  {175, 45, false}, {0, 70, false},
+  {210, 40, false}, {0, 50, false},
+  {240, 40, false}, {0, 35, false},
+  {255, 65, true}
 };
 
 const Step TICK_STEPS[] = {
@@ -143,12 +162,12 @@ void handleCommand(String input) {
     return;
   }
 
-  if (choice >= 1 && choice <= 15) {
+  if (choice >= 1 && choice <= 18) {
     startCue(choice);
   } else {
     Serial.print("Unknown command: ");
     Serial.println(input);
-    Serial.println("Send 1-15 (or 0 to stop/menu).");
+    Serial.println("Send 1-18 (or 0 to stop/menu).");
   }
 }
 
@@ -237,6 +256,18 @@ void startCue(int cue) {
     case 15:
       Serial.println(">> [15] Heavy Impact (Transient - Impact, high intensity)");
       applyStep(HEAVY_IMPACT_STEPS[0]);
+      break;
+    case 16:
+      Serial.println(">> [16] Medium Impact (Transient - Impact, medium intensity)");
+      applyStep(MEDIUM_IMPACT_STEPS[0]);
+      break;
+    case 17:
+      Serial.println(">> [17] Charge & Release (Continuous - Slow Rise + Thud)");
+      applyStep(CHARGE_RELEASE_STEPS[0]);
+      break;
+    case 18:
+      Serial.println(">> [18] Power-Up / Spin (Rhythm - Accelerating pulses)");
+      applyStep(SPIN_STEPS[0]);
       break;
   }
 }
@@ -357,6 +388,15 @@ void updateCue() {
     case 15:
       advancePattern(HEAVY_IMPACT_STEPS, sizeof(HEAVY_IMPACT_STEPS) / sizeof(Step));
       break;
+    case 16:
+      advancePattern(MEDIUM_IMPACT_STEPS, sizeof(MEDIUM_IMPACT_STEPS) / sizeof(Step));
+      break;
+    case 17:
+      advancePattern(CHARGE_RELEASE_STEPS, sizeof(CHARGE_RELEASE_STEPS) / sizeof(Step));
+      break;
+    case 18:
+      advancePattern(SPIN_STEPS, sizeof(SPIN_STEPS) / sizeof(Step));
+      break;
   }
 }
 
@@ -370,6 +410,7 @@ void printMenu() {
   Serial.println("  2  - Double Click (Confirmation)");
   Serial.println("  8  - Tick-Tick Navigation (Detents)");
   Serial.println("  14 - Light Impact (140 PWM, 25 ms)");
+  Serial.println("  16 - Medium Impact (200 PWM, 50 ms)");
   Serial.println("  15 - Heavy Impact (255 PWM, 90 ms)");
   Serial.println(" [Notifications - Semantic Feedback]");
   Serial.println("  4  - Success (Rising 3-step)");
@@ -378,14 +419,16 @@ void printMenu() {
   Serial.println(" [Continuous - Envelopes & Textures]");
   Serial.println("  6  - Breathing (Sinusoidal envelope)");
   Serial.println("  7  - Fade In / Fade Out (Linear ramp)");
+  Serial.println("  17 - Charge & Release (Slow Rise + Thud)");
   Serial.println("  10 - Texture: Smooth Road");
   Serial.println("  11 - Texture: Gravel Road");
   Serial.println("  12 - Texture: Cobblestone");
   Serial.println(" [Rhythmic Patterns]");
   Serial.println("  3  - Heartbeat");
   Serial.println("  9  - SOS");
+  Serial.println("  18 - Power-Up / Spin (Accelerating pulses)");
   Serial.println("---------------------------------------------------");
   Serial.println("  0  - Stop & Show Menu");
   Serial.println("===================================================");
-  Serial.println("Type a number (1-15) and press Enter:");
+  Serial.println("Type a number (1-18) and press Enter:");
 }

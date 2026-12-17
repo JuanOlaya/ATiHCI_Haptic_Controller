@@ -14,8 +14,8 @@
 
 ## Slicing (Bambu Studio)
 
-- **Bambu Studio Preview:** *(Add a screenshot of your `.stl` preview in Bambu Studio noting wall thickness, estimated print time, and auto-generated print supports.)*
-- **`.3mf` Print File:** *(Link to the sliced `.3mf` file in `cad/` prepared for the Bambu 3D printer.)*
+- **Bambu Studio Preview:** *(Import your `.stl` into Bambu Studio, tick **Enable support** under **Support**, click **Slice plate**, and add a screenshot of the **Preview** tab noting wall thickness, estimated print time, and auto-generated print supports.)*
+- **`.3mf` Print File:** *(Click **Export plate sliced file** in Bambu Studio and link the exported `.3mf` file in `cad/` prepared for the Bambu 3D printer.)*
 
 ## 3D Printing & Hardware Assembly
 

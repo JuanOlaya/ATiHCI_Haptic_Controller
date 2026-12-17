@@ -9,6 +9,12 @@
 - **Hands-On Interaction:** *(Photo of the final 3D-printed controller while a user is interacting, focusing on their hands.)*
 - **Internal Hardware & Assembly:** *(Photo showing the final internal electronic components, mounts, and M3 fasteners inside the housing.)*
 
+## Demo Video
+
+*(Recommended: record a 30–60 s video showing the controller and haptic feedback alongside the visual/interactive experience. Upload it to YouTube — e.g., unlisted — Vimeo, or BHT Cloud and paste the link below. Do not commit large `.mp4` files to Git.)*
+
+- **Video Link:** *(Paste URL here)*
+
 ## Interactive Experience / Video Game
 
 - **Screenshots:** *(Add 1–2 screenshots in `docs/images/` showing how your final video game or interactive experience looks in action.)*
@@ -25,12 +31,6 @@ window.addEventListener("message", function (e) {
   }
 });
 </script>
-
-## Demo Video
-
-*(Recommended: record a 30–60 s video showing the controller and haptic feedback alongside the visual/interactive experience. Upload it to YouTube — e.g., unlisted — Vimeo, or BHT Cloud and paste the link below. Do not commit large `.mp4` files to Git.)*
-
-- **Video Link:** *(Paste URL here)*
 
 ## Peer-Testing Observations & Refinements
 

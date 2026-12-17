@@ -154,10 +154,8 @@ body {
   background: #f1f5f9;
 }
 
-.btn-loop[aria-pressed="true"] {
-  background: #ecfdf5;
-  border-color: #34d399;
-  color: #047857;
+.btn-loop {
+  min-width: 88px;
 }
 
 .btn-icon {

@@ -264,8 +264,7 @@ function buildCueButtons() {
 
   document.getElementById("sound-btn").addEventListener("click", toggleSound);
   document.getElementById("connect-btn").addEventListener("click", toggleSerialConnection);
-  document.getElementById("stop-btn").addEventListener("click", () => stopCue(true));
-  document.getElementById("loop-btn").addEventListener("click", toggleLoop);
+  document.getElementById("action-btn").addEventListener("click", onActionButton);
 
   const appEl = document.querySelector(".app");
   if (appEl && typeof ResizeObserver !== "undefined") {
@@ -286,6 +285,35 @@ function updateTelemetry() {
   document.getElementById("active-cue-label").textContent = activeCue ? `[${activeCue}] ${activeCueName}` : "None";
   document.getElementById("pwm-label").textContent = `${currentPwm} / 255 (${pct}%)`;
   document.getElementById("led-dot").classList.toggle("on", currentLed);
+  updateActionButton();
+}
+
+// One button for Loop and Stop: shows "Loop" while nothing is playing,
+// and "Stop" while a cue is playing or Loop is on.
+let actionBusy = null;
+function updateActionButton() {
+  const busy = activeCue !== 0 || loopEnabled || loopTimer !== null;
+  if (busy === actionBusy) return;
+  actionBusy = busy;
+  const btn = document.getElementById("action-btn");
+  btn.classList.toggle("btn-stop", busy);
+  btn.classList.toggle("btn-loop", !busy);
+  btn.innerHTML = busy ? "&#9632; Stop" : "&#8635; Loop";
+  btn.title = busy
+    ? (loopEnabled ? "Stop: end the loop" : "Stop: end the current cue")
+    : "Loop: repeat the next cue until Stop";
+}
+
+function onActionButton() {
+  if (actionBusy) {
+    loopEnabled = false;
+    stopCue(true);
+  } else {
+    loopEnabled = true;
+    if (lastCue) triggerCue(lastCue.id, lastCue.name, lastCue.color);
+  }
+  actionBusy = null; // refresh label/title
+  updateActionButton();
 }
 
 // --- WebSerial connection ---
@@ -381,18 +409,6 @@ function finishCue() {
       loopTimer = null;
       if (loopEnabled) triggerCue(cue.id, cue.name, cue.color);
     }, gap);
-  }
-}
-
-function toggleLoop() {
-  loopEnabled = !loopEnabled;
-  const btn = document.getElementById("loop-btn");
-  btn.setAttribute("aria-pressed", String(loopEnabled));
-  btn.title = loopEnabled ? "Loop: ON (repeats until Stop)" : "Loop: repeat the selected cue until Stop";
-  if (!loopEnabled) {
-    clearLoopTimer();
-  } else if (activeCue === 0 && lastCue) {
-    triggerCue(lastCue.id, lastCue.name, lastCue.color);
   }
 }
 

@@ -199,6 +199,8 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
   </div>
 </div>
 
+---
+
 ## Inputs
 
 <div class="act-legend">
@@ -279,6 +281,8 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
     </div>
   </div>
 </div>
+
+---
 
 ## Microcontrollers & Boards
 

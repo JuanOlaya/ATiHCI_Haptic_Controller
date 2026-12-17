@@ -30,6 +30,9 @@ TODO.md
 cad/*.tmp
 cad/*.bak
 
+# Third-party CAD downloads (e.g., GrabCAD) — keep local only, link to the source instead
+cad/**/grabcad/
+
 # Arduino / PlatformIO build artifacts
 firmware/**/.pio/
 firmware/**/build/

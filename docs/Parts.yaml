@@ -50,7 +50,9 @@ Vibration_Motor_Iduino:
   Specs:
     Kit: Starter Kit
     German: Vibrationsmotor-Modul
-    Voltage: 5 V
+    Voltage: 3.0–5.3 V DC
+    Dimensions: 28.5 × 22 × 5.1 mm
+    Weight: 6 g
   Suppliers:
     Conrad:
       PartNo: "2380067"

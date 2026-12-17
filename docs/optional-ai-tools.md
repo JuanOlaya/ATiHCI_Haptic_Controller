@@ -3,8 +3,16 @@
 
 *(Course Guide — read-only; students do not need to edit this page.)*
 
-> **Important — BHT Berlin AI Guideline ([*Leitlinie für den Einsatz von Künstlicher Intelligenz in der Hochschullehre an der Berliner Hochschule für Technik (BHT)* — Amtliche Mitteilung Nr. 26/2026, PDF](https://www.bht-berlin.de/fileadmin/oe/pressestelle/amtliche_mitteilung/2026/amtliche_mitteilung_26-2026.pdf), § 9):**  
-> Everything on this page is strictly optional. You can complete and earn full credit for the entire semester project using only the core tools in [Technical Stack](technical-stack.md). Choosing not to use external AI or freemium services causes no disadvantage.
+<div class="ai-notice">
+<p class="ai-notice-title">Important — BHT Berlin AI Guideline (<a href="https://www.bht-berlin.de/fileadmin/oe/pressestelle/amtliche_mitteilung/2026/amtliche_mitteilung_26-2026.pdf" target="_blank" rel="noopener"><em>Leitlinie für den Einsatz von Künstlicher Intelligenz in der Hochschullehre an der Berliner Hochschule für Technik (BHT)</em> — Amtliche Mitteilung Nr. 26/2026, PDF</a>)</p>
+<p>Using the tools and AI described on this page is optional. You can complete and earn full credit for the entire semester project using only the core tools in <a href="technical-stack.html">Technical Stack</a>. Choosing not to use external AI or freemium services causes no disadvantage (§ 9). <strong>However, if you do use AI, documenting it in <code>AI_USAGE.md</code> is mandatory</strong> (§ 7, § 8).</p>
+<p>If you choose to use AI as an optional learning or prototyping aid:</p>
+<ol>
+<li><strong>Prefer BHT-hosted AI systems</strong> (e.g., <em>BHT Standard (offline)</em>) over external cloud providers whenever possible (§ 9).</li>
+<li><strong>External AI is voluntary</strong> and requires your own informed decision; never enter personal data (names, emails, matriculation numbers) or confidential/copyrighted materials (§ 4, § 5, § 9).</li>
+<li><strong>Verify, revise, and document (mandatory)</strong> every AI-assisted contribution in <code>AI_USAGE.md</code> at the repository root (§ 7, § 8). AI output alone is not independent work (<em>keine Eigenleistung</em>).</li>
+</ol>
+</div>
 
 ## 1. Wokwi — Circuit Simulator (Freemium) <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.72em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span>
 
@@ -27,11 +35,7 @@
 
 ## 3. AI-Assisted Workflows <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.72em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span>
 
-If you choose to use AI as an optional learning or prototyping aid, follow the [*Leitlinie für den Einsatz von Künstlicher Intelligenz in der Hochschullehre an der Berliner Hochschule für Technik (BHT)* (Amtliche Mitteilung Nr. 26/2026, PDF)](https://www.bht-berlin.de/fileadmin/oe/pressestelle/amtliche_mitteilung/2026/amtliche_mitteilung_26-2026.pdf):
-
-1. **Prefer BHT-hosted AI systems** (e.g., *BHT Standard (offline)*) over external cloud providers whenever possible (§ 9).
-2. **External AI is voluntary** and requires your own informed decision; never enter personal data (names, emails, matriculation numbers) or confidential/copyrighted materials (§ 4, § 5, § 9).
-3. **Verify, revise, and document** every AI-assisted contribution in `AI_USAGE.md` at the repository root (§ 7, § 8). AI output alone is not independent work (*keine Eigenleistung*).
+Any AI-assisted work follows the BHT AI Guideline rules in the box at the top of this page.
 
 ### Autodesk Fusion MCP Server (AI CAD Assistance) <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.74em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span>
 

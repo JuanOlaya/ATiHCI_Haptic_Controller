@@ -166,55 +166,107 @@ p > img:only-child:hover {
     background: rgba(30, 41, 59, 0.95);
 }
 
-/* Collapsible Milestones & Issues list (repository-workflow.md) */
-.ms-issues {
-    margin: 16px 0 24px 0;
-}
-
-.ms-issues details {
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
-    margin-bottom: 8px;
-    background: #ffffff;
-}
-
-.ms-issues summary {
-    cursor: pointer;
-    padding: 10px 14px;
+/* Collapsible Milestones & Issues table (repository-workflow.md) */
+.ms-table .ms-head td {
+    padding: 0;
     background: #f8fafc;
-    border-radius: 6px;
+}
+
+.ms-table .ms-headwrap {
+    display: flex;
+    align-items: center;
+}
+
+.ms-table .ms-head label {
+    flex: 1;
+}
+
+.ms-table .ms-gh {
+    padding: 0 10px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.ms-table .ms-head label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 10px;
+    cursor: pointer;
     color: #0f172a;
-    font-size: 0.95rem;
-    line-height: 1.4;
 }
 
-.ms-issues summary,
-.ms-issues summary strong {
-    font-size: 0.95rem;
+.ms-table .ms-head label::before {
+    content: "\25B6";
+    font-size: 0.7rem;
+    color: #64748b;
+    transition: transform 0.15s ease;
 }
 
-.ms-issues details[open] summary {
-    border-bottom: 1px solid #e2e8f0;
-    border-radius: 6px 6px 0 0;
+.ms-table .ms-group:has(input:checked) .ms-head label::before {
+    transform: rotate(90deg);
 }
 
-.ms-issues .ms-count {
-    float: right;
+.ms-table .ms-head input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.ms-table .ms-head:has(input:focus-visible) label {
+    outline: 2px solid #2870B8;
+    outline-offset: -2px;
+}
+
+.ms-table .ms-head:hover td {
+    background: #f1f5f9;
+}
+
+.ms-table .ms-count {
+    margin-left: auto;
     font-size: 0.82rem;
     color: #64748b;
 }
 
-.ms-issues ul {
-    margin: 10px 0 4px 0;
-    padding: 0 14px 0 34px;
-    font-size: 0.9rem;
+.ms-table .ms-row {
+    display: none;
 }
 
-.ms-issues li {
+.ms-table .ms-group:has(input:checked) .ms-row {
+    display: table-row;
+}
+
+/* Pastel yellow notice box (optional-ai-tools.md — BHT AI Guideline) */
+.ai-notice {
+    margin: 16px 0 28px 0;
+    padding: 14px 18px;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-left: 4px solid #f59e0b;
+    border-radius: 6px;
+    color: #422006;
+    font-size: 0.95rem;
+}
+
+.ai-notice p {
+    margin: 0 0 10px 0;
+}
+
+.ai-notice .ai-notice-title {
+    font-weight: 700;
+    color: #78350f;
+}
+
+.ai-notice ol {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.ai-notice li {
     margin: 4px 0;
 }
 
-.ms-issues .ms-link {
-    margin: 4px 14px 12px 14px;
-    font-size: 0.85rem;
+.ai-notice a {
+    color: #92400e;
 }

@@ -25,7 +25,7 @@ Replace the example rows with your planned mapping between interactive/game even
 | Example: Wall collision | Vibration motor | Cutaneous (`vibration`) — short crisp pulse when hitting an obstacle |
 | Example: Picking up a heavy object | MG90S micro servo | Kinesthetic (`shape` / `motion`) — lever shifts to press against the palm while held |
 
-## Low-Fidelity Prototype & Dimensions
+## Cardboard Prototype
 
 *(Document the low-fidelity materials and tools you used — e.g., cardboard sheets, craft knife, hot glue gun, and digital caliper — and add 2–3 photos of your cardboard iterations in `docs/images/`, for example `docs/images/concept-prototype.jpg`.)*
 

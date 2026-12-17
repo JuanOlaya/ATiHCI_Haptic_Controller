@@ -1,4 +1,4 @@
-# 3D Modelling & Assembly
+# 3D Modelling & Printing
 
 *(Template — document your 3D-modelled housing in Autodesk Fusion, Bambu Studio slicer preview, 3D printing iterations, and mechanical assembly with screws and heat-set threaded inserts. See [Technical Stack](technical-stack.md) for the Fusion, Bambu Studio, and GLASBOX Makerspace workflow.)*
 

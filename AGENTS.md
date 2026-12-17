@@ -28,7 +28,7 @@ Project context and technical guidelines for **Advanced Topics in Human Computer
   - `docs/index.md` (`Home` — Project Overview)
   - `docs/concept-haptic-interaction.md` (`Concept & Haptic Interaction`)
   - `docs/electronics-software.md` (`Electronics & Haptic Cues`)
-  - `docs/3d-modelling-assembly.md` (`3D Modelling & Assembly`)
+  - `docs/3d-modelling-assembly.md` (`3D Modelling & Printing`)
   - `docs/demo-results.md` (`Demo & Results`)
   - `docs/Parts.yaml` (central Bill of Materials library; auto-generates `index_BOM.html` & `index_BOM.csv`)
   - `AI_USAGE.md` (mandatory AI disclosure log)

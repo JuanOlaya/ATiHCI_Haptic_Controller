@@ -1,7 +1,7 @@
-<!-- COURSE REFERENCE (READ-ONLY): Do not modify this file during student project work. -->
+<!-- COURSE GUIDE (READ-ONLY): Do not modify this file during student project work. -->
 # Repository & Workflow
 
-*(Course Reference — read-only guide; students do not need to edit this page.)*
+*(Course Guide — read-only; students do not need to edit this page.)*
 
 This guide explains how to set up your team repository, manage project development with GitHub Issues & Milestones, and publish your documentation and unified Bill of Materials automatically via CI/CD.
 
@@ -16,4 +16,4 @@ This guide explains how to set up your team repository, manage project developme
 
 - **No Local Install Required:** You do not need to install Python, GitBuilding, or WeasyPrint locally. Simply edit your Markdown files in `docs/` (`index.md`, `concept-haptic-interaction.md`, `electronics-software.md`, `3d-modelling-assembly.md`, `demo-results.md`) and your component definitions in `docs/Parts.yaml`, then push to `main`.
 - **Automatic CI/CD Pipeline (`.github/workflows/docs.yml`):** On every push to `main`, GitHub Actions automatically runs `gitbuilding build-html`, renders the unified [Bill of Materials](index_BOM.html) as an HTML table + downloadable CSV (`index_BOM.csv`) from the parts referenced in your Project Deliverables pages, generates an offline PDF (`gitbuilding-pdf` artifact for private submissions), and deploys the updated site to GitHub Pages.
-- **Keep Course Reference Read-Only:** Do not edit the Course Reference pages (`project-requirements.md`, `haptic-categorization.md`, `technical-stack.md`, `lab-components.md`, `repository-workflow.md`) during the semester. Before publishing a standalone public portfolio at the end of the course, you may optionally remove them from `docs/buildconf.yaml`.
+- **Keep Course Guide Read-Only:** Do not edit the Course Guide pages (`project-requirements.md`, `haptic-categorization.md`, `technical-stack.md`, `lab-components.md`, `repository-workflow.md`) during the semester. Before publishing a standalone public portfolio at the end of the course, you may optionally remove them from `docs/buildconf.yaml`.

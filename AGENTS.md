@@ -32,13 +32,13 @@ Project context and technical guidelines for **Advanced Topics in Human Computer
   - `docs/demo-results.md` (`Demo & Results`)
   - `docs/Parts.yaml` (central Bill of Materials library; auto-generates `index_BOM.html` & `index_BOM.csv`)
   - `AI_USAGE.md` (mandatory AI disclosure log)
-- **Course Reference files (READ-ONLY — do NOT edit during student project work):**
+- **Course Guide files (READ-ONLY — do NOT edit during student project work):**
   - `docs/project-requirements.md`
   - `docs/haptic-categorization.md`
   - `docs/technical-stack.md`
   - `docs/lab-components.md`
   - `docs/repository-workflow.md`
-  - *(Optional: before publishing a final public portfolio, a team may remove these Course Reference entries from `docs/buildconf.yaml`.)*
+  - *(Optional: before publishing a final public portfolio, a team may remove these Course Guide entries from `docs/buildconf.yaml`.)*
 
 ## Institutional AI Guidelines (BHT Berlin AM 26/2026)
 All work in this repository complies with [*Leitlinie für den Einsatz von Künstlicher Intelligenz in der Hochschullehre an der Berliner Hochschule für Technik (BHT)* (Amtliche Mitteilung Nr. 26/2026, PDF)](https://www.bht-berlin.de/fileadmin/oe/pressestelle/amtliche_mitteilung/2026/amtliche_mitteilung_26-2026.pdf):

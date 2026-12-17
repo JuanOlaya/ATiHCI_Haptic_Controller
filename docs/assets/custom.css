@@ -18,7 +18,7 @@
 }
 
 .nav-list li:has(> a[href$="index.html"])::before {
-    content: "Course Reference";
+    content: "Course Guide";
     border-left: 3px solid #64748b;
 }
 

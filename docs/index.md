@@ -1,12 +1,12 @@
 # Advanced Topics in Human Computer Interaction
 
-Project documentation template and course reference for designing, prototyping, and documenting a custom haptic controller in Advanced Topics in Human Computer Interaction (ATiHCI) at the Berliner Hochschule für Technik (BHT).
+Project documentation template and course guide for designing, prototyping, and documenting a custom haptic controller in Advanced Topics in Human Computer Interaction (ATiHCI) at the Berliner Hochschule für Technik (BHT).
 
 ## Project Overview
 
 *(Replace this section with a short description of your haptic controller concept, the target video game or interactive experience, your user input(s), and at least **two different kinds of haptic output**. You can also embed a hero photo of your finished controller here.)*
 
-## Course Reference *(Read-Only)*
+## Course Guide *(Read-Only)*
 
 Do not edit these reference pages during the semester (optional: remove them from `docs/buildconf.yaml` before publishing a standalone portfolio):
 

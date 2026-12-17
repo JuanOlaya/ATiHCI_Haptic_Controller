@@ -80,6 +80,81 @@ let serialPort = null;
 let serialWriter = null;
 const textEncoder = new TextEncoder();
 
+// --- Web Audio API vibromotor synthesizer (subtle ERM hum) ---
+let soundEnabled = true;
+let audioCtx = null;
+let mainOsc = null;
+let subOsc = null;
+let gainNode = null;
+
+function ensureAudio() {
+  if (!soundEnabled) return;
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return;
+  if (!audioCtx) {
+    audioCtx = new AudioContextClass();
+    gainNode = audioCtx.createGain();
+    gainNode.gain.value = 0;
+
+    mainOsc = audioCtx.createOscillator();
+    mainOsc.type = "triangle";
+    mainOsc.frequency.value = 140;
+
+    subOsc = audioCtx.createOscillator();
+    subOsc.type = "sine";
+    subOsc.frequency.value = 70;
+
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = 420;
+
+    mainOsc.connect(filter);
+    subOsc.connect(filter);
+    filter.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+
+    mainOsc.start();
+    subOsc.start();
+  }
+  if (audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+}
+
+function updateAudio(pwm) {
+  if (!audioCtx || !gainNode || !mainOsc || !subOsc) return;
+  const now = audioCtx.currentTime;
+  if (!soundEnabled || pwm <= 0) {
+    gainNode.gain.setTargetAtTime(0, now, 0.012);
+    return;
+  }
+  const norm = pwm / 255;
+  const targetGain = 0.03 + norm * 0.14;
+  const baseFreq = 115 + norm * 85;
+  mainOsc.frequency.setTargetAtTime(baseFreq, now, 0.015);
+  subOsc.frequency.setTargetAtTime(baseFreq * 0.5, now, 0.015);
+  gainNode.gain.setTargetAtTime(targetGain, now, 0.012);
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById("sound-btn");
+  btn.textContent = soundEnabled ? "Sound: ON" : "Sound: OFF";
+  btn.classList.toggle("active", soundEnabled);
+  if (!soundEnabled) {
+    updateAudio(0);
+  } else {
+    ensureAudio();
+  }
+}
+
+function notifyParentHeight() {
+  if (window.parent && window.parent !== window) {
+    const h = document.documentElement.scrollHeight;
+    window.parent.postMessage({ type: "hcp-height", height: h }, "*");
+  }
+}
+
 // --- Active cue simulation state (mirrors Arduino millis() engine) ---
 let activeCue = 0;
 let activeCueName = "None";
@@ -137,8 +212,10 @@ function buildCueButtons() {
     connectBtn.style.cursor = "not-allowed";
   }
 
+  document.getElementById("sound-btn").addEventListener("click", toggleSound);
   document.getElementById("connect-btn").addEventListener("click", toggleSerialConnection);
   document.getElementById("stop-btn").addEventListener("click", () => stopCue(true));
+  setTimeout(notifyParentHeight, 50);
 }
 
 function highlightButton(cueId) {
@@ -221,6 +298,7 @@ function stopCue(sendToHardware = false) {
 }
 
 function triggerCue(id, name, color) {
+  ensureAudio();
   sendSerial(`${id}\n`);
 
   activeCue = id;
@@ -358,10 +436,12 @@ function windowResized() {
   if (container && container.clientWidth > 0) {
     resizeCanvas(container.clientWidth, 140);
   }
+  notifyParentHeight();
 }
 
 function draw() {
   stepCueSimulation();
+  updateAudio(currentPwm);
 
   pwmHistory.shift();
   pwmHistory.push(currentPwm);

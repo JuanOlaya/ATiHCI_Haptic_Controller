@@ -150,7 +150,8 @@ function toggleSound() {
 
 function notifyParentHeight() {
   if (window.parent && window.parent !== window) {
-    const h = document.documentElement.scrollHeight;
+    const appEl = document.querySelector(".app");
+    const h = appEl ? Math.ceil(appEl.getBoundingClientRect().height) + 24 : document.body.scrollHeight;
     window.parent.postMessage({ type: "hcp-height", height: h }, "*");
   }
 }
@@ -215,7 +216,13 @@ function buildCueButtons() {
   document.getElementById("sound-btn").addEventListener("click", toggleSound);
   document.getElementById("connect-btn").addEventListener("click", toggleSerialConnection);
   document.getElementById("stop-btn").addEventListener("click", () => stopCue(true));
+
+  const appEl = document.querySelector(".app");
+  if (appEl && typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => notifyParentHeight()).observe(appEl);
+  }
   setTimeout(notifyParentHeight, 50);
+  setTimeout(notifyParentHeight, 300);
 }
 
 function highlightButton(cueId) {

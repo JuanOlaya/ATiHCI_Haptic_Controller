@@ -53,7 +53,7 @@ Designing effective haptic feedback goes beyond turning an actuator on and off. 
 Upload `Haptic_Cues_Manager.ino` to your Arduino UNO R4, wire the Iduino Vibration Motor Module to `5V`, `GND`, and `D9`, and click **Connect Arduino** in Chrome or Edge to trigger all 15 cues directly from this page (or click any cue without hardware to preview its real-time PWM waveform). Source code: `software/p5js/haptic_cues_player/`.
 
 <div style="border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;margin:12px 0 22px 0;background:#f8fafc;">
-  <iframe id="hcp-iframe" src="haptic-cues-player/index.html" allow="serial" scrolling="no" title="Interactive Haptic Cues Player (p5.js + WebSerial)" style="display:block;width:100%;height:540px;border:none;overflow:hidden;"></iframe>
+  <iframe id="hcp-iframe" src="haptic-cues-player/index.html" allow="serial" scrolling="no" title="Interactive Haptic Cues Player (p5.js + WebSerial)" style="display:block;width:100%;height:680px;border:none;overflow:hidden;"></iframe>
 </div>
 <script>
 window.addEventListener("message", function (e) {

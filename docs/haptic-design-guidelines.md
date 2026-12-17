@@ -5,8 +5,6 @@
 
 Designing effective haptic feedback goes beyond turning an actuator on and off. Use these industry design guidelines and starter Arduino code to shape clear, expressive, and non-fatiguing haptic cues.
 
-> **Haptic Sensation vs. Haptic Cue:** A haptic sensation is what the user perceives (e.g., vibration, impact, resistance, shape — see [Haptic Controller Categorization](haptic-categorization.md)). A haptic cue is a specific, parameterized signal (intensity, frequency, angle, duration, timing) triggered by an interactive or game event to communicate meaning (for example, a 60 ms vibration pulse when hitting a wall, or a 45° servo lever shift when picking up an object).
-
 <style>
 .cue-tag {
   display: inline-block;

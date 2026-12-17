@@ -35,5 +35,4 @@ Replace the example rows with your implemented haptic cues and tuned parameters 
 ## Arduino Code & Visual Experience
 
 - **Arduino Code:** *(Link to your Arduino / ESP32 code in `firmware/` and briefly describe the main loop and actuator control.)*
-- **Visual / Interactive Experience:** *(State whether you use Processing, p5.js, Unity 3D, or Three.js, link to `software/`, and add 1–2 screenshots in `docs/images/` showing how your game or interactive experience looks.)*
-- **Playable Web / p5.js Embed** <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> — *(If your experience is built with p5.js or Three.js, embed it directly here with an `<iframe>` — add `allow="serial"` if using WebSerial — or link to where it can be played online, e.g., GitHub Pages, p5.js Web Editor, or itch.io.)*
+- **Visual / Interactive Experience:** *(State whether you use Processing, p5.js, Unity 3D, or Three.js, link to `software/`, and briefly explain how interactive events communicate with the microcontroller. Showcase screenshots and your playable web/p5.js embed in [Demo & Results](demo-results.md).)*

@@ -8,7 +8,8 @@ const CUE_GROUPS = [
   {
     tag: "transient",
     title: "Selection & Impact",
-    color: "#1d4ed8",
+    color: "#2563eb",
+    wide: true,
     cues: [
       { id: 1,  name: "Click" },
       { id: 2,  name: "Double Click" },
@@ -19,19 +20,10 @@ const CUE_GROUPS = [
     ]
   },
   {
-    tag: "notification",
-    title: "Semantic Feedback",
-    color: "#b45309",
-    cues: [
-      { id: 4,  name: "Success" },
-      { id: 13, name: "Warning" },
-      { id: 5,  name: "Error" }
-    ]
-  },
-  {
     tag: "continuous",
     title: "Smooth Envelopes",
-    color: "#047857",
+    color: "#059669",
+    wide: true,
     cues: [
       { id: 6,  name: "Breathing" },
       { id: 7,  name: "Fade In / Out" },
@@ -41,9 +33,21 @@ const CUE_GROUPS = [
     ]
   },
   {
+    tag: "notification",
+    title: "Semantic Feedback",
+    color: "#d97706",
+    wide: false,
+    cues: [
+      { id: 4,  name: "Success" },
+      { id: 13, name: "Warning" },
+      { id: 5,  name: "Error" }
+    ]
+  },
+  {
     tag: "texture",
     title: "Surface Qualities",
-    color: "#6d28d9",
+    color: "#7c3aed",
+    wide: false,
     cues: [
       { id: 10, name: "Smooth Road" },
       { id: 11, name: "Gravel Road" },
@@ -53,7 +57,8 @@ const CUE_GROUPS = [
   {
     tag: "rhythm",
     title: "Rhythmic Patterns",
-    color: "#334155",
+    color: "#475569",
+    wide: false,
     cues: [
       { id: 3,  name: "Heartbeat" },
       { id: 9,  name: "SOS" },
@@ -203,7 +208,8 @@ function buildCueButtons() {
 
   CUE_GROUPS.forEach((group) => {
     const card = document.createElement("div");
-    card.className = "group-card";
+    card.className = group.wide ? "group-card card-wide" : "group-card";
+    card.style.setProperty("--cat-color", group.color);
 
     const hdr = document.createElement("div");
     hdr.className = "group-hdr";
@@ -218,7 +224,7 @@ function buildCueButtons() {
       btn.type = "button";
       btn.className = "cue-btn";
       btn.dataset.cueId = String(cue.id);
-      btn.innerHTML = `<span class="cue-num">[${cue.id}]</span>${cue.name}`;
+      btn.innerHTML = `<span class="cue-num">${cue.id}</span><span>${cue.name}</span>`;
       btn.addEventListener("click", () => triggerCue(cue.id, cue.name, group.color));
       btnWrap.appendChild(btn);
       allButtons.push(btn);
@@ -265,6 +271,7 @@ function updateTelemetry() {
 async function toggleSerialConnection() {
   const btn = document.getElementById("connect-btn");
   const badge = document.getElementById("status-badge");
+  const statusText = document.getElementById("status-text");
 
   if (serialPort) {
     try {
@@ -280,7 +287,7 @@ async function toggleSerialConnection() {
     serialWriter = null;
     btn.textContent = "Connect Arduino";
     btn.classList.remove("connected");
-    badge.textContent = "Visual Preview Mode";
+    statusText.textContent = "Visual Preview Mode";
     badge.className = "status-pill status-preview";
     return;
   }
@@ -292,7 +299,7 @@ async function toggleSerialConnection() {
 
     btn.textContent = "Disconnect";
     btn.classList.add("connected");
-    badge.textContent = "Arduino Connected (115200 baud)";
+    statusText.textContent = "Arduino Connected (115200 baud)";
     badge.className = "status-pill status-connected";
   } catch (err) {
     serialPort = null;

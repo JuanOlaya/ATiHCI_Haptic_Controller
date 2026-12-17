@@ -15,16 +15,56 @@ Every semester project in **Advanced Topics in Human Computer Interaction (ATiHC
 
 ## Grading & Delivery Guidelines
 
-Project development is tracked using **GitHub Milestones & Issues** (`M1`–`M6`):
+Project development is tracked using **GitHub Milestones & Issues** (`M1`–`M6`), alongside the course exam:
 
-| Milestone | Focus | Grade Weight |
-| :--- | :--- | :--- |
-| [M1: Concept Prototype](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/1) | Concept, Related Work, haptic mapping, and cardboard prototype | — |
-| [M2: Haptic & Visual Experience](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/2) | Initial BOM (`Parts.yaml`), breadboard wiring, haptic cues, and visual connection | — |
-| [M3: First iteration](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/3) | First 3D-printed housing (two hollow halves, M3 inserts/screws) & working features | — |
-| [M4: Mid-Term Demo](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/4) | Integrated prototype (electronics inside 3D-printed housing + tuned cues) live demo | 30% |
-| [M5: Final Project Demo](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/5) | Final 3D-printed controller, max. 10-minute live demo (slides optional) & peer testing | 25% |
-| [M6: Final Documentation](https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/6) | Complete GitBuilding docs, unified BOM, required photos, demo video, GLASBOX credit & `AI_USAGE.md` | 5% |
+<table class="bom-table">
+  <thead>
+    <tr>
+      <th>Milestone / Assessment</th>
+      <th>Focus</th>
+      <th class="bom-qty">Grade Weight</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/1" target="_blank" rel="noopener">M1: Concept Prototype</a></td>
+      <td>Concept, Related Work, haptic mapping, and cardboard prototype</td>
+      <td class="bom-qty" rowspan="3" style="vertical-align:middle;border-left:1px solid #e2e8f0;background:#f8fafc;">20%</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/2" target="_blank" rel="noopener">M2: Haptic &amp; Visual Experience</a></td>
+      <td>Initial BOM (<code>Parts.yaml</code>), breadboard wiring, haptic cues, and visual connection</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/3" target="_blank" rel="noopener">M3: First iteration</a></td>
+      <td>First 3D-printed housing (two hollow halves, M3 inserts/screws) &amp; working features</td>
+    </tr>
+    <tr style="background:#fffbeb;">
+      <td><strong>Exam</strong></td>
+      <td>Course exam (after M3: First iteration)</td>
+      <td class="bom-qty">20%</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/4" target="_blank" rel="noopener">M4: Mid-Term Demo</a></td>
+      <td>Integrated prototype (electronics inside 3D-printed housing + tuned cues) live demo</td>
+      <td class="bom-qty">30%</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/5" target="_blank" rel="noopener">M5: Final Project Demo</a></td>
+      <td>Final 3D-printed controller, max. 10-minute live demo (slides optional) &amp; peer testing</td>
+      <td class="bom-qty">25%</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/6" target="_blank" rel="noopener">M6: Final Documentation</a></td>
+      <td>Complete GitBuilding docs, unified BOM, required photos, demo video, GLASBOX credit &amp; <code>AI_USAGE.md</code></td>
+      <td class="bom-qty">5%</td>
+    </tr>
+    <tr style="background:#f1f5f9;font-weight:700;">
+      <td colspan="2">Total</td>
+      <td class="bom-qty">100%</td>
+    </tr>
+  </tbody>
+</table>
 
 - **Public delivery:** Publish this GitBuilding site on GitHub Pages (optional: itch.io showcase or PDF).
 - **Private delivery (no online publication):** Download the auto-generated `gitbuilding-pdf` artifact from GitHub Actions (or run `gitbuilding build-pdf` locally) and submit the PDF.

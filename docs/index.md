@@ -23,3 +23,4 @@ Do not edit these reference pages during the semester (optional: remove them fro
 - **Haptics Taxonomy:** [Haptic Controller Categorization](haptic-categorization.md) and [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html)
 - **Tools & Workflows:** [Technical Stack](technical-stack.md) (core tools, Fusion/GLASBOX/Serial workflows, optional tools, and BHT Berlin AI guidelines)
 - **Lab Hardware:** [Lab Components](lab-components.md) (and `electronics/inventory.md` for the Starter Kit checklist)
+- **Git, CI/CD & Automatic BOM:** [Repository & Workflow](repository-workflow.md)

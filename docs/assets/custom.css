@@ -36,7 +36,8 @@
 .nav-list a[href$="project-requirements.html"],
 .nav-list a[href$="haptic-categorization.html"],
 .nav-list a[href$="technical-stack.html"],
-.nav-list a[href$="lab-components.html"] {
+.nav-list a[href$="lab-components.html"],
+.nav-list a[href$="repository-workflow.html"] {
     padding-left: 22px;
 }
 

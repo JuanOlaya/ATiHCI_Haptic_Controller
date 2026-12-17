@@ -40,8 +40,11 @@ Navigation:
     Link: technical-stack.md
   - Title: "Lab Components"
     Link: lab-components.md
+  - Title: "Repository & Workflow"
+    Link: repository-workflow.md
 
 ExtraPagesForPDF:
   - project-requirements.md
   - haptic-categorization.md
   - technical-stack.md
+  - repository-workflow.md

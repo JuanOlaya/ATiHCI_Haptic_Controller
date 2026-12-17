@@ -37,7 +37,8 @@ Project context and technical guidelines for **Advanced Topics in Human Computer
   - `docs/haptic-categorization.md`
   - `docs/technical-stack.md`
   - `docs/lab-components.md`
-  - *(Optional: before publishing a final public portfolio, a team may remove these four Course Reference entries from `docs/buildconf.yaml`.)*
+  - `docs/repository-workflow.md`
+  - *(Optional: before publishing a final public portfolio, a team may remove these Course Reference entries from `docs/buildconf.yaml`.)*
 
 ## Institutional AI Guidelines (BHT Berlin AM 26/2026)
 All work in this repository complies with [*Leitlinie für den Einsatz von Künstlicher Intelligenz in der Hochschullehre an der Berliner Hochschule für Technik (BHT)* (Amtliche Mitteilung Nr. 26/2026, PDF)](https://www.bht-berlin.de/fileadmin/oe/pressestelle/amtliche_mitteilung/2026/amtliche_mitteilung_26-2026.pdf):

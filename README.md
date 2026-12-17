@@ -83,7 +83,8 @@ advanced-topics-in-hci/
 │   ├── project-requirements.md       # [Read-only] Course requirements, milestones roadmap, grading & actuator overview
 │   ├── haptic-categorization.md      # [Read-only] 92-VR-controller Haptic Controller Categorization
 │   ├── technical-stack.md            # [Read-only] Core technical stack, workflows, optional tools & AI guidelines
-│   └── lab-components.md             # [Read-only] HCI Lab hardware catalog & Starter Kit reference
+│   ├── lab-components.md             # [Read-only] HCI Lab hardware catalog & Starter Kit reference
+│   └── repository-workflow.md        # [Read-only] Git/GitHub team workflow, automatic BOM & CI/CD guide
 ├── electronics/               # KiCad schematic files (.kicad_pro, .kicad_sch) & lab inventory.md
 ├── cad/                       # Autodesk Fusion source files (.f3d) + exported .step / .stl
 ├── firmware/                  # Microcontroller code

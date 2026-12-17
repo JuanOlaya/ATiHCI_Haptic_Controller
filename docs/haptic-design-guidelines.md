@@ -1,0 +1,38 @@
+<!-- COURSE GUIDE (READ-ONLY): Do not modify this file during student project work. -->
+# Haptic Design Guidelines
+
+*(Course Guide — read-only; students do not need to edit this page.)*
+
+Designing effective haptic feedback goes beyond turning an actuator on and off. Use these industry design guidelines, ideation tools, and starter Arduino code to shape clear, expressive, and non-fatiguing haptic cues.
+
+## Apple Human Interface Guidelines — Playing Haptics
+
+- **Reference:** [Apple HIG — Playing Haptics](https://developer.apple.com/design/human-interface-guidelines/playing-haptics)
+- **Transient vs. continuous cues:** Distinguish short, crisp transient impulses (e.g., button clicks, collisions, confirmations) from continuous sensations (e.g., textures, engine rumble, sustained resistance).
+- **Consistent cause-and-effect:** Map each haptic pattern consistently to one meaning so users quickly learn what each cue communicates.
+- **Reinforce actions, do not overuse:** Trigger haptics to complement meaningful user interactions or state changes rather than vibrating continuously.
+- **Multisensory synchronization:** Align haptic cues tightly in time with visual and audio feedback so the interaction feels physically cohesive.
+
+## Google Android — Haptics Design Principles
+
+- **Reference:** [Android Developers — Haptics Design Principles](https://developer.android.com/develop/ui/views/haptics/haptics-principles)
+- **Clarity & restraint:** Keep cues brief, distinct, and purposeful; avoid long, jarring vibrations that cause sensory fatigue or discomfort.
+- **Communicate simple state changes:** Use haptics for clear confirmations, alerts, boundaries, or physical texture cues rather than complex multi-layered messages.
+- **Align with visuals & sound:** Pair tactile signals logically with on-screen motion, collisions, or UI events.
+- **User comfort:** Consider intensity levels and allow users to pause or stop continuous feedback cleanly.
+
+## Haptic Controller Cards
+
+- **Reference:** [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html)
+- **Ideation deck:** Interactive card deck for brainstorming and combining cutaneous (`thermal`, `stiffness`, `friction`, `vibration`) and kinesthetic (`impact`, `motion`, `resistance`, `weight magnitude`, `weight distribution`, `shape`) sensations in your controller design.
+
+## Haptic Cues Manager (`Haptic_Cues_Manager.ino`)
+
+- **Where to find it:** Included in this repository at `firmware/arduino_uno_r4/Haptic_Cues_Manager/Haptic_Cues_Manager.ino` (ready to open in Arduino IDE) and available online as a [GitHub Gist](https://gist.github.com/JuanOlaya/19d38309abf783e5848dd28bf05e0185).
+- **Non-blocking architecture (`millis()`):** Uses `millis()` instead of `delay()`, so the Arduino loop stays responsive to new Serial commands or sensor inputs while a haptic pattern is playing.
+- **Instant cue interruption:** Sending a new number (`1`–`12`) over Serial Monitor at `115200 baud` immediately interrupts the active cue and starts the new one (works with or without a newline ending); sending `0` stops the motor and reprints the menu.
+- **Wiring:** Drives a PWM vibration motor module on pin `9` (`motorPin = 9`) and mirrors error/status pulses on the onboard LED (`ledPin = 13`).
+- **12 built-in haptic cue patterns** you can test and adapt for your own project:
+  - **Discrete / event cues:** `[1]` Click, `[2]` Double Click, `[3]` Heartbeat, `[4]` Success, `[5]` Error, `[8]` Tick-Tick Navigation, `[9]` SOS.
+  - **Continuous / envelope cues:** `[6]` Breathing (smooth sinusoidal wave), `[7]` Fade In / Fade Out (linear ramp).
+  - **Surface textures:** `[10]` Smooth Road, `[11]` Gravel Road (randomized PWM & timing), `[12]` Cobblestone.

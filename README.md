@@ -82,13 +82,14 @@ advanced-topics-in-hci/
 │   ├── demo-results.md               # [Edit] Final photos, demo video, peer testing, credits & AI disclosure
 │   ├── project-requirements.md       # [Read-only] Course requirements, milestones roadmap, grading & actuator overview
 │   ├── haptic-categorization.md      # [Read-only] 92-VR-controller Haptic Controller Categorization
+│   ├── haptic-design-guidelines.md   # [Read-only] Apple/Google haptic guidelines & Haptic_Cues_Manager.ino
 │   ├── technical-stack.md            # [Read-only] Core technical stack, workflows, optional tools & AI guidelines
 │   ├── lab-components.md             # [Read-only] HCI Lab hardware catalog & Starter Kit reference
 │   └── repository-workflow.md        # [Read-only] Git/GitHub team workflow, automatic BOM & CI/CD guide
 ├── electronics/               # KiCad schematic files (.kicad_pro, .kicad_sch) & lab inventory.md
 ├── cad/                       # Autodesk Fusion source files (.f3d) + exported .step / .stl
 ├── firmware/                  # Microcontroller code
-│   ├── arduino_uno_r4/        # Primary starter sketch for Arduino UNO R4
+│   ├── arduino_uno_r4/        # Primary starter sketch & Haptic_Cues_Manager.ino for Arduino UNO R4
 │   └── esp32/                 # Alternative starter sketch for ESP32
 ├── software/                  # Visual / interactive experience
 │   ├── processing/            # Processing sketch (Serial communication)

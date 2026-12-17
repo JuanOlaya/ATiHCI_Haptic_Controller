@@ -26,6 +26,8 @@ Navigation:
     Link: project-requirements.md
   - Title: "Haptic Controller Categorization"
     Link: haptic-categorization.md
+  - Title: "Haptic Design Guidelines"
+    Link: haptic-design-guidelines.md
   - Title: "Technical Stack"
     Link: technical-stack.md
   - Title: "Lab Components"
@@ -46,5 +48,6 @@ Navigation:
 ExtraPagesForPDF:
   - project-requirements.md
   - haptic-categorization.md
+  - haptic-design-guidelines.md
   - technical-stack.md
   - repository-workflow.md

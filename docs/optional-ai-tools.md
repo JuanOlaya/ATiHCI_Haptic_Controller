@@ -36,6 +36,7 @@
 ## 3. Autodesk Fusion MCP Server (AI CAD Assistance) <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.72em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span>
 
 - **Documentation:** [Autodesk Fusion Desktop MCP Server](https://help.autodesk.com/view/ADSKMCP/ENU/?guid=ADSKMCP_FusionDesktopMcp_autodesk_fusion_mcp_server_html)
+- **Claude + Fusion overview:** [Autodesk Fusion with Claude](https://www.autodesk.com/campaigns/fusion-360/claude-fusion) (Autodesk page on connecting Claude to Fusion)
 - **Strictly optional:** Autodesk Fusion is used directly without AI in this course; connecting an MCP client is completely voluntary.
 - **Required 3D modelling skills (even if using AI assistance):** Every student must still be able to work independently with the Autodesk Fusion Timeline (`Edit Sketch` / `Edit Feature`), create and modify 2D sketches (sketch planes, lines, circles, rectangles, arcs, constraints, Dimension `D`, and Mirror), and apply the core 3D tools taught in the 3D Modelling lecture — including Extrude (new body, cut, *to object*), Shell, Split Body (two hollow halves), and designing wall-connected M3 threaded insert supports and counterbore screw supports.
 - Any geometry created or modified with MCP assistance must be manually verified in Fusion (wall thickness, tolerances, printability), revised as needed, and transparently logged in `AI_USAGE.md`.

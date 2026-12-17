@@ -618,6 +618,16 @@ Tachometer_PCE_DT50:
       PartNo: "2452412"
       Link: https://www.conrad.de/de/p/pce-instruments-drehzahlmessgeraet-pce-dt-50-2452412.html
 
+Durometer_PCE_PFG100:
+  Name: PCE-PFG 100 Durometer
+  Description: Measures material hardness, e.g., to compare the firmness of 3D-printed or soft materials for haptic surfaces
+  Specs:
+    German: Durometer PCE-PFG 100
+  Suppliers:
+    Conrad:
+      PartNo: "2620716"
+      Link: https://www.conrad.de/de/p/pce-instruments-durometer-pce-pfg-100-2620716.html
+
 Crimping_Pliers_Knipex:
   Name: KNIPEX 97 21 215 C Crimping Pliers
   Description: Crimping pliers for insulated terminals

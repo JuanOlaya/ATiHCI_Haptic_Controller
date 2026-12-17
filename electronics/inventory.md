@@ -161,6 +161,7 @@ Check off each item once verified in the lab storage.
 | `[ ]` | [Toolcraft Battery Soldering Iron (4.5V, 7W)](https://www.conrad.de/de/p/toolcraft-loetkolben-4-5-v-7-w-bleistiftform-450-550-c-akkubetrieben-2226179.html) | 2 | Conrad |
 | `[ ]` | [PCE ESI-100 Cordless Soldering Iron (0–480 °C, 8 W)](https://www.conrad.de/de/p/pce-instruments-akku-loetkolben-pce-esi-100-0-480-c-inkl-halterung-und-schwamm-leistung-8-w-aufheizzeit-ca-20-s-3594423.html) | 2 | Conrad |
 | `[ ]` | [PCE-DT 50 Tachometer](https://www.conrad.de/de/p/pce-instruments-drehzahlmessgeraet-pce-dt-50-2452412.html) | 1 | Conrad |
+| `[ ]` | [PCE-PFG 100 Durometer](https://www.conrad.de/de/p/pce-instruments-durometer-pce-pfg-100-2620716.html) | 1 | Conrad |
 | `[ ]` | [KNIPEX 97 21 215 C Crimping Pliers](https://www.conrad.de/de/p/knipex-97-21-215-c-crimpzange-mit-mehrkomponenten-huellen-2886719.html) | 1 | Conrad |
 | `[ ]` | [Phillips Screwdriver PH0 (50 mm blade)](https://www.conrad.de/de/p/toolcraft-to-5284353-werkstatt-kreuzschlitz-schraubendreher-0-klingenlaenge-50-mm-1761451.html) | 2 | Conrad |
 | `[ ]` | [UNI-T UT131B Digital Multimeter](https://www.conrad.de/de/p/uni-t-uni-trend-ut131b-lcd-66-x-51-mm-akku-1-5-v-131-mm-58-mmdigital-927189739.html) | 5 | Conrad |

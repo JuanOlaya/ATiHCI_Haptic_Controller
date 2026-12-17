@@ -426,6 +426,7 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
 - [M3 Hex / Phillips Screwdriver](Parts.yaml#Screwdriver_Hex){Qty: 1, Cat: Tool}
 - [PCE ESI-100 Cordless Soldering Iron (0–480 °C, 8 W)](Parts.yaml#Soldering_Iron_PCE_ESI100){Qty: 2, Cat: Tool}
 - [PCE-DT 50 Tachometer](Parts.yaml#Tachometer_PCE_DT50){Qty: 1, Cat: Tool}
+- [PCE-PFG 100 Durometer](Parts.yaml#Durometer_PCE_PFG100){Qty: 1, Cat: Tool}
 - [KNIPEX 97 21 215 C Crimping Pliers](Parts.yaml#Crimping_Pliers_Knipex){Qty: 1, Cat: Tool}
 - [Phillips Screwdriver PH0 (50 mm blade)](Parts.yaml#Screwdriver_Phillips_PH0){Qty: 2, Cat: Tool}
 - [UNI-T UT131B Digital Multimeter](Parts.yaml#Multimeter_UNI_T_UT131B){Qty: 5, Cat: Tool}

@@ -62,4 +62,4 @@ The 20 built-in cues translate Apple HIG and Google Android haptic principles in
 | <span class="cue-tag cue-texture">texture</span> Surface Qualities | Dynamic PWM and timing variations to render tactile surface qualities | `[10]` Smooth Road, `[11]` Gravel Road, `[12]` Cobblestone |
 | <span class="cue-tag cue-rhythm">rhythm</span> Expressive Patterns | Temporal patterns for alerts, acceleration (Android: spin), or biological metaphors | `[3]` Heartbeat, `[9]` SOS, `[18]` Power-Up / Spin (accelerating pulses) |
 
-*(Tip: Try cues `[1]`, `[4]`, `[6]`, or `[11]` in the interactive [Haptic Cues Player](demo-results.md#interactive-experience-video-game) and compare them against a flat constant vibration to experience why both Apple and Google recommend crisp transients and modulated envelopes to avoid sensory fatigue.)*
+*(Tip: Open the interactive [Haptic Cues Player](demo-results.md#interactive-experience-video-game) and compare a short impulse like `[1]` Click, a semantic notification like `[4]` Success, a smooth envelope like `[6]` Breathing, and a texture like `[11]` Gravel Road to experience how timing and intensity modulation shape perception.)*

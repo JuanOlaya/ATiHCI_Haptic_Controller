@@ -27,13 +27,7 @@ Replace the example rows with your planned mapping between interactive/game even
 
 ## Low-Fidelity Prototype & Dimensions
 
-Update the materials/tools below if used for your cardboard concept prototype:
-
-- [Cardboard Sheet](Parts.yaml#Cardboard_Sheet){Qty: 2, Cat: Material} cut with a [Craft Knife](Parts.yaml#Craft_Knife){Qty: 1, Cat: Tool}.
-- [Hot Glue Sticks](Parts.yaml#Hot_Glue_Sticks){Qty: 2, Cat: Material} applied with a [Hot Glue Gun](Parts.yaml#Hot_Glue_Gun){Qty: 1, Cat: Tool}.
-- [Digital Caliper](Parts.yaml#Digital_Caliper){Qty: 1, Cat: Tool} for measuring component and grip dimensions.
-
-*(Add 2–3 photos of your cardboard iterations in `docs/images/` — for example `docs/images/concept-prototype.jpg` — and embed them here.)*
+*(Document the low-fidelity materials and tools you used — e.g., cardboard sheets, craft knife, hot glue gun, and digital caliper — and add 2–3 photos of your cardboard iterations in `docs/images/`, for example `docs/images/concept-prototype.jpg`.)*
 
 | Feature | Measurement (mm) | Notes |
 | :--- | :--- | :--- |

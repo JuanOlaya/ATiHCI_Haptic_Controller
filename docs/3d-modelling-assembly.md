@@ -4,11 +4,7 @@
 
 ## Mechanical & 3D-Printed Parts
 
-Update quantities below to match your design (M3 is the standard; M2 or M4 may also be used as needed):
-
-- [3D-Printed Haptic Controller Housing](Parts.yaml#Controller_Shell_3D){Qty: 1, Cat: PrintedPart} (two hollow halves, exported to `cad/exports/`).
-- [M3 x 10 mm Screws](Parts.yaml#M3_Screw_10mm){Qty: 4, Cat: Fastener} and [M3 Heat-Set Brass Threaded Inserts](Parts.yaml#M3_Threaded_Insert){Qty: 4, Cat: Fastener} for fastening internal components and joining the two halves.
-- [Screwdriver](Parts.yaml#Screwdriver_Hex){Qty: 1, Cat: Tool}.
+*(List your 3D-printed housing halves and fasteners here — e.g., `Parts.yaml#Controller_Shell_3D`, `Parts.yaml#M3_Screw_10mm`, and `Parts.yaml#M3_Threaded_Insert` — using GitBuilding `{Qty: ..., Cat: ...}` links so they are automatically added to your unified [Bill of Materials](index_BOM.html).)*
 
 ## 3D Model & Slicer Preview
 

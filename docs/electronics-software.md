@@ -4,18 +4,11 @@
 
 ## Hardware Components
 
-GitBuilding aggregates the parts referenced below (defined in `docs/Parts.yaml`) into the unified [Bill of Materials](index_BOM.html). Update the list and quantities to match your controller:
+GitBuilding aggregates the parts referenced below (defined in `docs/Parts.yaml`) into the unified [Bill of Materials](index_BOM.html). Replace or expand this starter example with your team's full hardware list (inputs, second haptic actuator, external DC power supply, drivers, etc.):
 
-- [Arduino UNO R4](Parts.yaml#Arduino_UNO_R4){Qty: 1, Cat: Electronics} *(primary — or swap for [ESP32](Parts.yaml#ESP32){Qty: 1, Cat: Electronics})*
-- [External DC Power Supply](Parts.yaml#External_Power_Supply){Qty: 1, Cat: Electronics}
-- [Breadboard (400 tie-points)](Parts.yaml#Breadboard_400){Qty: 1, Cat: Electronics}
-- [Jumper Wire Set](Parts.yaml#Jumper_Wires_Kit){Qty: 1, Cat: Electronics}
-- [USB-C Data Cable](Parts.yaml#USB_C_Data_Cable){Qty: 1, Cat: Electronics}
-- [Digital Multimeter](Parts.yaml#Digital_Multimeter){Qty: 1, Cat: Tool}
-- Example inputs & actuators *(replace with your own)*:
-  - [Tactile Push Button 12x12mm](Parts.yaml#Tactile_Push_Button_12mm){Qty: 1, Cat: Electronics}
-  - [Iduino Vibration Motor Module](Parts.yaml#Vibration_Motor_Iduino){Qty: 1, Cat: Electronics}
-  - [MG90S Micro Servo Motor](Parts.yaml#Micro_Servo_MG90S){Qty: 1, Cat: Electronics}
+- [Arduino UNO R4](Parts.yaml#Arduino_UNO_R4){Qty: 1, Cat: Electronics}
+- [Iduino Vibration Motor Module (TC-9520268)](Parts.yaml#Vibration_Motor_Iduino){Qty: 1, Cat: Electronics}
+- [Jumper Wires (Male-Female)](Parts.yaml#Jumper_Wires_Kit){Qty: 1, Cat: Electronics}
 
 ## Wiring & Circuit Documentation
 

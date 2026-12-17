@@ -58,6 +58,7 @@ def main() -> None:
     for row in rows:
         doc_name = (row.get("Name in documentation") or "").strip()
         full_name = (row.get("Full Name") or doc_name).strip()
+        display_name = doc_name or full_name
         cat_raw = (row.get("Category") or "").strip().lower()
         cat_label = CATEGORY_LABELS.get(cat_raw, cat_raw.title() or "Other")
         qty = (row.get("Qty") or "").strip()
@@ -67,9 +68,9 @@ def main() -> None:
 
         href = part_links.get(doc_name)
         if href:
-            name_cell = f'<a href="{html.escape(href)}">{html.escape(full_name)}</a>'
+            name_cell = f'<a href="{html.escape(href)}">{html.escape(display_name)}</a>'
         else:
-            name_cell = html.escape(full_name)
+            name_cell = html.escape(display_name)
 
         link_cell = (
             f'<a href="{html.escape(link)}" target="_blank" rel="noopener">Supplier</a>'

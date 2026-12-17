@@ -279,3 +279,11 @@ table.hc-tax td.hc-hand { white-space: nowrap; color: #475569; border-left: 1px 
 
 - Devices highlighted in bold (**LeverForce**, **HapticCollider**) are BHT research prototypes.
 - In entries with two hand areas, **WH** stands for whole hand.
+
+## Haptic Design Guidelines
+
+When designing and parameterizing your haptic cues (intensity, duration, rhythm, and alignment with visual/audio feedback), consult these industry guidelines and starter code:
+
+- **Apple Human Interface Guidelines — Playing Haptics:** [developer.apple.com/design/human-interface-guidelines/playing-haptics](https://developer.apple.com/design/human-interface-guidelines/playing-haptics) — best practices for consistent, meaningful transient and continuous haptic patterns.
+- **Google Android — Haptics Design Principles:** [developer.android.com/develop/ui/views/haptics/haptics-principles](https://developer.android.com/develop/ui/views/haptics/haptics-principles) — principles for clear, non-fatiguing tactile feedback aligned with visual and audio cues.
+- **Haptic Cues Manager (Arduino Starter Sketch):** [Haptic_Cues_Manager.ino (GitHub Gist)](https://gist.github.com/JuanOlaya/19d38309abf783e5848dd28bf05e0185) — non-blocking Arduino sketch (`millis()`) with 12 ready-to-test vibration cues (`CLICK`, `DOUBLE_CLICK`, `HEARTBEAT`, `SUCCESS`, etc.) triggered over Serial (`115200 baud`).

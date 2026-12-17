@@ -21,11 +21,6 @@ Designing effective haptic feedback goes beyond turning an actuator on and off. 
 - **Align with visuals & sound:** Pair tactile signals logically with on-screen motion, collisions, or UI events.
 - **User comfort:** Consider intensity levels and allow users to pause or stop continuous feedback cleanly.
 
-## Haptic Controller Cards
-
-- **Reference:** [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html)
-- **Ideation deck:** Interactive card deck for brainstorming and combining cutaneous (`thermal`, `stiffness`, `friction`, `vibration`) and kinesthetic (`impact`, `motion`, `resistance`, `weight magnitude`, `weight distribution`, `shape`) sensations in your controller design.
-
 ## Haptic Cues Manager (`Haptic_Cues_Manager.ino`)
 
 - **Where to find it:** Included in this repository at `firmware/arduino_uno_r4/Haptic_Cues_Manager/Haptic_Cues_Manager.ino` (ready to open in Arduino IDE) and available online as a [GitHub Gist](https://gist.github.com/JuanOlaya/19d38309abf783e5848dd28bf05e0185).
@@ -47,3 +42,8 @@ The 15 built-in cues translate Apple HIG and Google Android haptic principles in
 | Rhythmic Patterns | Expressive temporal patterns for alerts or biological metaphors | `[3]` Heartbeat, `[9]` SOS |
 
 *(Tip: Compare short/modulated cues like `[1]`, `[4]`, `[6]`, or `[11]` against a flat constant vibration to experience why both Apple and Google recommend crisp transients and modulated envelopes to avoid sensory fatigue.)*
+
+## Haptic Controller Cards
+
+- **Reference:** [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html)
+- **Ideation deck:** Interactive card deck for brainstorming and combining cutaneous (`thermal`, `stiffness`, `friction`, `vibration`) and kinesthetic (`impact`, `motion`, `resistance`, `weight magnitude`, `weight distribution`, `shape`) sensations in your controller design.

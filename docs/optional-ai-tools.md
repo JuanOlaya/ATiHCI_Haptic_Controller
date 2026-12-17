@@ -1,5 +1,5 @@
 <!-- COURSE GUIDE (READ-ONLY): Do not modify this file during student project work. -->
-# Optional Tools & AI Workflows
+# Optional Tools & AI
 
 *(Course Guide — read-only; students do not need to edit this page.)*
 

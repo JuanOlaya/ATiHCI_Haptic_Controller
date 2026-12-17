@@ -3,7 +3,7 @@
 
 *(Course Guide — read-only; students do not need to edit this page.)*
 
-Designing effective haptic feedback goes beyond turning an actuator on and off. Use these industry design guidelines, starter Arduino code, and ideation tools to shape clear, expressive, and non-fatiguing haptic cues.
+Designing effective haptic feedback goes beyond turning an actuator on and off. Use these industry design guidelines and starter Arduino code to shape clear, expressive, and non-fatiguing haptic cues.
 
 > **Haptic Sensation vs. Haptic Cue:** A haptic sensation is what the user perceives (e.g., vibration, impact, resistance, shape — see [Haptic Controller Categorization](haptic-categorization.md)). A haptic cue is a specific, parameterized signal (intensity, frequency, angle, duration, timing) triggered by an interactive or game event to communicate meaning (for example, a 60 ms vibration pulse when hitting a wall, or a 45° servo lever shift when picking up an object).
 
@@ -63,8 +63,3 @@ The 20 built-in cues translate Apple HIG and Google Android haptic principles in
 | <span class="cue-tag cue-rhythm">rhythm</span> Expressive Patterns | Temporal patterns for alerts, acceleration (Android: spin), or biological metaphors | `[3]` Heartbeat, `[9]` SOS, `[18]` Power-Up / Spin (accelerating pulses) |
 
 *(Tip: Try cues `[1]`, `[4]`, `[6]`, or `[11]` in the interactive [Haptic Cues Player](demo-results.md#interactive-experience-video-game) and compare them against a flat constant vibration to experience why both Apple and Google recommend crisp transients and modulated envelopes to avoid sensory fatigue.)*
-
-## Haptic Controller Cards
-
-- **Reference:** [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html)
-- **Ideation deck:** Interactive card deck for brainstorming and combining cutaneous (`thermal`, `stiffness`, `friction`, `vibration`) and kinesthetic (`impact`, `motion`, `resistance`, `weight magnitude`, `weight distribution`, `shape`) sensations in your controller design.

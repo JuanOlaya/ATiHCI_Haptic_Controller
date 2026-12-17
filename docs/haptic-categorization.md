@@ -279,3 +279,8 @@ table.hc-tax td.hc-hand { white-space: nowrap; color: #475569; border-left: 1px 
 
 - Devices highlighted in bold (**LeverForce**, **HapticCollider**) are BHT research prototypes.
 - In entries with two hand areas, **WH** stands for whole hand.
+
+## Haptic Controller Cards
+
+- **Reference:** [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html)
+- **Ideation deck:** Interactive card deck built from this categorization for brainstorming and combining cutaneous (`thermal`, `stiffness`, `friction`, `vibration`) and kinesthetic (`impact`, `motion`, `resistance`, `weight magnitude`, `weight distribution`, `shape`) sensations in your controller design.

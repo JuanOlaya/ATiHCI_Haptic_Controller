@@ -4,17 +4,17 @@
     display: block;
     margin-top: 10px;
     margin-bottom: 4px;
-    padding: 8px 12px 8px 13px;
+    padding: 9px 12px 9px 13px;
     border-top: 1px solid #cbd5e1;
     border-bottom: 1px solid #e2e8f0;
     background: #f1f5f9;
     font-family: inherit;
-    font-size: 0.85rem;
+    font-size: 1rem;
     font-weight: 700;
     line-height: 1.25;
     letter-spacing: normal;
     white-space: nowrap;
-    color: #1e293b;
+    color: #0f172a;
 }
 
 .nav-list li:has(> a[href$="index.html"])::before {
@@ -27,7 +27,7 @@
     border-left: 3px solid #2870B8;
 }
 
-/* Slightly indent section child pages to reinforce visual grouping */
+/* Slightly smaller, lighter, and indented child pages for clear typographic hierarchy */
 .nav-list a[href$="index.html"],
 .nav-list a[href$="concept-haptic-interaction.html"],
 .nav-list a[href$="electronics-software.html"],
@@ -41,7 +41,16 @@
 .nav-list a[href$="lab-components.html"],
 .nav-list a[href$="repository-workflow.html"],
 .nav-list a[href$="optional-ai-tools.html"] {
-    padding-left: 22px;
+    padding: 8px 12px 8px 22px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #334155;
+}
+
+.nav-list a.active,
+.nav-list a:hover {
+    font-weight: 600;
+    color: #0f172a;
 }
 
 /* Clean table styling for the unified Bill of Materials page */

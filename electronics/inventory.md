@@ -18,7 +18,7 @@ Each team receives (or shares in the lab) the following starter components:
 | **Per group / shared** | **Digital Caliper (*Messschieber*)** | Measuring real components before 3D CAD |
 | **Per group / shared** | **Digital Multimeter** | Continuity, voltage, and power checks |
 | **Optional / shared** | **Soldering Kit** | Optional for permanent wire connections & heat-set inserts (see contents below) |
-| **Mechanical (M3 standard)** | **M3 Screws & M3 Threaded Inserts** | Standard fasteners for enclosure halves & internal mounts (M2 / M4 as needed) |
+| **Mechanical (M3 standard)** | **M3 Screws & M3 Threaded Inserts** | Standard fasteners for housing halves & internal mounts (M2 / M4 as needed) |
 
 ### Soldering Kit Contents (Optional / Shared)
 

@@ -5,8 +5,6 @@ Template repository for semester projects in **Advanced Topics in Human Computer
 > **Full documentation & BOM:** [juanolaya.github.io/advanced-topics-in-hci](https://juanolaya.github.io/advanced-topics-in-hci/)  
 > **Design resource:** [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html)
 
-![Haptic feedback actuators overview](docs/images/course-guide/haptic-feedback-actuators.jpg)
-
 Requirements, grading, technical stack, lab components, milestones, and workflow are all described on the documentation site:
 
 - [Project Requirements](https://juanolaya.github.io/advanced-topics-in-hci/project-requirements.html)

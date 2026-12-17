@@ -12,7 +12,7 @@ What is failing or behaving unexpectedly?
 ## Where It Happens
 - [ ] Electronics / Breadboard / Power
 - [ ] Arduino / ESP32 sketch
-- [ ] Visual / Interactive experience (Processing / p5.js / Unity)
+- [ ] Visual / Interactive experience (Processing / p5.js / Unity / Three.js)
 - [ ] Serial / WebSerial communication
 - [ ] 3D CAD / Slicer / 3D Print fit
 

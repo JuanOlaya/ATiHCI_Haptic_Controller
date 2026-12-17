@@ -1,7 +1,10 @@
 // ============================================================
 // Haptic Cues Manager (Non-Blocking with millis())
+// Aligned with Apple HIG (Playing Haptics) & Google Android
+// Haptics Design Principles.
+//
 // Open Serial Monitor at 115200 baud (any line ending works!)
-// Send a number (1-12) to trigger a cue immediately, or 0 to stop.
+// Send a number (1-15) to trigger a cue immediately, or 0 to stop.
 // ============================================================
 
 const int motorPin = 9;
@@ -28,7 +31,7 @@ struct Step {
   bool led;
 };
 
-// Pattern tables
+// --- Transient / Selection & Impact cues (Apple HIG: Transient / Android: Crisp feedback) ---
 const Step CLICK_STEPS[] = {
   {255, 35, false}
 };
@@ -37,18 +40,12 @@ const Step DOUBLE_CLICK_STEPS[] = {
   {255, 35, false}, {0, 60, false}, {255, 35, false}
 };
 
-const Step HEARTBEAT_STEPS[] = {
-  {255, 50, false}, {0, 70, false}, {220, 60, false}
+const Step LIGHT_IMPACT_STEPS[] = {
+  {140, 25, false}
 };
 
-const Step SUCCESS_STEPS[] = {
-  {100, 60, false}, {180, 60, false}, {255, 80, false}
-};
-
-const Step ERROR_STEPS[] = {
-  {255, 40, true}, {0, 50, false},
-  {255, 40, true}, {0, 50, false},
-  {255, 40, true}, {0, 50, false}
+const Step HEAVY_IMPACT_STEPS[] = {
+  {255, 90, false}
 };
 
 const Step TICK_STEPS[] = {
@@ -57,6 +54,26 @@ const Step TICK_STEPS[] = {
   {255, 50, false}, {0, 150, false},
   {255, 50, false}, {0, 150, false},
   {255, 50, false}
+};
+
+// --- Semantic Notification cues (Apple HIG: Success / Warning / Error; Android: CONFIRM / REJECT) ---
+const Step SUCCESS_STEPS[] = {
+  {100, 60, false}, {180, 60, false}, {255, 80, false}
+};
+
+const Step WARNING_STEPS[] = {
+  {190, 55, true}, {0, 90, false}, {190, 55, true}
+};
+
+const Step ERROR_STEPS[] = {
+  {255, 40, true}, {0, 50, false},
+  {255, 40, true}, {0, 50, false},
+  {255, 40, true}, {0, 50, false}
+};
+
+// --- Rhythmic & Expressive patterns ---
+const Step HEARTBEAT_STEPS[] = {
+  {255, 50, false}, {0, 70, false}, {220, 60, false}
 };
 
 const Step SOS_STEPS[] = {
@@ -126,12 +143,12 @@ void handleCommand(String input) {
     return;
   }
 
-  if (choice >= 1 && choice <= 12) {
+  if (choice >= 1 && choice <= 15) {
     startCue(choice);
   } else {
     Serial.print("Unknown command: ");
     Serial.println(input);
-    Serial.println("Send 1-12 (or 0 to stop/menu).");
+    Serial.println("Send 1-15 (or 0 to stop/menu).");
   }
 }
 
@@ -154,60 +171,72 @@ void startCue(int cue) {
 
   switch (cue) {
     case 1:
-      Serial.println(">> [1] Click");
+      Serial.println(">> [1] Click (Transient - Selection)");
       applyStep(CLICK_STEPS[0]);
       break;
     case 2:
-      Serial.println(">> [2] Double Click");
+      Serial.println(">> [2] Double Click (Transient - Confirmation)");
       applyStep(DOUBLE_CLICK_STEPS[0]);
       break;
     case 3:
-      Serial.println(">> [3] Heartbeat");
+      Serial.println(">> [3] Heartbeat (Rhythm)");
       applyStep(HEARTBEAT_STEPS[0]);
       break;
     case 4:
-      Serial.println(">> [4] Success");
+      Serial.println(">> [4] Success (Notification - Positive)");
       applyStep(SUCCESS_STEPS[0]);
       break;
     case 5:
-      Serial.println(">> [5] Error");
+      Serial.println(">> [5] Error (Notification - Alert + LED)");
       applyStep(ERROR_STEPS[0]);
       break;
     case 6:
-      Serial.println(">> [6] Breathing");
+      Serial.println(">> [6] Breathing (Continuous - Smooth Envelope)");
       breathT = 0.0;
       stepDurationMs = 10;
       analogWrite(motorPin, 127);
       break;
     case 7:
-      Serial.println(">> [7] Fade In / Fade Out");
+      Serial.println(">> [7] Fade In / Fade Out (Continuous - Ramp)");
       rampVal = 0;
       rampDir = 1;
       stepDurationMs = 5;
       analogWrite(motorPin, 0);
       break;
     case 8:
-      Serial.println(">> [8] Tick-Tick Navigation");
+      Serial.println(">> [8] Tick-Tick Navigation (Transient - Detents)");
       applyStep(TICK_STEPS[0]);
       break;
     case 9:
-      Serial.println(">> [9] SOS");
+      Serial.println(">> [9] SOS (Pattern - Emergency)");
       applyStep(SOS_STEPS[0]);
       break;
     case 10:
-      Serial.println(">> [10] Texture: Smooth Road");
+      Serial.println(">> [10] Texture: Smooth Road (Continuous - Texture)");
       analogWrite(motorPin, 140);
       stepDurationMs = 40;
       break;
     case 11:
-      Serial.println(">> [11] Texture: Gravel Road");
+      Serial.println(">> [11] Texture: Gravel Road (Continuous - Texture)");
       analogWrite(motorPin, random(170, 256));
       stepDurationMs = random(20, 50);
       break;
     case 12:
-      Serial.println(">> [12] Texture: Cobblestone");
+      Serial.println(">> [12] Texture: Cobblestone (Continuous - Texture)");
       analogWrite(motorPin, 255);
       stepDurationMs = 70;
+      break;
+    case 13:
+      Serial.println(">> [13] Warning (Notification - Caution + LED)");
+      applyStep(WARNING_STEPS[0]);
+      break;
+    case 14:
+      Serial.println(">> [14] Light Impact (Transient - Impact, low intensity)");
+      applyStep(LIGHT_IMPACT_STEPS[0]);
+      break;
+    case 15:
+      Serial.println(">> [15] Heavy Impact (Transient - Impact, high intensity)");
+      applyStep(HEAVY_IMPACT_STEPS[0]);
       break;
   }
 }
@@ -319,27 +348,44 @@ void updateCue() {
         stepDurationMs = 120;
       }
       break;
+    case 13:
+      advancePattern(WARNING_STEPS, sizeof(WARNING_STEPS) / sizeof(Step));
+      break;
+    case 14:
+      advancePattern(LIGHT_IMPACT_STEPS, sizeof(LIGHT_IMPACT_STEPS) / sizeof(Step));
+      break;
+    case 15:
+      advancePattern(HEAVY_IMPACT_STEPS, sizeof(HEAVY_IMPACT_STEPS) / sizeof(Step));
+      break;
   }
 }
 
 void printMenu() {
   Serial.println();
-  Serial.println("=========================================");
-  Serial.println("   HAPTIC CUES CONTROLLER                ");
-  Serial.println("=========================================");
-  Serial.println("  1  - Click");
-  Serial.println("  2  - Double Click");
-  Serial.println("  3  - Heartbeat");
-  Serial.println("  4  - Success");
-  Serial.println("  5  - Error (with LED)");
-  Serial.println("  6  - Breathing");
-  Serial.println("  7  - Fade In / Fade Out (Ramp)");
-  Serial.println("  8  - Tick-Tick Navigation");
-  Serial.println("  9  - SOS");
+  Serial.println("===================================================");
+  Serial.println("   HAPTIC CUES MANAGER (Apple HIG / Android Demo)  ");
+  Serial.println("===================================================");
+  Serial.println(" [Transient - Selection & Impact]");
+  Serial.println("  1  - Click (Selection)");
+  Serial.println("  2  - Double Click (Confirmation)");
+  Serial.println("  8  - Tick-Tick Navigation (Detents)");
+  Serial.println("  14 - Light Impact (140 PWM, 25 ms)");
+  Serial.println("  15 - Heavy Impact (255 PWM, 90 ms)");
+  Serial.println(" [Notifications - Semantic Feedback]");
+  Serial.println("  4  - Success (Rising 3-step)");
+  Serial.println("  13 - Warning (2 medium pulses + LED)");
+  Serial.println("  5  - Error (3 sharp pulses + LED)");
+  Serial.println(" [Continuous - Envelopes & Textures]");
+  Serial.println("  6  - Breathing (Sinusoidal envelope)");
+  Serial.println("  7  - Fade In / Fade Out (Linear ramp)");
   Serial.println("  10 - Texture: Smooth Road");
   Serial.println("  11 - Texture: Gravel Road");
   Serial.println("  12 - Texture: Cobblestone");
+  Serial.println(" [Rhythmic Patterns]");
+  Serial.println("  3  - Heartbeat");
+  Serial.println("  9  - SOS");
+  Serial.println("---------------------------------------------------");
   Serial.println("  0  - Stop & Show Menu");
-  Serial.println("=========================================");
-  Serial.println("Type a number and press Enter:");
+  Serial.println("===================================================");
+  Serial.println("Type a number (1-15) and press Enter:");
 }

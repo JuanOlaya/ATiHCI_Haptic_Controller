@@ -30,9 +30,20 @@ Designing effective haptic feedback goes beyond turning an actuator on and off. 
 
 - **Where to find it:** Included in this repository at `firmware/arduino_uno_r4/Haptic_Cues_Manager/Haptic_Cues_Manager.ino` (ready to open in Arduino IDE) and available online as a [GitHub Gist](https://gist.github.com/JuanOlaya/19d38309abf783e5848dd28bf05e0185).
 - **Non-blocking architecture (`millis()`):** Uses `millis()` instead of `delay()`, so the Arduino loop stays responsive to new Serial commands or sensor inputs while a haptic pattern is playing.
-- **Instant cue interruption:** Sending a new number (`1`–`12`) over Serial Monitor at `115200 baud` immediately interrupts the active cue and starts the new one (works with or without a newline ending); sending `0` stops the motor and reprints the menu.
-- **Wiring:** Drives a PWM vibration motor module on pin `9` (`motorPin = 9`) and mirrors error/status pulses on the onboard LED (`ledPin = 13`).
-- **12 built-in haptic cue patterns** you can test and adapt for your own project:
-  - **Discrete / event cues:** `[1]` Click, `[2]` Double Click, `[3]` Heartbeat, `[4]` Success, `[5]` Error, `[8]` Tick-Tick Navigation, `[9]` SOS.
-  - **Continuous / envelope cues:** `[6]` Breathing (smooth sinusoidal wave), `[7]` Fade In / Fade Out (linear ramp).
-  - **Surface textures:** `[10]` Smooth Road, `[11]` Gravel Road (randomized PWM & timing), `[12]` Cobblestone.
+- **Instant cue interruption:** Sending a new number (`1`–`15`) over Serial Monitor at `115200 baud` immediately interrupts the active cue and starts the new one (works with or without a newline ending); sending `0` stops the motor and reprints the menu.
+- **Wiring:** Drives a PWM vibration motor module on pin `9` (`motorPin = 9`) and mirrors warning/error pulses on the onboard LED (`ledPin = 13`) to demonstrate visual-haptic synchronization.
+
+### Mapping Guidelines to `Haptic_Cues_Manager.ino`
+
+The 15 built-in cues translate Apple HIG and Google Android haptic principles into concrete Arduino patterns you can test physically on your hand:
+
+| Guideline Category | Apple HIG / Google Android Principle | `Haptic_Cues_Manager.ino` Cues |
+| :--- | :--- | :--- |
+| Transient — Selection & Detents | Brief, crisp pulses for UI taps and discrete steps (`UISelectionFeedbackGenerator` / `CLOCK_TICK`) | `[1]` Click, `[2]` Double Click, `[8]` Tick-Tick Navigation |
+| Transient — Impact Scaling | Varying intensity & duration to convey physical weight (`UIImpactFeedbackGenerator`: light vs. heavy) | `[14]` Light Impact (`140` PWM, `25 ms`), `[15]` Heavy Impact (`255` PWM, `90 ms`) |
+| Semantic Notifications | Distinct, consistent patterns for positive, caution, and negative outcomes (`Success / Warning / Error`, `CONFIRM / REJECT`) | `[4]` Success (rising 3-step), `[13]` Warning (2 medium pulses + LED), `[5]` Error (3 sharp pulses + LED) |
+| Continuous — Smooth Envelopes | Modulating amplitude smoothly instead of abrupt, fatiguing constant buzzes | `[6]` Breathing (sinusoidal wave), `[7]` Fade In / Fade Out (linear ramp) |
+| Continuous — Surface Textures | Dynamic PWM and timing variations to render tactile surface qualities | `[10]` Smooth Road, `[11]` Gravel Road, `[12]` Cobblestone |
+| Rhythmic Patterns | Expressive temporal patterns for alerts or biological metaphors | `[3]` Heartbeat, `[9]` SOS |
+
+*(Tip: Compare short/modulated cues like `[1]`, `[4]`, `[6]`, or `[11]` against a flat constant vibration to experience why both Apple and Google recommend crisp transients and modulated envelopes to avoid sensory fatigue.)*

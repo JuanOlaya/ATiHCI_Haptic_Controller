@@ -41,9 +41,9 @@ jobs:
         run: |
           gitbuilding build-html
           python scripts/render_bom_table.py
-          mkdir -p _site/images/actuators _site/images/inputs _site/electronics _site/haptic-cues-player
-          cp -r images/actuators/* _site/images/actuators/
-          cp -r images/inputs/* _site/images/inputs/
+          mkdir -p _site/images/course-guide _site/images/examples _site/electronics _site/haptic-cues-player
+          cp -r images/course-guide/* _site/images/course-guide/
+          cp -r images/examples/* _site/images/examples/
           cp ../electronics/*.kicad_sch _site/electronics/ 2>/dev/null || true
           cp -r ../software/p5js/haptic_cues_player/* _site/haptic-cues-player/
 

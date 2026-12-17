@@ -112,7 +112,7 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
       <div class="act-title">vibromotor</div>
       <div class="act-sub">eccentric mass</div>
     </div>
-    <div class="act-img"><img src="images/actuators/vibromotor-eccentric.png" alt="Vibromotor eccentric mass"></div>
+    <div class="act-img"><img src="images/course-guide/actuators/vibromotor-eccentric.png" alt="Vibromotor eccentric mass"></div>
     <div class="act-pills">
       <span class="act-pill act-pill-cut">vibration</span>
     </div>
@@ -122,7 +122,7 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
       <div class="act-title">vibromotor</div>
       <div class="act-sub">coin</div>
     </div>
-    <div class="act-img"><img src="images/actuators/vibromotor-coin.png" alt="Vibromotor coin"></div>
+    <div class="act-img"><img src="images/course-guide/actuators/vibromotor-coin.png" alt="Vibromotor coin"></div>
     <div class="act-pills">
       <span class="act-pill act-pill-cut">vibration</span>
     </div>
@@ -131,7 +131,7 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
     <div class="act-hdr">
       <div class="act-title">ventilator</div>
     </div>
-    <div class="act-img"><img src="images/actuators/ventilator.png" alt="Ventilator"></div>
+    <div class="act-img"><img src="images/course-guide/actuators/ventilator.png" alt="Ventilator"></div>
     <div class="act-pills">
       <span class="act-pill act-pill-cut">thermal</span>
     </div>
@@ -141,7 +141,7 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
       <div class="act-title">solenoid</div>
       <div class="act-sub">electromag. push-pull</div>
     </div>
-    <div class="act-img"><img src="images/actuators/solenoid.png" alt="Solenoid push-pull"></div>
+    <div class="act-img"><img src="images/course-guide/actuators/solenoid.png" alt="Solenoid push-pull"></div>
     <div class="act-pills">
       <span class="act-pill act-pill-cut">impact</span>
     </div>
@@ -151,7 +151,7 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
       <div class="act-title">servo motor</div>
       <div class="act-sub">180°</div>
     </div>
-    <div class="act-img"><img src="images/actuators/servo-motor.png" alt="Servo motor 180"></div>
+    <div class="act-img"><img src="images/course-guide/actuators/servo-motor.png" alt="Servo motor 180"></div>
     <div class="act-pills">
       <span class="act-pill act-pill-cut">stiffness</span>
       <span class="act-pill act-pill-kin">motion</span>
@@ -165,7 +165,7 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
     <div class="act-hdr">
       <div class="act-title">stepper motor</div>
     </div>
-    <div class="act-img"><img src="images/actuators/stepper-motor.jpg" alt="Stepper motor"></div>
+    <div class="act-img"><img src="images/course-guide/actuators/stepper-motor.jpg" alt="Stepper motor"></div>
     <div class="act-pills">
       <span class="act-pill act-pill-cut">friction</span>
       <span class="act-pill act-pill-kin">motion</span>
@@ -177,7 +177,7 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
     <div class="act-hdr">
       <div class="act-title">motorized slider</div>
     </div>
-    <div class="act-img"><img src="images/actuators/motorized-slider.jpg" alt="Motorized slider"></div>
+    <div class="act-img"><img src="images/course-guide/actuators/motorized-slider.jpg" alt="Motorized slider"></div>
     <div class="act-pills">
       <span class="act-pill act-pill-cut">stiffness</span>
       <span class="act-pill act-pill-kin">motion</span>
@@ -188,7 +188,7 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
     <div class="act-hdr">
       <div class="act-title">linear actuator</div>
     </div>
-    <div class="act-img"><img src="images/actuators/linear-actuator.jpg" alt="Linear actuator"></div>
+    <div class="act-img"><img src="images/course-guide/actuators/linear-actuator.jpg" alt="Linear actuator"></div>
     <div class="act-pills">
       <span class="act-pill act-pill-cut">stiffness</span>
       <span class="act-pill act-pill-kin">motion</span>
@@ -215,7 +215,7 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
       <div class="act-title">button</div>
       <div class="act-sub">momentary switch</div>
     </div>
-    <div class="act-img"><img src="images/inputs/button.png" alt="Button momentary switch"></div>
+    <div class="act-img"><img src="images/course-guide/inputs/button.png" alt="Button momentary switch"></div>
     <div class="act-pills">
       <span class="act-pill act-pill-in">digital</span>
       <span class="act-pill act-pill-in">press</span>
@@ -226,7 +226,7 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
       <div class="act-title">joystick</div>
       <div class="act-sub">2-axis + push</div>
     </div>
-    <div class="act-img"><img src="images/inputs/joystick.png" alt="Joystick 2-axis + push"></div>
+    <div class="act-img"><img src="images/course-guide/inputs/joystick.png" alt="Joystick 2-axis + push"></div>
     <div class="act-pills">
       <span class="act-pill act-pill-in">analog</span>
       <span class="act-pill act-pill-in">2-axis</span>
@@ -238,7 +238,7 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
       <div class="act-title">IMU</div>
       <div class="act-sub">accelerometer &amp; gyroscope</div>
     </div>
-    <div class="act-img"><img src="images/inputs/imu.png" alt="IMU accelerometer & gyroscope"></div>
+    <div class="act-img"><img src="images/course-guide/inputs/imu.png" alt="IMU accelerometer & gyroscope"></div>
     <div class="act-pills">
       <span class="act-pill act-pill-in">I2C</span>
       <span class="act-pill act-pill-in">orientation</span>
@@ -250,7 +250,7 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
       <div class="act-title">rotary encoder</div>
       <div class="act-sub">unlimited rotation</div>
     </div>
-    <div class="act-img"><img src="images/inputs/rotary-encoder.png" alt="Rotary encoder unlimited rotation"></div>
+    <div class="act-img"><img src="images/course-guide/inputs/rotary-encoder.png" alt="Rotary encoder unlimited rotation"></div>
     <div class="act-pills">
       <span class="act-pill act-pill-in">digital</span>
       <span class="act-pill act-pill-in">direction &amp; steps</span>
@@ -261,7 +261,7 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
       <div class="act-title">hall encoder</div>
       <div class="act-sub">magnetic sensor</div>
     </div>
-    <div class="act-img"><img src="images/inputs/hall-encoder.png" alt="Hall encoder magnetic sensor"></div>
+    <div class="act-img"><img src="images/course-guide/inputs/hall-encoder.png" alt="Hall encoder magnetic sensor"></div>
     <div class="act-pills">
       <span class="act-pill act-pill-in">magnetic</span>
       <span class="act-pill act-pill-in">rotational position</span>
@@ -272,7 +272,7 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
       <div class="act-title">DC motor &amp; hall encoder</div>
       <div class="act-sub">actuated input / output</div>
     </div>
-    <div class="act-img"><img src="images/inputs/dc-motor-hall-encoder.jpg" alt="DC motor & hall encoder actuated input / output"></div>
+    <div class="act-img"><img src="images/course-guide/inputs/dc-motor-hall-encoder.jpg" alt="DC motor & hall encoder actuated input / output"></div>
     <div class="act-pills">
       <span class="act-pill act-pill-io">I/O</span>
       <span class="act-pill act-pill-in">rotational position</span>

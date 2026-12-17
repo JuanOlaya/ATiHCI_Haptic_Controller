@@ -16,7 +16,7 @@
 
 - **Bambu Studio Preview:** *(Import your `.stl` into Bambu Studio, tick **Enable support** under **Support**, click **Slice plate**, and replace the example screenshot below with your own **Preview** tab showing wall thickness, estimated print time, and auto-generated print supports.)*
 
-![Example Bambu Studio Preview showing Support → Enable support (tree(auto)), Slice plate, and Export plate sliced file (.3mf)](images/bambu-studio-preview.jpg)
+![Example Bambu Studio Preview showing Support → Enable support (tree(auto)), Slice plate, and Export plate sliced file (.3mf)](images/examples/bambu-studio-preview.png)
 
 - **`.3mf` Print File:** *(Click **Export plate sliced file** in Bambu Studio and link the exported `.3mf` file in `cad/` prepared for the Bambu 3D printer.)*
 

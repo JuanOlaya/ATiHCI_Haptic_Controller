@@ -10,14 +10,11 @@
 <body>
   <div class="app">
     <header class="topbar">
-      <div class="title-group">
-        <h1>Haptic Cues Player</h1>
-        <span class="subtitle">p5.js + WebSerial &middot; <code>Haptic_Cues_Manager.ino</code> (115200 baud)</span>
-      </div>
-      <div class="controls">
-        <span id="status-badge" class="status-pill status-preview">Visual Preview Mode</span>
-        <button id="connect-btn" class="btn btn-primary" type="button">Connect Arduino</button>
-        <button id="stop-btn" class="btn btn-stop" type="button">Stop (0)</button>
+      <div class="topbar-row">
+        <div class="title-group">
+          <h1>Haptic Cues Player</h1>
+          <span class="subtitle">p5.js + WebSerial &middot; <code>Haptic_Cues_Manager.ino</code> (115200 baud)</span>
+        </div>
         <button id="sound-btn" class="btn btn-icon btn-sound active" type="button" title="Sound feedback: ON" aria-label="Toggle sound feedback">
           <svg id="sound-icon-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -30,6 +27,11 @@
             <line x1="17" y1="9" x2="23" y2="15"></line>
           </svg>
         </button>
+      </div>
+      <div class="controls">
+        <span id="status-badge" class="status-pill status-preview">Visual Preview Mode</span>
+        <button id="connect-btn" class="btn btn-primary" type="button">Connect Arduino</button>
+        <button id="stop-btn" class="btn btn-stop" type="button">Stop (0)</button>
       </div>
     </header>
 

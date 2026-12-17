@@ -23,7 +23,7 @@ GitBuilding aggregates the parts referenced below (defined in `docs/Parts.yaml`)
 
 - **Breadboard / Wiring Photo:** *(Add a clear top-down photo of your wired circuit in `docs/images/` and embed it here.)*
 
-## Haptic Cue Library & Serial Protocol
+## Haptic Cue Library
 
 Replace the example rows with your implemented haptic cues and tuned parameters (see [Haptic Design Guidelines](haptic-design-guidelines.md) for Apple/Google guidelines and `Haptic_Cues_Manager.ino`, and [Technical Stack](technical-stack.md) for the starter Serial protocol):
 

@@ -20,7 +20,7 @@
 - **Screenshots:** *(Add 1–2 screenshots in `docs/images/` showing how your final video game or interactive experience looks in action.)*
 - **Playable Link or Embedded p5.js App:** *(Below is the starter **Haptic Cues Player** example built in p5.js + WebSerial (`software/p5js/haptic_cues_player/`) for `Haptic_Cues_Manager.ino`. Replace this embed with your team's own p5.js / Three.js `<iframe>` — keeping `allow="serial"` if using WebSerial — or paste a playable link to GitHub Pages, p5.js Web Editor, or itch.io.)*
 
-<div style="border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;margin:12px 0 22px 0;background:#f8fafc;">
+<div style="border:1px solid #000;overflow:hidden;margin:12px 0 22px 0;background:#ccc;">
   <iframe id="hcp-iframe" src="haptic-cues-player/index.html" allow="serial" scrolling="no" title="Interactive Haptic Cues Player (p5.js + WebSerial)" style="display:block;width:100%;height:680px;border:none;overflow:hidden;"></iframe>
 </div>
 <script>

@@ -39,6 +39,24 @@ Designing effective haptic feedback goes beyond turning an actuator on and off. 
 - **Align with visuals & sound:** Pair tactile signals logically with on-screen motion, collisions, or UI events.
 - **User comfort:** Consider intensity levels and allow users to pause or stop continuous feedback cleanly.
 
+## Haptics in Video Games
+
+Apple and Google cover games inside their general guidelines; neither publishes a games-only haptics guide. The most game-oriented public guidance comes from Meta, plus accessibility guidelines that apply to any game.
+
+- **Meta — Haptics Best Practices:** [Haptics: Best practices](https://developers.meta.com/vr/design/haptics-best-practices/) and [Designing Haptics](https://developers.meta.com/vr/documentation/unreal/unreal-haptics-design-guidelines/) (Quest).
+    - Design with four elements: intensity, rhythm, spatiality (where the vibration comes from), and silence.
+    - Leave short pauses between effects so the skin can rest; avoid long, continuous, or overlapping effects.
+    - Use subtle feedback for frequent actions and stronger feedback for rare or critical events.
+    - Never play a haptic without a related visual or audio cue, and keep it in sync.
+    - Choose a goal for each effect: extend perception (feel what is not visible) or build realism (imitate a physical event).
+- **Apple — Designing for Games:** [Apple HIG — Designing for games](https://developer.apple.com/design/human-interface-guidelines/designing-for-games): custom haptic patterns with Core Haptics, also on game controllers; subtle haptics on touch down and touch up make on-screen controls feel responsive.
+- **Consistent haptic vocabulary:** Give each game event its own pattern and do not reuse one pattern for unrelated events; keep the strongest effects for the most important moments so they still stand out.
+- **Accessibility (any platform):** [Xbox Accessibility Guideline 110 — Haptic feedback](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/110) and [Game Accessibility Guidelines — Include toggle / slider for any haptics](https://gameaccessibilityguidelines.com/include-toggle-slider-for-any-haptics/).
+    - Let players turn haptics off and adjust their intensity.
+    - Haptics must never be the only channel for information; some players find vibration uncomfortable or painful, and many devices have no motors.
+- **Research:** Singhal & Schneider, [Juicy Haptic Design: Vibrotactile Embellishments Can Improve Player Experience in Games](https://doi.org/10.1145/3411764.3445463) (CHI 2021) — ten design principles; vibration that repeats what players already see improved enjoyment and immersion in a Breakout study with 38 players.
+- **Game controllers from the browser (p5.js / Three.js):** The Gamepad API [`vibrationActuator.playEffect()`](https://developer.mozilla.org/en-US/docs/Web/API/GamepadHapticActuator/playEffect) drives the rumble motors of a console controller (`dual-rumble`, intensity 0–1, duration in ms); `trigger-rumble` works only in some browsers, so check support first.
+
 ## Haptic Cues Manager (`Haptic_Cues_Manager.ino`)
 
 - **Where to find it:** Included in this repository at `firmware/arduino_uno_r4/Haptic_Cues_Manager/Haptic_Cues_Manager.ino` (ready to open in Arduino IDE) and available online as a [GitHub Gist](https://gist.github.com/JuanOlaya/19d38309abf783e5848dd28bf05e0185).

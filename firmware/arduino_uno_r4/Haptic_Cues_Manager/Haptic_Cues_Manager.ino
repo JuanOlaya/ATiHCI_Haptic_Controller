@@ -4,7 +4,7 @@
 // Haptics Design Principles.
 //
 // Open Serial Monitor at 115200 baud (any line ending works!)
-// Send a number (1-18) to trigger a cue immediately, or 0 to stop.
+// Send a number (1-20) to trigger a cue immediately, or 0 to stop.
 // ============================================================
 
 const int motorPin = 9;
@@ -56,6 +56,19 @@ const Step CHARGE_RELEASE_STEPS[] = {
   {70, 90, false}, {100, 90, false}, {135, 90, false},
   {175, 90, false}, {215, 90, false}, {0, 55, false},
   {255, 85, true}
+};
+
+const Step DECAY_FALL_STEPS[] = {
+  {255, 65, false}, {205, 65, false}, {160, 65, false},
+  {120, 65, false}, {85, 65, false},  {55, 65, false},
+  {30, 60, false}
+};
+
+const Step DOUBLE_SWELL_STEPS[] = {
+  {60, 70, false},  {130, 70, false}, {205, 85, false},
+  {135, 70, false}, {70, 75, false},  {145, 70, false},
+  {225, 80, false}, {255, 90, false}, {175, 75, false},
+  {95, 75, false},  {40, 70, false}
 };
 
 const Step SPIN_STEPS[] = {
@@ -162,12 +175,12 @@ void handleCommand(String input) {
     return;
   }
 
-  if (choice >= 1 && choice <= 18) {
+  if (choice >= 1 && choice <= 20) {
     startCue(choice);
   } else {
     Serial.print("Unknown command: ");
     Serial.println(input);
-    Serial.println("Send 1-18 (or 0 to stop/menu).");
+    Serial.println("Send 1-20 (or 0 to stop/menu).");
   }
 }
 
@@ -268,6 +281,14 @@ void startCue(int cue) {
     case 18:
       Serial.println(">> [18] Power-Up / Spin (Rhythm - Accelerating pulses)");
       applyStep(SPIN_STEPS[0]);
+      break;
+    case 19:
+      Serial.println(">> [19] Decay / Quick Fall (Continuous - Exponential fall)");
+      applyStep(DECAY_FALL_STEPS[0]);
+      break;
+    case 20:
+      Serial.println(">> [20] Double Swell (Continuous - Dual smooth wave)");
+      applyStep(DOUBLE_SWELL_STEPS[0]);
       break;
   }
 }
@@ -397,6 +418,12 @@ void updateCue() {
     case 18:
       advancePattern(SPIN_STEPS, sizeof(SPIN_STEPS) / sizeof(Step));
       break;
+    case 19:
+      advancePattern(DECAY_FALL_STEPS, sizeof(DECAY_FALL_STEPS) / sizeof(Step));
+      break;
+    case 20:
+      advancePattern(DOUBLE_SWELL_STEPS, sizeof(DOUBLE_SWELL_STEPS) / sizeof(Step));
+      break;
   }
 }
 
@@ -420,6 +447,8 @@ void printMenu() {
   Serial.println("  6  - Breathing (Sinusoidal envelope)");
   Serial.println("  7  - Fade In / Fade Out (Linear ramp)");
   Serial.println("  17 - Charge & Release (Slow Rise + Thud)");
+  Serial.println("  19 - Decay / Quick Fall (Exponential fall)");
+  Serial.println("  20 - Double Swell (Dual smooth wave)");
   Serial.println("  10 - Texture: Smooth Road");
   Serial.println("  11 - Texture: Gravel Road");
   Serial.println("  12 - Texture: Cobblestone");
@@ -430,5 +459,5 @@ void printMenu() {
   Serial.println("---------------------------------------------------");
   Serial.println("  0  - Stop & Show Menu");
   Serial.println("===================================================");
-  Serial.println("Type a number (1-18) and press Enter:");
+  Serial.println("Type a number (1-20) and press Enter:");
 }

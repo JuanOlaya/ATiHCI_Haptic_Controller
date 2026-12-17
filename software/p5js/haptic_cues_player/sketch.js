@@ -35,7 +35,9 @@ const CUE_GROUPS = [
     cues: [
       { id: 6,  name: "Breathing" },
       { id: 7,  name: "Fade In / Out" },
-      { id: 17, name: "Charge & Release" }
+      { id: 17, name: "Charge & Release" },
+      { id: 19, name: "Decay / Quick Fall" },
+      { id: 20, name: "Double Swell" }
     ]
   },
   {
@@ -85,7 +87,9 @@ const STEP_TABLES = {
     [210, 40, false], [0, 50, false],
     [240, 40, false], [0, 35, false],
     [255, 65, true]
-  ]
+  ],
+  19: [[255, 65, false], [205, 65, false], [160, 65, false], [120, 65, false], [85, 65, false], [55, 65, false], [30, 60, false]],
+  20: [[60, 70, false], [130, 70, false], [205, 85, false], [135, 70, false], [70, 75, false], [145, 70, false], [225, 80, false], [255, 90, false], [175, 75, false], [95, 75, false], [40, 70, false]]
 };
 
 // --- WebSerial state ---

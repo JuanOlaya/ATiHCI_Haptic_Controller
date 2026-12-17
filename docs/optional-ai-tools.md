@@ -33,11 +33,7 @@
   1. **No dual-boot or heavy virtual machine needed:** Runs a full Ubuntu environment directly alongside your Windows tools (Arduino IDE, Autodesk Fusion, VS Code) with much lower RAM/CPU overhead.
   2. **Native GUI & seamless file access:** Supports Linux graphical simulation tools (such as RViz2 and Gazebo) out of the box via WSLg while sharing files directly with your Windows workspace.
 
-## 3. AI-Assisted Workflows <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.72em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span>
-
-Any AI-assisted work follows the BHT AI Guideline rules in the box at the top of this page.
-
-### Autodesk Fusion MCP Server (AI CAD Assistance) <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.74em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span>
+## 3. Autodesk Fusion MCP Server (AI CAD Assistance) <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.72em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span>
 
 - **Documentation:** [Autodesk Fusion Desktop MCP Server](https://help.autodesk.com/view/ADSKMCP/ENU/?guid=ADSKMCP_FusionDesktopMcp_autodesk_fusion_mcp_server_html)
 - **Strictly optional:** Autodesk Fusion is used directly without AI in this course; connecting an MCP client is completely voluntary.

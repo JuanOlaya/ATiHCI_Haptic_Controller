@@ -22,16 +22,6 @@ CustomCategories:
 Navigation:
   - Title: "Project Overview"
     Link: index.html
-  - Title: "Concept & Haptic Interaction"
-    Link: concept-haptic-interaction.md
-  - Title: "Electronics & Software"
-    Link: electronics-software.md
-  - Title: "3D Modelling & Assembly"
-    Link: 3d-modelling-assembly.md
-  - Title: "Bill of Materials"
-    Link: index_BOM.html
-  - Title: "Demo & Results"
-    Link: demo-results.md
   - Title: "Project Requirements"
     Link: project-requirements.md
   - Title: "Haptic Controller Categorization"
@@ -42,6 +32,16 @@ Navigation:
     Link: lab-components.md
   - Title: "Repository & Workflow"
     Link: repository-workflow.md
+  - Title: "Concept & Haptic Interaction"
+    Link: concept-haptic-interaction.md
+  - Title: "Electronics & Software"
+    Link: electronics-software.md
+  - Title: "3D Modelling & Assembly"
+    Link: 3d-modelling-assembly.md
+  - Title: "Bill of Materials"
+    Link: index_BOM.html
+  - Title: "Demo & Results"
+    Link: demo-results.md
 
 ExtraPagesForPDF:
   - project-requirements.md

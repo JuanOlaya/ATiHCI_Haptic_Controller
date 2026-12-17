@@ -40,8 +40,8 @@ Project development is tracked using **GitHub Milestones & Issues** (`M1`–`M6`
       <td>First 3D-printed housing (two hollow halves, M3 inserts/screws) &amp; working features</td>
     </tr>
     <tr style="background:#fffbeb;">
-      <td><strong>Exam</strong></td>
-      <td>Course exam (after M3: First iteration)</td>
+      <td>Exam</td>
+      <td>Course exam</td>
       <td class="bom-qty">20%</td>
     </tr>
     <tr>

@@ -6,7 +6,7 @@ Project documentation template and course reference for designing, prototyping, 
 
 *(Replace this section with a short description of your haptic controller concept, the target video game or interactive experience, your user input(s), and at least **two different kinds of haptic output**. You can also embed a hero photo of your finished controller here.)*
 
-## Project Documentation *(Editable — Student Deliverables)*
+## Project Deliverables *(Editable)*
 
 Edit these pages and `docs/Parts.yaml` to document your controller. GitBuilding automatically aggregates every referenced part into the unified [Bill of Materials]{BOM}:
 

@@ -6,16 +6,7 @@ Project documentation template and course reference for designing, prototyping, 
 
 *(Replace this section with a short description of your haptic controller concept, the target video game or interactive experience, your user input(s), and at least **two different kinds of haptic output**. You can also embed a hero photo of your finished controller here.)*
 
-## Project Deliverables *(Editable)*
-
-Edit these pages and `docs/Parts.yaml` to document your controller. GitBuilding automatically aggregates every referenced part into the unified [Bill of Materials]{BOM}:
-
-- [Concept & Haptic Interaction](concept-haptic-interaction.md){step} — Concept & goal, Related Work, Haptic Interaction Mapping table, and low-fidelity cardboard prototype.
-- [Electronics & Software](electronics-software.md){step} — Hardware components (`Parts.yaml`), wiring, optional pin mapping & KiCad schematic, Haptic Cue Library, Arduino code, and visual/interactive prototype.
-- [3D Modelling & Assembly](3d-modelling-assembly.md){step} — Autodesk Fusion 3D model (two hollow halves, M3 screws & threaded inserts), Bambu Studio preview, 3D printing, and internal assembly.
-- [Demo & Results](demo-results.md){step} — Final photos (hands-on interaction + internal hardware), demo video, peer-testing observations, GLASBOX credit, and `AI_USAGE.md`.
-
-## Course Reference *(Read-Only Course Guides)*
+## Course Reference *(Read-Only)*
 
 Do not edit these reference pages during the semester (optional: remove them from `docs/buildconf.yaml` before publishing a standalone portfolio):
 
@@ -24,3 +15,13 @@ Do not edit these reference pages during the semester (optional: remove them fro
 - **Tools & Workflows:** [Technical Stack](technical-stack.md) (core tools, Fusion/GLASBOX/Serial workflows, optional tools, and BHT Berlin AI guidelines)
 - **Lab Hardware:** [Lab Components](lab-components.md) (and `electronics/inventory.md` for the Starter Kit checklist)
 - **Git, CI/CD & Automatic BOM:** [Repository & Workflow](repository-workflow.md)
+
+## Project Deliverables *(Editable)*
+
+Edit these pages and `docs/Parts.yaml` to document your controller. GitBuilding automatically aggregates every referenced part into the unified [Bill of Materials]{BOM}:
+
+- [Concept & Haptic Interaction](concept-haptic-interaction.md){step} — Concept & goal, Related Work, Haptic Interaction Mapping table, and low-fidelity cardboard prototype.
+- [Electronics & Software](electronics-software.md){step} — Hardware components (`Parts.yaml`), wiring, optional pin mapping & KiCad schematic, Haptic Cue Library, Arduino code, and visual/interactive prototype.
+- [3D Modelling & Assembly](3d-modelling-assembly.md){step} — Autodesk Fusion 3D model (two hollow halves, M3 screws & threaded inserts), Bambu Studio preview, 3D printing, and internal assembly.
+- [Bill of Materials]{BOM} — Unified hardware table and downloadable CSV automatically generated from `docs/Parts.yaml` and the pages above.
+- [Demo & Results](demo-results.md){step} — Final photos (hands-on interaction + internal hardware), demo video, peer-testing observations, GLASBOX credit, and `AI_USAGE.md`.

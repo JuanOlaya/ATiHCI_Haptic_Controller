@@ -15,7 +15,12 @@ GitBuilding aggregates the parts referenced below (defined in `docs/Parts.yaml`)
 
 - **Breadboard / Wiring Photo:** *(Add a clear top-down photo of your wired circuit in `docs/images/` and embed it here.)*
 - **Pin Mapping** <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> — *(List which microcontroller pins connect to each input, actuator, driver, and external DC power supply with shared `GND`.)*
-- **KiCad Schematic** <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> — Starter reference schematic: `electronics/haptic_controller.kicad_sch` ([View in KiCanvas](https://kicanvas.org/?github=https://github.com/JuanOlaya/advanced-topics-in-hci/blob/main/electronics/haptic_controller.kicad_sch)). *(Replace with your team's schematic and optional `electronics/schematic.pdf`.)*
+- **KiCad Schematic** <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> — Starter reference schematic: `electronics/haptic_controller.kicad_sch` ([Open fullscreen in KiCanvas](https://kicanvas.org/?github=https://github.com/JuanOlaya/advanced-topics-in-hci/blob/main/electronics/haptic_controller.kicad_sch)). *(Replace `electronics/haptic_controller.kicad_sch` with your team's schematic and optional `electronics/schematic.pdf`.)*
+
+<script type="module" src="https://kicanvas.org/kicanvas/kicanvas.js"></script>
+<div style="border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;margin:12px 0 20px 0;background:#ffffff;">
+  <kicanvas-embed src="electronics/haptic_controller.kicad_sch" theme="kicad" controls="basic" style="display:block;width:100%;height:460px;"></kicanvas-embed>
+</div>
 
 ## Haptic Cue Library & Serial Protocol
 

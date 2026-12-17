@@ -5,7 +5,7 @@
   (uuid "a1b2c3d4-0001-4000-8000-000000000001")
   (paper "A4")
   (title_block
-    (title "Haptic Controller - Starter Schematic (Arduino UNO R4 + Iduino Vibromotor)")
+    (title "Starter Schematic (Arduino + Vibromotor)")
     (date "2026-12-17")
     (rev "1.0")
     (company "BHT Berlin - Advanced Topics in HCI")

@@ -13,7 +13,7 @@ GitBuilding aggregates the parts referenced below (defined in `docs/Parts.yaml`)
 
 ## Wiring & Circuit Documentation
 
-- **KiCad Schematic** <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> — Starter reference schematic: `electronics/haptic_controller.kicad_sch` ([Open fullscreen in KiCanvas](https://kicanvas.org/?github=https://github.com/JuanOlaya/advanced-topics-in-hci/blob/main/electronics/haptic_controller.kicad_sch)). *(Replace `electronics/haptic_controller.kicad_sch` with your team's schematic and optional `electronics/schematic.pdf`.)*
+- **KiCad Schematic** <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> — Starter Schematic (Arduino + Vibromotor): `electronics/haptic_controller.kicad_sch` ([Open fullscreen in KiCanvas](https://kicanvas.org/?github=https://github.com/JuanOlaya/advanced-topics-in-hci/blob/main/electronics/haptic_controller.kicad_sch)). *(Replace `electronics/haptic_controller.kicad_sch` with your team's schematic and optional `electronics/schematic.pdf`.)*
 
 <script>try{localStorage.setItem("kc:prefs:theme",JSON.stringify({val:"kicad"}));}catch(e){}</script>
 <script type="module" src="https://kicanvas.org/kicanvas/kicanvas.js"></script>

@@ -62,7 +62,7 @@ Apple and Google cover games inside their general guidelines; neither publishes 
 - **Where to find it:** Included in this repository at `firmware/arduino_uno_r4/Haptic_Cues_Manager/Haptic_Cues_Manager.ino` (ready to open in Arduino IDE) and available online as a [GitHub Gist](https://gist.github.com/JuanOlaya/19d38309abf783e5848dd28bf05e0185).
 - **Non-blocking architecture (`millis()`):** Uses `millis()` instead of `delay()`, so the Arduino loop stays responsive to new Serial commands or sensor inputs while a haptic pattern is playing.
 - **Instant cue interruption:** Sending a new number (`1`–`20`) over Serial Monitor at `115200 baud` immediately interrupts the active cue and starts the new one (works with or without a newline ending); sending `0` stops the motor and reprints the menu.
-- **Wiring:** Drives a PWM vibration motor module on pin `9` (`motorPin = 9`) and mirrors warning/error pulses on the onboard LED (`ledPin = 13`) to demonstrate visual-haptic synchronization.
+- **Wiring:** Drives a PWM vibration motor module on pin `9` (`motorPin = 9`) and mirrors warning/error pulses on the onboard LED (`ledPin = 13`) to demonstrate visual-haptic synchronization — see the Starter Schematic (Arduino + Vibromotor) in [Electronics & Haptic Cues](electronics-software.md#wiring-circuit-documentation).
 - **Interactive WebSerial Player (p5.js):** Try all 20 cues live (with real-time PWM waveform, sound feedback, and optional WebSerial connection to your Arduino UNO R4 in Chrome/Edge) in [Demo & Results](demo-results.md#interactive-experience-video-game) (source code in `software/p5js/haptic_cues_player/`).
 
 ### Mapping Guidelines to `Haptic_Cues_Manager.ino`

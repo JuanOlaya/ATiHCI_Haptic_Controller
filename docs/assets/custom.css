@@ -165,3 +165,56 @@ p > img:only-child:hover {
 .gb-lightbox-close:hover {
     background: rgba(30, 41, 59, 0.95);
 }
+
+/* Collapsible Milestones & Issues list (repository-workflow.md) */
+.ms-issues {
+    margin: 16px 0 24px 0;
+}
+
+.ms-issues details {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    background: #ffffff;
+}
+
+.ms-issues summary {
+    cursor: pointer;
+    padding: 10px 14px;
+    background: #f8fafc;
+    border-radius: 6px;
+    color: #0f172a;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.ms-issues summary,
+.ms-issues summary strong {
+    font-size: 0.95rem;
+}
+
+.ms-issues details[open] summary {
+    border-bottom: 1px solid #e2e8f0;
+    border-radius: 6px 6px 0 0;
+}
+
+.ms-issues .ms-count {
+    float: right;
+    font-size: 0.82rem;
+    color: #64748b;
+}
+
+.ms-issues ul {
+    margin: 10px 0 4px 0;
+    padding: 0 14px 0 34px;
+    font-size: 0.9rem;
+}
+
+.ms-issues li {
+    margin: 4px 0;
+}
+
+.ms-issues .ms-link {
+    margin: 4px 14px 12px 14px;
+    font-size: 0.85rem;
+}

@@ -30,6 +30,11 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
   gap: 12px;
   margin: 10px 0 22px 0;
 }
+@media screen and (min-width: 1100px) {
+  .act-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 .act-card {
   display: flex;
   flex-direction: column;
@@ -286,16 +291,35 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
 
 ## Microcontrollers & Boards
 
-- [Arduino UNO R4](Parts.yaml#Arduino_UNO_R4){Qty: 1, Cat: Electronics} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span>
+- [Arduino UNO R4](Parts.yaml#Arduino_UNO_R4){Qty: 5, Cat: Electronics} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span>
 - [ESP32](Parts.yaml#ESP32){Qty: 2, Cat: Electronics}
 - [ESP32 Extension Board](Parts.yaml#ESP32_Extension_Board){Qty: 1, Cat: Electronics}
+- [Arduino UNO R4 WiFi (RA4M1 + ESP32-S3)](Parts.yaml#Arduino_UNO_R4_WiFi){Qty: 8, Cat: Electronics}
+- [Electronic Fun Kit (breadboard, LEDs, resistors, potentiometers)](Parts.yaml#Electronic_Fun_Kit){Qty: 1, Cat: Electronics}
 
 ## Haptic Actuators & Audio Outputs
 
-- [Iduino Vibration Motor Module (TC-9520268)](Parts.yaml#Vibration_Motor_Iduino){Qty: 10, Cat: Electronics} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span>
+- [Iduino Vibration Motor Module (TC-9520268)](Parts.yaml#Vibration_Motor_Iduino){Qty: 14, Cat: Electronics} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span>
 - [MG90S Micro Servo Motor](Parts.yaml#Micro_Servo_MG90S){Qty: 3, Cat: Electronics}
 - [Waveshare N20 DC Gear Motor with Hall Encoder](Parts.yaml#N20_Gear_Motor_Encoder){Qty: 3, Cat: Electronics}
 - [Mono Enclosed Speaker (3W, 4 Ohm)](Parts.yaml#Mono_Speaker_3W){Qty: 2, Cat: Electronics}
+- [Mini Fan 25×25×7 mm (5V DC, Dupont)](Parts.yaml#Fan_25mm_5V){Qty: 7, Cat: Electronics}
+- [Mini Fan 30×30×7 mm (5V DC, Dupont)](Parts.yaml#Fan_30mm_5V){Qty: 7, Cat: Electronics}
+- [Vibration Motor 11 × 6 × 4.6 mm](Parts.yaml#Vibration_Motor_11x6mm){Qty: 5, Cat: Electronics}
+- [Mini Vibration Motor (unbalanced mass, type C)](Parts.yaml#Vibration_Motor_Mini_C){Qty: 11, Cat: Electronics}
+- [Mini Vibration Motor (unbalanced mass, type D)](Parts.yaml#Vibration_Motor_Mini_D){Qty: 3, Cat: Electronics}
+- [Mini Vibration Motor (unbalanced mass, type F)](Parts.yaml#Vibration_Motor_Mini_F){Qty: 5, Cat: Electronics}
+- [Vibration Motor 12 V, Ø 28 mm (unbalanced mass)](Parts.yaml#Vibration_Motor_12V_28mm){Qty: 2, Cat: Electronics}
+- [Vibration Motor 3 V, 150 mA, 10,000 rpm](Parts.yaml#Vibration_Motor_3V_150mA){Qty: 1, Cat: Electronics}
+- [DC Vibration Motor 2.4 V, 100 mA, 13,000 rpm](Parts.yaml#Vibration_Motor_2V4_100mA){Qty: 1, Cat: Electronics}
+- [DC Vibration Motor 2.7 V, 65 mA, 14,000 rpm (SMD)](Parts.yaml#Vibration_Motor_2V7_65mA_SMD){Qty: 1, Cat: Electronics}
+- [Fan 30 × 30 × 10 mm (developer boards)](Parts.yaml#Fan_30mm_10mm_Reichelt){Qty: 5, Cat: Electronics}
+- [Fan 40 × 40 × 20 mm (PWM controllable)](Parts.yaml#Fan_40mm_PWM){Qty: 2, Cat: Electronics}
+- [PWM Servo Motor up to 20 kg·cm](Parts.yaml#Servo_20kg){Qty: 8, Cat: Electronics}
+- [Stepper Motor NEMA 17 (1.8°, 1.5 A, 3.3 V)](Parts.yaml#Stepper_NEMA17){Qty: 1, Cat: Electronics}
+- [Modelcraft Gear Motor 12 V, 5:1](Parts.yaml#Gear_Motor_12V_Modelcraft){Qty: 1, Cat: Electronics}
+- [DC Motor 41.3 mm, 6 V DC (RF-370)](Parts.yaml#DC_Motor_370_6V){Qty: 1, Cat: Electronics}
+- [385 DC Motor (6–24 V)](Parts.yaml#DC_Motor_385){Qty: 1, Cat: Electronics}
 
 ## User Inputs & Sensors
 
@@ -311,28 +335,86 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
 - [Button Cap Ø13mm — Yellow](Parts.yaml#Button_Cap_Yellow){Qty: 15, Cat: Electronics}
 - [Button Cap Ø13mm — Red](Parts.yaml#Button_Cap_Red){Qty: 15, Cat: Electronics}
 - [Button Cap Ø13mm — Black](Parts.yaml#Button_Cap_Black){Qty: 15, Cat: Electronics}
+- [Arcade Joystick 8-Way (78.2 mm, red)](Parts.yaml#Arcade_Joystick_8way){Qty: 1, Cat: Electronics}
+- [Joystick Module (2-axis + push)](Parts.yaml#Joystick_Module){Qty: 8, Cat: Electronics}
+- [Arcade Button with Microswitch — Red](Parts.yaml#Arcade_Button_Red){Qty: 5, Cat: Electronics}
+- [Arcade Button with Microswitch — Blue](Parts.yaml#Arcade_Button_Blue){Qty: 5, Cat: Electronics}
+- [Arcade Button with Microswitch — Yellow](Parts.yaml#Arcade_Button_Yellow){Qty: 5, Cat: Electronics}
+- [Arcade Button with Microswitch — White](Parts.yaml#Arcade_Button_White){Qty: 5, Cat: Electronics}
+- [Arcade Button with Microswitch — Black](Parts.yaml#Arcade_Button_Black){Qty: 5, Cat: Electronics}
+- [Arcade Button with Microswitch — Green](Parts.yaml#Arcade_Button_Green){Qty: 5, Cat: Electronics}
+- [Push Switch 1A-250V, 1× On (red)](Parts.yaml#Push_Switch_1A_Red){Qty: 5, Cat: Electronics}
+- [Push Button 0.1A-24VAC, 1× On (red)](Parts.yaml#Push_Button_0_1A_Red){Qty: 5, Cat: Electronics}
+- [Push Switch 0.2A-60VDC, 1× On (red)](Parts.yaml#Push_Switch_0_2A_Red){Qty: 5, Cat: Electronics}
+- [Multimec Push Button (no LED, PCB mount)](Parts.yaml#Multimec_Button){Qty: 25, Cat: Electronics}
+- [Cap for Multimec 3F Button — Round, Red](Parts.yaml#Multimec_Cap_Red){Qty: 5, Cat: Electronics}
+- [Cap for Multimec 3F Button — Round, Yellow](Parts.yaml#Multimec_Cap_Yellow){Qty: 5, Cat: Electronics}
+- [Cap for Multimec 3F Button — Round, Green](Parts.yaml#Multimec_Cap_Green){Qty: 5, Cat: Electronics}
+- [Cap for Multimec 3F Button — Round, Blue](Parts.yaml#Multimec_Cap_Blue){Qty: 5, Cat: Electronics}
+- [Cap for Multimec 3F Button — Round, Black](Parts.yaml#Multimec_Cap_Black){Qty: 5, Cat: Electronics}
+- [Coded Rotary Switch Module](Parts.yaml#Coded_Rotary_Switch){Qty: 2, Cat: Electronics}
+- [AS5048A Magnetic Rotary Encoder (PWM / SPI)](Parts.yaml#Magnetic_Encoder_AS5048A){Qty: 1, Cat: Electronics}
+- [Adafruit 9-DOF LSM9DS1 IMU (STEMMA QT)](Parts.yaml#IMU_LSM9DS1){Qty: 1, Cat: Electronics}
 
 ## Motor Drivers, Power & Passive Components
 
 - [TB6612FNG Dual Motor Driver](Parts.yaml#Motor_Driver_TB6612FNG){Qty: 2, Cat: Electronics}
 - [Adafruit MOSFET Driver Breakout (AO3406 + 1N4007)](Parts.yaml#MOSFET_Driver_Adafruit){Qty: 1, Cat: Electronics}
 - [I2C Logic Level Converter (3.3V / 5V)](Parts.yaml#I2C_Level_Converter){Qty: 1, Cat: Electronics}
-- [2N2222A NPN Bipolar Transistor](Parts.yaml#Transistor_2N2222A){Qty: 3, Cat: Electronics}
+- [2N2222A NPN Bipolar Transistor](Parts.yaml#Transistor_2N2222A){Qty: 23, Cat: Electronics}
 - [1N4148 Switching Diode](Parts.yaml#Diode_1N4148){Qty: 3, Cat: Electronics}
 - [Metal Film Resistor 680 Ohm](Parts.yaml#Resistor_680_Ohm){Qty: 3, Cat: Electronics}
 - [Electrolytic Capacitor 1000 uF 16V](Parts.yaml#Capacitor_1000uF){Qty: 1, Cat: Electronics}
 - [Electrolytic Capacitor 470 uF 25V](Parts.yaml#Capacitor_470uF){Qty: 3, Cat: Electronics}
 - [External DC Power Supply](Parts.yaml#External_Power_Supply){Qty: 1, Cat: Electronics}
 - [Half-Size Solderless Breadboard](Parts.yaml#Breadboard_400){Qty: 1, Cat: Electronics}
+- [L298N Dual H-Bridge Motor Driver Module](Parts.yaml#Motor_Driver_L298N){Qty: 10, Cat: Electronics}
+- [Makeblock MegaPi Stepper Motor Driver V1 (DRV8825)](Parts.yaml#Stepper_Driver_MegaPi_DRV8825){Qty: 2, Cat: Electronics}
+- [DC Barrel Jack Coupler 5.5×2.1 mm (Screw Terminal)](Parts.yaml#DC_Barrel_Jack_Terminal){Qty: 10, Cat: Electronics}
+- [Flat Receptacle 2.8 mm, Partially Insulated, Red (100 pcs)](Parts.yaml#Flat_Receptacle_2_8mm){Qty: 1, Cat: Electronics}
+- [Heat-Shrink Tubing Assortment (2:1, 160 pcs)](Parts.yaml#Heat_Shrink_Assortment){Qty: 1, Cat: Material}
 - [Pin Jumper Wire Set](Parts.yaml#Jumper_Wires_Kit){Qty: 5, Cat: Electronics} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span>
-- [USB-C Data Cable](Parts.yaml#USB_C_Data_Cable){Qty: 1, Cat: Electronics} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span>
+- [USB-C Data Cable](Parts.yaml#USB_C_Data_Cable){Qty: 5, Cat: Electronics} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span>
+- [Arduino Motor Shield (L298)](Parts.yaml#Arduino_Motor_Shield_L298){Qty: 8, Cat: Electronics}
+- [Stepper Motor Driver ST-A4988](Parts.yaml#Stepper_Driver_A4988){Qty: 1, Cat: Electronics}
+- [DRV8825 StepStick Stepper Motor Driver](Parts.yaml#Stepper_Driver_DRV8825_StepStick){Qty: 1, Cat: Electronics}
+- [Lab Power Supply 1–32 V, 0–15 A (programmable)](Parts.yaml#Lab_Power_Supply_32V_15A){Qty: 1, Cat: Electronics}
+- [12 V / 6 A DC Power Supply (Peltier module)](Parts.yaml#Power_Supply_12V_6A){Qty: 2, Cat: Electronics}
+- [Delock 65421 DC Jack 5.5 mm to 2-Wire Adapter](Parts.yaml#DC_Jack_Adapter_Delock){Qty: 2, Cat: Electronics}
+- [Metal Film Resistor 220 Ohm (0207, 0.6 W)](Parts.yaml#Resistor_220_Ohm){Qty: 20, Cat: Electronics}
+- [Solderless Breadboard (830 tie-points)](Parts.yaml#Breadboard_830){Qty: 12, Cat: Electronics}
+- [Renkforce Jumper Wires M-M, 30 cm (40 pcs)](Parts.yaml#Jumper_Wires_MM_30cm){Qty: 5, Cat: Electronics}
+- [Renkforce Jumper Wires M-F, 30 cm (40 pcs)](Parts.yaml#Jumper_Wires_MF_30cm){Qty: 6, Cat: Electronics}
+- [Renkforce Jumper Wires F-F, 30 cm (40 pcs)](Parts.yaml#Jumper_Wires_FF_30cm){Qty: 2, Cat: Electronics}
+- [Renkforce Jumper Wires M-M, 60 cm (40 pcs)](Parts.yaml#Jumper_Wires_MM_60cm){Qty: 3, Cat: Electronics}
+- [Renkforce Jumper Wires M-F, 60 cm (40 pcs)](Parts.yaml#Jumper_Wires_MF_60cm){Qty: 3, Cat: Electronics}
+- [Renkforce Jumper Wires F-F, 60 cm (40 pcs)](Parts.yaml#Jumper_Wires_FF_60cm){Qty: 2, Cat: Electronics}
+- [Breadboard to JST GH Cable, 6-Pin (1.25 mm pitch)](Parts.yaml#Cable_JST_GH_6pin){Qty: 4, Cat: Electronics}
+- [JR Servo Cable 3 × 0.25 mm², 10 m (twisted)](Parts.yaml#Cable_JR_Twisted_10m){Qty: 5, Cat: Material}
+- [JR Servo Cable 3 × 0.25 mm², 10 m (flat)](Parts.yaml#Cable_JR_Flat_10m){Qty: 1, Cat: Material}
+- [Mcdodo CA-4770 USB-C to USB-C Cable (65 W, 1.2 m)](Parts.yaml#USB_C_Cable_Mcdodo){Qty: 4, Cat: Electronics}
+- [USB Cable USB-A / USB-C to USB-C (black)](Parts.yaml#USB_Charging_Cable_A_C){Qty: 8, Cat: Electronics}
+- [Test Lead 1.0 mm², 1.0 m, Red (shrouded)](Parts.yaml#Test_Lead_Red){Qty: 1, Cat: Tool}
+- [Test Lead 1.0 mm², 1.0 m, Black (shrouded)](Parts.yaml#Test_Lead_Black){Qty: 1, Cat: Tool}
+- [Joy-it Alligator Clip Cables (COM-KROKO-50)](Parts.yaml#Alligator_Clips_Joyit){Qty: 1, Cat: Electronics}
 
 ## Fasteners & Mechanical
 
-- [M3 x 10 mm Machine Screw (Standard)](Parts.yaml#M3_Screw_10mm){Qty: 1, Cat: Fastener} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span>
+- [M3 x 10 mm Machine Screw (Standard)](Parts.yaml#M3_Screw_10mm){Qty: 70, Cat: Fastener} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span>
 - [M3 Heat-Set Brass Threaded Insert (Standard)](Parts.yaml#M3_Threaded_Insert){Qty: 1, Cat: Fastener} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span>
 - [M2 Machine Screw & Heat-Set Threaded Insert (Optional)](Parts.yaml#M2_Screw_And_Insert){Qty: 1, Cat: Fastener}
 - [M4 Machine Screw & Heat-Set Threaded Insert (Optional)](Parts.yaml#M4_Screw_And_Insert){Qty: 1, Cat: Fastener}
+- [M3 × 6 mm Socket Head Cap Screw (DIN 912, blackened)](Parts.yaml#M3_Screw_6mm){Qty: 70, Cat: Fastener}
+- [M3 × 8 mm Socket Head Cap Screw (DIN 912, blackened)](Parts.yaml#M3_Screw_8mm){Qty: 70, Cat: Fastener}
+- [M3 × 16 mm Socket Head Cap Screw (DIN 912, blackened)](Parts.yaml#M3_Screw_16mm){Qty: 70, Cat: Fastener}
+- [M3 × 5 mm Cheese Head Screw (Phillips PH1)](Parts.yaml#M3_Screw_5mm_Phillips){Qty: 30, Cat: Fastener}
+- [M3 × 16 mm Countersunk Screw (hex socket, blackened)](Parts.yaml#M3_Screw_16mm_Countersunk){Qty: 30, Cat: Fastener}
+- [M3 Hex Nut (DIN 934, stainless A2, 100 pcs)](Parts.yaml#M3_Hex_Nut){Qty: 1, Cat: Fastener}
+- [M2.5 × 10 mm Cheese Head Screw (Phillips PH1)](Parts.yaml#M2_5_Screw_10mm){Qty: 30, Cat: Fastener}
+- [M2.5 × 3 mm Countersunk Screw (Phillips PH1, blackened)](Parts.yaml#M2_5_Screw_3mm_Countersunk){Qty: 30, Cat: Fastener}
+- [M2.5 Hex Nut (H 2 mm, 5 mm)](Parts.yaml#M2_5_Hex_Nut){Qty: 60, Cat: Fastener}
+- [Shaft Coupling 6 mm (Aluminium)](Parts.yaml#Shaft_Coupling_6mm){Qty: 1, Cat: Fastener}
+- [Makeblock Mounting Flange for Ø 4 mm Shaft (2 pcs)](Parts.yaml#Mounting_Flange_4mm_Makeblock){Qty: 1, Cat: Fastener}
 
 ## Tools & Measurement
 
@@ -342,3 +424,9 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
 - [Hot Glue Gun](Parts.yaml#Hot_Glue_Gun){Qty: 1, Cat: Tool}
 - [Craft Knife & Cutting Mat](Parts.yaml#Craft_Knife){Qty: 1, Cat: Tool}
 - [M3 Hex / Phillips Screwdriver](Parts.yaml#Screwdriver_Hex){Qty: 1, Cat: Tool}
+- [PCE ESI-100 Cordless Soldering Iron (0–480 °C, 8 W)](Parts.yaml#Soldering_Iron_PCE_ESI100){Qty: 2, Cat: Tool}
+- [PCE-DT 50 Tachometer](Parts.yaml#Tachometer_PCE_DT50){Qty: 1, Cat: Tool}
+- [KNIPEX 97 21 215 C Crimping Pliers](Parts.yaml#Crimping_Pliers_Knipex){Qty: 1, Cat: Tool}
+- [Phillips Screwdriver PH0 (50 mm blade)](Parts.yaml#Screwdriver_Phillips_PH0){Qty: 2, Cat: Tool}
+- [UNI-T UT131B Digital Multimeter](Parts.yaml#Multimeter_UNI_T_UT131B){Qty: 5, Cat: Tool}
+- [Caliper 150 mm (analog / digital, plastic)](Parts.yaml#Caliper_Plastic_150mm){Qty: 2, Cat: Tool}

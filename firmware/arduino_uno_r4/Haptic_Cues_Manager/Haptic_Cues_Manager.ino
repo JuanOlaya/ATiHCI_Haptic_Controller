@@ -33,23 +33,23 @@ struct Step {
 
 // --- Transient / Selection & Impact cues (Apple HIG: Transient / Android: Crisp feedback) ---
 const Step CLICK_STEPS[] = {
-  {255, 35, false}
+  {255, 65, false}
 };
 
 const Step DOUBLE_CLICK_STEPS[] = {
-  {255, 35, false}, {0, 60, false}, {255, 35, false}
+  {255, 65, false}, {0, 80, false}, {255, 65, false}
 };
 
 const Step LIGHT_IMPACT_STEPS[] = {
-  {140, 25, false}
+  {155, 55, false}
 };
 
 const Step MEDIUM_IMPACT_STEPS[] = {
-  {200, 50, false}
+  {205, 80, false}
 };
 
 const Step HEAVY_IMPACT_STEPS[] = {
-  {255, 90, false}
+  {255, 130, false}
 };
 
 const Step CHARGE_RELEASE_STEPS[] = {
@@ -436,9 +436,9 @@ void printMenu() {
   Serial.println("  1  - Click (Selection)");
   Serial.println("  2  - Double Click (Confirmation)");
   Serial.println("  8  - Tick-Tick Navigation (Detents)");
-  Serial.println("  14 - Light Impact (140 PWM, 25 ms)");
-  Serial.println("  16 - Medium Impact (200 PWM, 50 ms)");
-  Serial.println("  15 - Heavy Impact (255 PWM, 90 ms)");
+  Serial.println("  14 - Light Impact (155 PWM, 55 ms)");
+  Serial.println("  16 - Medium Impact (205 PWM, 80 ms)");
+  Serial.println("  15 - Heavy Impact (255 PWM, 130 ms)");
   Serial.println(" [Notifications - Semantic Feedback]");
   Serial.println("  4  - Success (Rising 3-step)");
   Serial.println("  13 - Warning (2 medium pulses + LED)");

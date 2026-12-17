@@ -64,8 +64,8 @@ const CUE_GROUPS = [
 
 // Exact step tables matching Haptic_Cues_Manager.ino
 const STEP_TABLES = {
-  1:  [[255, 35, false]],
-  2:  [[255, 35, false], [0, 60, false], [255, 35, false]],
+  1:  [[255, 65, false]],
+  2:  [[255, 65, false], [0, 80, false], [255, 65, false]],
   3:  [[255, 50, false], [0, 70, false], [220, 60, false]],
   4:  [[100, 60, false], [180, 60, false], [255, 80, false]],
   5:  [[255, 40, true], [0, 50, false], [255, 40, true], [0, 50, false], [255, 40, true], [0, 50, false]],
@@ -76,9 +76,9 @@ const STEP_TABLES = {
     [255, 80, false], [0, 80, false], [255, 80, false], [0, 80, false], [255, 80, false]
   ],
   13: [[190, 55, true], [0, 90, false], [190, 55, true]],
-  14: [[140, 25, false]],
-  15: [[255, 90, false]],
-  16: [[200, 50, false]],
+  14: [[155, 55, false]],
+  15: [[255, 130, false]],
+  16: [[205, 80, false]],
   17: [[70, 90, false], [100, 90, false], [135, 90, false], [175, 90, false], [215, 90, false], [0, 55, false], [255, 85, true]],
   18: [
     [110, 55, false], [0, 120, false],

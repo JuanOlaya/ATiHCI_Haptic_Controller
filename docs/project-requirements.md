@@ -15,6 +15,8 @@ Every semester project in **Advanced Topics in Human Computer Interaction (ATiHC
 
 ## Grading & Delivery Guidelines
 
+Development is iterative: your concept and prototype are expected to change from milestone to milestone. Each milestone builds on what you learned from testing, peer feedback, and lecturer reviews, so changing the concept, haptic mapping, or housing after a review is normal. Document what changed and why (see the Concept Changes log in [Concept & Haptic Interaction](concept-haptic-interaction.md)).
+
 Project development is tracked using **GitHub Milestones & Issues** (`M1`–`M6`), alongside the course exam:
 
 <table class="bom-table">

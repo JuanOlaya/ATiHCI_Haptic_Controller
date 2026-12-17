@@ -2,6 +2,8 @@
 
 *(Template — replace the italicized prompts and example rows below with your team's concept, related work, haptic interaction mapping, and low-fidelity prototype. See [Project Requirements](project-requirements.md), [Haptic Controller Categorization](haptic-categorization.md), and [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html) for reference.)*
 
+*(This page describes your current concept. Update it as the concept changes during the semester and record each change in the Concept Changes log at the end.)*
+
 ## Concept & Goal
 
 - **Target Experience & Users:** *(Describe the video game or interactive experience and who it is designed for.)*
@@ -36,3 +38,11 @@ Replace the example rows with your planned mapping between interactive/game even
 | Cable exit | *(e.g., Ø 8)* | *(Bottom / rear routing)* |
 
 *(Refine these dimensions after testing ergonomics with your hand before modelling the 3D housing.)*
+
+## Concept Changes
+
+*(Log how your concept, haptic mapping, or prototype changed after testing, peer feedback, or lecturer reviews. Add a row each time something changes.)*
+
+| Milestone | What changed | Why (test, peer, or lecturer feedback) |
+|---|---|---|
+| *(e.g., M2)* | *(e.g., replaced the second vibration motor with a servo for a kinesthetic cue)* | *(e.g., lecturer review #31: two vibration motors felt too similar)* |

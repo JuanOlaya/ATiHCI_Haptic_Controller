@@ -7,7 +7,7 @@ assignees: ""
 ---
 
 ## What Are We Improving?
-Describe the feedback from testing (self-test, First Iteration, or Mid-Term) and what needs to change.
+Describe the feedback (self-test, lecturer review, peer testing, First Iteration, or Mid-Term) and what needs to change in the concept or prototype.
 
 ## Target Area
 - [ ] Haptic feel / cue parameters (`haptic-experience`)

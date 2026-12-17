@@ -16,6 +16,8 @@ This guide explains how to set up your team repository, manage project developme
 
 The template repository comes with six Milestones (`M1`–`M6`) and a starter set of GitHub Issues covering the full semester workflow. Use them as a checklist: open the matching issues in your team repository, assign them, and close them as you progress. Browse all [Milestones](https://github.com/JuanOlaya/advanced-topics-in-hci/milestones) and [Issues](https://github.com/JuanOlaya/advanced-topics-in-hci/issues) on GitHub. Click a milestone row to expand its issues.
 
+The milestones are iterations, not one-way steps: when testing, peer feedback, or a lecturer review (issues labelled `lecturer-review`) changes your concept or prototype, open an issue with the *Iteration / Tuning* template and update the affected documentation.
+
 <table class="bom-table ms-table">
   <thead>
     <tr>
@@ -25,14 +27,15 @@ The template repository comes with six Milestones (`M1`–`M6`) and a starter se
     </tr>
   </thead>
   <tbody class="ms-group">
-    <tr class="ms-head"><td colspan="3"><div class="ms-headwrap"><label><input type="checkbox" aria-label="Show issues for M1: Concept Prototype"><strong>M1: Concept Prototype</strong><span class="ms-count">4 issues</span></label><a class="ms-gh" href="https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/1" target="_blank" rel="noopener" title="Open milestone on GitHub">GitHub ↗</a></div></td></tr>
+    <tr class="ms-head"><td colspan="3"><div class="ms-headwrap"><label><input type="checkbox" aria-label="Show issues for M1: Concept Prototype"><strong>M1: Concept Prototype</strong><span class="ms-count">5 issues</span></label><a class="ms-gh" href="https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/1" target="_blank" rel="noopener" title="Open milestone on GitHub">GitHub ↗</a></div></td></tr>
     <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/1" target="_blank" rel="noopener">#1</a></td><td>Define haptic controller concept &amp; goal (realism or accessibility/usability)</td></tr>
     <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/2" target="_blank" rel="noopener">#2</a></td><td>Review related work &amp; define haptic mapping (two haptic outputs, one input)</td></tr>
     <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/3" target="_blank" rel="noopener">#3</a></td><td>Build cardboard prototype (handheld / wearable / grounded form factor &amp; ergonomics)</td></tr>
     <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/4" target="_blank" rel="noopener">#4</a></td><td>Document Milestone 1 (docs/concept-haptic-interaction.md)</td></tr>
+    <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/30" target="_blank" rel="noopener">#30</a></td><td>Discuss initial concept &amp; haptic mapping with the lecturer</td></tr>
   </tbody>
   <tbody class="ms-group">
-    <tr class="ms-head"><td colspan="3"><div class="ms-headwrap"><label><input type="checkbox" aria-label="Show issues for M2: Haptic &amp; Visual Experience"><strong>M2: Haptic &amp; Visual Experience</strong><span class="ms-count">9 issues</span></label><a class="ms-gh" href="https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/2" target="_blank" rel="noopener" title="Open milestone on GitHub">GitHub ↗</a></div></td></tr>
+    <tr class="ms-head"><td colspan="3"><div class="ms-headwrap"><label><input type="checkbox" aria-label="Show issues for M2: Haptic &amp; Visual Experience"><strong>M2: Haptic &amp; Visual Experience</strong><span class="ms-count">10 issues</span></label><a class="ms-gh" href="https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/2" target="_blank" rel="noopener" title="Open milestone on GitHub">GitHub ↗</a></div></td></tr>
     <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/5" target="_blank" rel="noopener">#5</a></td><td>Create initial Bill of Materials (BOM) in docs/Parts.yaml</td></tr>
     <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/6" target="_blank" rel="noopener">#6</a></td><td>Wire input &amp; at least two haptic actuators on breadboard (Arduino UNO R4 / ESP32)</td></tr>
     <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/7" target="_blank" rel="noopener">#7</a></td><td>Draw KiCad wiring schematic (.kicad_sch) &amp; verify in KiCanvas (Optional)</td></tr>
@@ -42,15 +45,17 @@ The template repository comes with six Milestones (`M1`–`M6`) and a starter se
     <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/11" target="_blank" rel="noopener">#11</a></td><td>Document Milestone 2 (docs/electronics-software.md)</td></tr>
     <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/19" target="_blank" rel="noopener">#19</a></td><td>Design &amp; tune distinct haptic cues mapped to interactive mechanics</td></tr>
     <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/29" target="_blank" rel="noopener">#29</a></td><td>Check &amp; pin the version of your visual stack before development (e.g., latest stable p5.js release)</td></tr>
+    <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/31" target="_blank" rel="noopener">#31</a></td><td>Review wiring, power supply &amp; BOM with the lecturer</td></tr>
   </tbody>
   <tbody class="ms-group">
-    <tr class="ms-head"><td colspan="3"><div class="ms-headwrap"><label><input type="checkbox" aria-label="Show issues for M3: First iteration"><strong>M3: First iteration</strong><span class="ms-count">6 issues</span></label><a class="ms-gh" href="https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/3" target="_blank" rel="noopener" title="Open milestone on GitHub">GitHub ↗</a></div></td></tr>
+    <tr class="ms-head"><td colspan="3"><div class="ms-headwrap"><label><input type="checkbox" aria-label="Show issues for M3: First iteration"><strong>M3: First iteration</strong><span class="ms-count">7 issues</span></label><a class="ms-gh" href="https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/3" target="_blank" rel="noopener" title="Open milestone on GitHub">GitHub ↗</a></div></td></tr>
     <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/12" target="_blank" rel="noopener">#12</a></td><td>Model customized modular housing (two hollow halves) with mounts &amp; supports for M3 screws and threaded inserts</td></tr>
     <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/13" target="_blank" rel="noopener">#13</a></td><td>Mechanism simulation &amp; fit check in Autodesk Fusion (Optional)</td></tr>
     <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/14" target="_blank" rel="noopener">#14</a></td><td>Preview in Bambu Studio &amp; print first 3D-printed housing iteration (install M3 inserts &amp; test fit)</td></tr>
     <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/15" target="_blank" rel="noopener">#15</a></td><td>Demonstrate first working electronic features (initial input &amp; haptic actuator on Arduino / ESP32)</td></tr>
     <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/16" target="_blank" rel="noopener">#16</a></td><td>Define remaining electronic &amp; haptic features needed for Mid-Term</td></tr>
     <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/17" target="_blank" rel="noopener">#17</a></td><td>Export .stl / .3mf &amp; document Milestone 3 (docs/3d-modelling-assembly.md)</td></tr>
+    <tr class="ms-row"><td></td><td class="bom-qty"><a href="https://github.com/JuanOlaya/advanced-topics-in-hci/issues/32" target="_blank" rel="noopener">#32</a></td><td>Review 3D housing design with the lecturer before printing</td></tr>
   </tbody>
   <tbody class="ms-group">
     <tr class="ms-head"><td colspan="3"><div class="ms-headwrap"><label><input type="checkbox" aria-label="Show issues for M4: Mid-Term Demo"><strong>M4: Mid-Term Demo</strong><span class="ms-count">4 issues</span></label><a class="ms-gh" href="https://github.com/JuanOlaya/advanced-topics-in-hci/milestone/4" target="_blank" rel="noopener" title="Open milestone on GitHub">GitHub ↗</a></div></td></tr>

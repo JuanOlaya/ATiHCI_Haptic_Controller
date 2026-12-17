@@ -8,7 +8,7 @@
 
 ## 3D Modelling (Autodesk Fusion)
 
-- **Autodesk Fusion Screenshots:** *(Add screenshots showing the two hollow halves, internal component mounts, and wall-connected screw/insert supports.)*
+- **Autodesk Fusion Screenshots:** *(Add screenshots showing the two hollow halves, internal component mounts, wall-connected screw/insert supports, and a cable exit hole/opening for the wires going to the external Arduino/ESP32.)*
 - **Mechanism Simulation & Fit Check** <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> — *(For moving mechanisms, add a screenshot or short video/GIF of an Autodesk Fusion Motion Study / Section Analysis — or optional ROS 2 simulation — verifying clearances and mechanical movement before 3D printing.)*
 - **Exported `.stl` Files:** *(Link to your printable `.stl` files exported from Autodesk Fusion — and optional `.f3d` source files — committed in `cad/`.)*
 

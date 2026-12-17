@@ -281,3 +281,9 @@ p > img:only-child:hover {
         width: 280px;
     }
 }
+
+/* Standard page width for all documentation pages (GitBuilding default is 740px).
+   Applies to the header and the content column so they stay aligned. */
+.wrapper {
+    max-width: 1120px;
+}

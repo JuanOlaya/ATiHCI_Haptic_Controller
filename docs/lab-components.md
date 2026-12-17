@@ -94,6 +94,8 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
 }
 .act-pill-cut { border: 1.5px solid #2870B8; color: #2870B8; background: #eff6ff; }
 .act-pill-kin { border: 1.5px solid #DF6528; color: #c2410c; background: #fff7ed; }
+.act-pill-in  { border: 1.5px solid #94a3b8; color: #334155; background: #f1f5f9; }
+.act-pill-io  { border: 1.5px solid #f97316; color: #c2410c; background: #ffedd5; }
 </style>
 
 <div class="act-legend">
@@ -193,6 +195,87 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
       <span class="act-pill act-pill-kin">shape</span>
       <span class="act-pill act-pill-kin">resistance</span>
       <span class="act-pill act-pill-kin">weight magnitude</span>
+    </div>
+  </div>
+</div>
+
+## Inputs
+
+<div class="act-legend">
+  <span>Lab user inputs &amp; sensing modalities:</span>
+  <div class="act-legend-pills">
+    <span class="act-pill act-pill-in">input</span>
+    <span class="act-pill act-pill-io">input / output</span>
+  </div>
+</div>
+
+<div class="act-grid">
+  <div class="act-card">
+    <div class="act-hdr">
+      <div class="act-title">button</div>
+      <div class="act-sub">momentary switch</div>
+    </div>
+    <div class="act-img"><img src="images/inputs/button.png" alt="Button momentary switch"></div>
+    <div class="act-pills">
+      <span class="act-pill act-pill-in">digital</span>
+      <span class="act-pill act-pill-in">press</span>
+    </div>
+  </div>
+  <div class="act-card">
+    <div class="act-hdr">
+      <div class="act-title">joystick</div>
+      <div class="act-sub">2-axis + push</div>
+    </div>
+    <div class="act-img"><img src="images/inputs/joystick.png" alt="Joystick 2-axis + push"></div>
+    <div class="act-pills">
+      <span class="act-pill act-pill-in">analog</span>
+      <span class="act-pill act-pill-in">2-axis</span>
+      <span class="act-pill act-pill-in">push</span>
+    </div>
+  </div>
+  <div class="act-card">
+    <div class="act-hdr">
+      <div class="act-title">IMU</div>
+      <div class="act-sub">accelerometer &amp; gyroscope</div>
+    </div>
+    <div class="act-img"><img src="images/inputs/imu.png" alt="IMU accelerometer & gyroscope"></div>
+    <div class="act-pills">
+      <span class="act-pill act-pill-in">I2C</span>
+      <span class="act-pill act-pill-in">orientation</span>
+      <span class="act-pill act-pill-in">acceleration</span>
+    </div>
+  </div>
+  <div class="act-card">
+    <div class="act-hdr">
+      <div class="act-title">rotary encoder</div>
+      <div class="act-sub">unlimited rotation</div>
+    </div>
+    <div class="act-img"><img src="images/inputs/rotary-encoder.png" alt="Rotary encoder unlimited rotation"></div>
+    <div class="act-pills">
+      <span class="act-pill act-pill-in">digital</span>
+      <span class="act-pill act-pill-in">direction &amp; steps</span>
+    </div>
+  </div>
+  <div class="act-card">
+    <div class="act-hdr">
+      <div class="act-title">hall encoder</div>
+      <div class="act-sub">magnetic sensor</div>
+    </div>
+    <div class="act-img"><img src="images/inputs/hall-encoder.png" alt="Hall encoder magnetic sensor"></div>
+    <div class="act-pills">
+      <span class="act-pill act-pill-in">magnetic</span>
+      <span class="act-pill act-pill-in">rotational position</span>
+    </div>
+  </div>
+  <div class="act-card">
+    <div class="act-hdr">
+      <div class="act-title">DC motor &amp; hall encoder</div>
+      <div class="act-sub">actuated input / output</div>
+    </div>
+    <div class="act-img"><img src="images/inputs/dc-motor-hall-encoder.jpg" alt="DC motor & hall encoder actuated input / output"></div>
+    <div class="act-pills">
+      <span class="act-pill act-pill-io">I/O</span>
+      <span class="act-pill act-pill-in">rotational position</span>
     </div>
   </div>
 </div>

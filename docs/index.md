@@ -1,6 +1,6 @@
 # Advanced Topics in Human Computer Interaction
 
-Welcome to the project documentation and Bill of Materials (BOM) for **Advanced Topics in Human Computer Interaction (ATiHCI)** at **Berliner Hochschule für Technik (BHT)**.
+Project documentation template and course reference for designing, prototyping, and documenting a custom haptic controller in Advanced Topics in Human Computer Interaction (ATiHCI) at the Berliner Hochschule für Technik (BHT).
 
 ## Project Overview
 

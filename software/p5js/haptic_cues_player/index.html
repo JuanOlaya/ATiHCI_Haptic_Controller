@@ -16,9 +16,20 @@
       </div>
       <div class="controls">
         <span id="status-badge" class="status-pill status-preview">Visual Preview Mode</span>
-        <button id="sound-btn" class="btn btn-sound active" type="button">Sound: ON</button>
         <button id="connect-btn" class="btn btn-primary" type="button">Connect Arduino</button>
         <button id="stop-btn" class="btn btn-stop" type="button">Stop (0)</button>
+        <button id="sound-btn" class="btn btn-icon btn-sound active" type="button" title="Sound feedback: ON" aria-label="Toggle sound feedback">
+          <svg id="sound-icon-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="sound-icon-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
       </div>
     </header>
 

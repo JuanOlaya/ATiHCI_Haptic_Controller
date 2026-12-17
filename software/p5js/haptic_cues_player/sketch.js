@@ -139,8 +139,14 @@ function updateAudio(pwm) {
 function toggleSound() {
   soundEnabled = !soundEnabled;
   const btn = document.getElementById("sound-btn");
-  btn.textContent = soundEnabled ? "Sound: ON" : "Sound: OFF";
+  const iconOn = document.getElementById("sound-icon-on");
+  const iconOff = document.getElementById("sound-icon-off");
   btn.classList.toggle("active", soundEnabled);
+  btn.title = soundEnabled ? "Sound feedback: ON" : "Sound feedback: OFF";
+  if (iconOn && iconOff) {
+    iconOn.hidden = !soundEnabled;
+    iconOff.hidden = soundEnabled;
+  }
   if (!soundEnabled) {
     updateAudio(0);
   } else {

@@ -118,10 +118,19 @@ body {
   background: #ffe4e6;
 }
 
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 30px;
+  padding: 0;
+}
+
 .btn-sound {
   background: #f1f5f9;
   border-color: #cbd5e1;
-  color: #475569;
+  color: #64748b;
 }
 
 .btn-sound.active {

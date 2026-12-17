@@ -24,7 +24,7 @@ Project context and technical guidelines for **Advanced Topics in Human Computer
 6. `M6: Final Documentation`
 
 ## Editable vs. Read-Only Documentation Files
-- **Student-editable project documentation (modify these to document the team's controller):**
+- **Project Deliverables (student-editable — modify these to document the team's controller):**
   - `docs/index.md` (`Home` — Project Overview)
   - `docs/concept-haptic-interaction.md` (`Concept & Haptic Interaction`)
   - `docs/electronics-software.md` (`Electronics & Software`)

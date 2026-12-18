@@ -61,7 +61,7 @@ def find_todos():
             if line.strip() == "Title: " + TEMPLATE_TITLE:
                 found.append((conf.name, n, "Set Title to your project name"))
             if "Student Team Name" in line:
-                found.append((conf.name, n, "Replace Student Team Name with your team members' names"))
+                found.append((conf.name, n, "Replace Student Team Name with your team name (your names are optional)"))
     return found
 
 

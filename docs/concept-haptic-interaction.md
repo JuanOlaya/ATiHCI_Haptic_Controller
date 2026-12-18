@@ -8,7 +8,7 @@
 
 ## Project Name & Overview
 
-- **Project Name:** *(TODO: Give your haptic controller a name. Use it as `Title` in `docs/buildconf.yaml`, and replace `Student Team Name` there with your team members' names.)*
+- **Project Name:** *(TODO: Give your haptic controller a name. Use it as `Title` in `docs/buildconf.yaml`, and replace `Student Team Name` there with your team name; your own names are optional.)*
 - **Overview:** *(TODO: In 3–4 sentences, describe your haptic controller concept, the target video game or interactive experience, your user input(s), and at least **two different kinds of haptic output**. You can also add a hero photo of your finished controller.)*
 
 ## Concept & Goal

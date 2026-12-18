@@ -395,3 +395,10 @@ p > img:only-child:hover {
     padding: 0 4px;
     border-radius: 3px;
 }
+
+/* BOM table while it still lists the starter example (scripts/render_bom_table.py) */
+table.bom-table.bom-template tbody td {
+    background: #fef9c3;
+    color: #6b5a1e;
+    font-style: italic;
+}

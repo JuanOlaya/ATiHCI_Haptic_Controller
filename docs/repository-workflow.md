@@ -91,3 +91,24 @@ Every text you must replace in the Project Deliverables pages starts with `TODO:
 - **No Local Install Required:** You do not need to install Python, GitBuilding, or WeasyPrint locally. Simply edit your Markdown files in `docs/` (`concept-haptic-interaction.md`, `electronics-software.md`, `3d-modelling-assembly.md`, `demo-results.md`) and your component definitions in `docs/Parts.yaml`, then push to `main`.
 - **Automatic CI/CD Pipeline (`.github/workflows/docs.yml`):** CI/CD (*Continuous Integration / Continuous Deployment*) means GitHub automatically builds and publishes your documentation whenever you push to `main`. On every push, GitHub Actions runs `gitbuilding build-html`, renders the unified [Bill of Materials](index_BOM.html) as an HTML table + downloadable CSV (`index_BOM.csv`) from the parts referenced in your Project Deliverables pages, generates an offline PDF (`gitbuilding-pdf` artifact for private submissions), and deploys the updated site to GitHub Pages.
 - **Keep Course Guide Read-Only:** Do not edit the Course Guide pages (`project-requirements.md`, `haptic-design-guidelines.md`, `haptic-categorization.md`, `technical-stack.md`, `lab-components.md`, `repository-workflow.md`, `optional-ai-tools.md`) during the semester. Before publishing a standalone public portfolio at the end of the course, you may optionally remove them from `docs/buildconf.yaml`.
+
+## Add a Component to the Bill of Materials
+
+The [Bill of Materials](index_BOM.html) lists every part linked from the Project Deliverables pages. To add one:
+
+**1. Find or define the part in `docs/Parts.yaml`.** Most lab parts are already there (see [Lab Components](lab-components.md)). For a new part, add an entry with an ID, a name, a description, and a supplier:
+
+<pre><code>Vibration_Motor_Iduino:
+  Name: Iduino Vibration Motor Module (TC-9520268)
+  Description: Compact Arduino-compatible vibration motor module
+  Suppliers:
+    Conrad:
+      PartNo: "2380067"
+      Link: https://www.conrad.de/...</code></pre>
+
+**2. List it in a Project Deliverables page** (for example in Electronics & Haptic Cues), with the ID after `Parts.yaml#`, the quantity, and the category (`Electronics`, `PrintedPart`, `Fastener`, `Material`, or `Tool`):
+
+<pre><code>- &#91;Iduino Vibration Motor Module&#93;(Parts.yaml#Vibration_Motor_Iduino){Qty: 2, Cat: Electronics}</code></pre>
+
+Push, and the part appears in the Bill of Materials with its quantity and supplier link.
+

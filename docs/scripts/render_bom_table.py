@@ -13,6 +13,9 @@ CATEGORY_LABELS = {
     "tool": "Tools",
 }
 
+# Text of the starter-example TODO in electronics-software.md
+STARTER_TODO = "(TODO: Replace or expand this starter example"
+
 CATEGORY_ORDER = [
     "electronics",
     "printedpart",
@@ -89,10 +92,21 @@ def main() -> None:
             "</tr>"
         )
 
+    # While the starter example in electronics-software.md is still there, the
+    # table is template content: highlight it like the TODO texts.
+    electronics = Path("electronics-software.md")
+    starter = electronics.is_file() and STARTER_TODO in electronics.read_text(encoding="utf-8")
     table_html = (
-        '\n<div class="bom-table-wrap">\n'
-        '<table class="bom-table">\n'
-        "<thead><tr>"
+        (
+            "\n<p><em>(TODO: These parts come from the starter example in "
+            '<a href="electronics-software.html">Electronics &amp; Haptic Cues</a>. '
+            "Replace or expand them there with your team's components.)</em></p>\n"
+            if starter
+            else ""
+        )
+        + '\n<div class="bom-table-wrap">\n'
+        + ('<table class="bom-table bom-template">\n' if starter else '<table class="bom-table">\n')
+        + "<thead><tr>"
         "<th>Component</th>"
         "<th>Category</th>"
         '<th class="bom-qty">Qty</th>'

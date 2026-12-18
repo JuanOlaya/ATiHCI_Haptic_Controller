@@ -29,7 +29,7 @@ Project context and technical guidelines for **Advanced Topics in Human Computer
 
 ## Editable vs. Read-Only Documentation Files
 - **Project Deliverables (student-editable — modify these to document the team's controller):**
-  - `docs/buildconf.yaml`: only `Title` (the project name) and `Authors` (the team members)
+  - `docs/buildconf.yaml`: only `Title` (the project name) and `Authors` (the team name; members' names are optional)
   - `docs/concept-haptic-interaction.md` (`Concept & Haptic Interaction`)
   - `docs/electronics-software.md` (`Electronics & Haptic Cues`)
   - `docs/3d-modelling-assembly.md` (`3D Modelling & Printing`)

@@ -36,5 +36,5 @@ GitBuilding aggregates the parts referenced below (defined in `docs/Parts.yaml`)
 
 ## Arduino Code & Visual Experience
 
-- **Arduino Code:** *(TODO: Link to your Arduino / ESP32 code in `firmware/` and briefly describe the main loop and actuator control.)*
+- **Arduino Code:** *(TODO: Link to your Arduino / ESP32 code in `firmware/` (link path, e.g. `../firmware/arduino_uno_r4/haptic_controller.ino`) and briefly describe the main loop and actuator control.)*
 - **Visual / Interactive Experience:** *(TODO: State whether you use Processing, p5.js, Unity 3D, or Three.js, link to `software/`, and briefly explain how interactive events communicate with the microcontroller. Showcase screenshots and your playable web/p5.js embed in [Demo & Results](demo-results.md).)*

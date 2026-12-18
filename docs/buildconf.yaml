@@ -5,6 +5,14 @@ Affiliation: Berliner Hochschule für Technik (BHT)
 License: CC-BY-SA-4.0
 LandingPage: index.md
 
+# Files outside docs/ that pages may link to (link path e.g. ../cad/exports/housing_top.stl):
+# the linked files are copied into the site.
+ExternalDirs:
+  cad: ../cad
+  firmware: ../firmware
+  software: ../software
+  electronics: ../electronics
+
 CustomCategories:
   Electronics:
     Reuse: false

@@ -31,6 +31,18 @@ Do this once per team, at the start of the semester:
 4. **Publish your documentation:** public repository — set **Settings → Pages → Source** to **GitHub Actions**; every push to `main` then publishes the site. Private repository — download the `gitbuilding-pdf` artifact from **Actions** instead.
 5. **Name your project:** in `docs/buildconf.yaml`, set `Title` to your project name and replace `Student Team Name` with your team members' names; write the name and a short overview in `docs/concept-haptic-interaction.md`. Push, then check that the GitHub Actions run succeeds.
 
+**What is automatic, and what is not:** on every push to `main`, GitHub Actions rebuilds your site and PDF from the Markdown pages in `docs/`, adds the parts of `docs/Parts.yaml` to the Bill of Materials, and lists the `TODO:` texts left. A file you only add to a folder does not appear on the site by itself: embed photos saved in `docs/images/` (`![Wiring](images/wiring.jpg)`) and link files from the other folders (`[Top half](../cad/exports/housing_top.stl)`); linked files are copied into the site.
+
+| What | Folder |
+| :--- | :--- |
+| Photos & screenshots | `docs/images/` |
+| Components (Bill of Materials) | `docs/Parts.yaml` |
+| KiCad schematic | `electronics/` |
+| Arduino / ESP32 code | `firmware/` |
+| Visual / interactive experience | `software/` |
+| `.stl` and `.3mf` files (+ optional `.f3d` in `cad/`) | `cad/exports/` |
+| AI disclosure | `AI_USAGE.md` |
+
 ## Work on Your Project
 
 1. Work through the issues milestone by milestone (`M1`–`M6`); the concept and prototype are expected to change as you iterate.

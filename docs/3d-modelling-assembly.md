@@ -13,15 +13,15 @@
 - **Modular Housing (Two Pieces):** Model the housing as two hollow halves joined with M3 screws and heat-set threaded inserts, never as one closed piece, so you can open it, mount and fix the electronics, and reprint one half at a time.
 - **Autodesk Fusion Screenshots:** *(TODO: Add screenshots showing the two hollow halves, internal component mounts, wall-connected screw/insert supports, and a cable exit hole/opening for the wires going to the external Arduino/ESP32.)*
 - **Mechanism Simulation & Fit Check** <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> — *(TODO: For moving mechanisms, add a screenshot or short video/GIF of an Autodesk Fusion Motion Study / Section Analysis — or optional ROS 2 simulation — verifying clearances and mechanical movement before 3D printing.)*
-- **Exported `.stl` Files:** *(TODO: Link to your printable `.stl` files exported from Autodesk Fusion, committed in `cad/exports/` — and the optional `.f3d` source file in `cad/`.)*
+- **Exported `.stl` Files:** *(TODO: Link to your printable `.stl` files exported from Autodesk Fusion, committed in `cad/exports/` (link path, e.g. `../cad/exports/housing_top.stl`) and the optional `.f3d` source file in `cad/`.)*
 
 ## Slicing (Bambu Studio)
 
-- **Bambu Studio Preview:** *(TODO: Import your `.stl` into Bambu Studio, select the target Bambu printer profile with a `0.4 mm` nozzle, `PLA`, and `0.20mm Standard`, tick **Enable support** under **Support**, click **Slice plate**, and replace the example screenshot below with your own **Preview** tab showing wall thickness, estimated print time, and auto-generated print supports.)*
+- **Bambu Studio Preview:** *(TODO: Import your `.stl` into Bambu Studio, select the target Bambu printer profile with a `0.4 mm` nozzle, `PLA`, and `0.20mm Standard`, tick **Enable support** under **Support**, click **Slice plate**, then open the menu next to **Print plate**, select **Export plate sliced file**, and click it. Replace the example screenshot below with your own **Preview** tab showing wall thickness, estimated print time, and auto-generated print supports.)*
 
 ![Example Bambu Studio Preview showing Support → Enable support (tree(auto)), Slice plate, and Export plate sliced file (.3mf)](images/examples/bambu-studio-preview.png)
 
-- **`.3mf` Print File:** *(TODO: Click **Export plate sliced file** in Bambu Studio, save the `.3mf` file for the Bambu 3D printer in `cad/exports/`, and link to it here.)*
+- **`.3mf` Print File:** *(TODO: Save the `.3mf` file from **Export plate sliced file** in `cad/exports/` and link to it here; this is the file for the Bambu 3D printer.)*
 
 ## 3D Printing & Hardware Assembly
 

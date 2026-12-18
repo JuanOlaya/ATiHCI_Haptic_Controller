@@ -11,7 +11,8 @@
 // ============================================================
 
 const int MAX_CUE = 65;
-// Lowest PWM at which an ERM vibration motor keeps spinning (tune for your motor).
+// ERM vibration motors usually stop spinning below about PWM 60 of 255 (~24 % duty
+// cycle). Tune MIN_PWM for your motor: find the lowest value you can still feel.
 // Non-zero outputs never go below it, so cues never fade into silence, and the
 // intensity setting scales only the range above it, so curves keep their shape.
 const int MIN_PWM = 60;

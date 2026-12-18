@@ -380,3 +380,9 @@ body {
   color: var(--muted);
   padding: 2px 4px 0 4px;
 }
+.app-caption p {
+  margin: 0 0 2px 0;
+}
+.app-caption a {
+  color: inherit;
+}

@@ -33,7 +33,10 @@ Do this once per team, at the start of the semester:
 4. **Publish your documentation:** public repository — set **Settings → Pages → Source** to **GitHub Actions**; every push to `main` then publishes the site. Private repository — download the `gitbuilding-pdf` artifact from **Actions** instead.
 5. **Name your project:** in `docs/buildconf.yaml`, set `Title` to your project name and replace `Student Team Name` with your team name (your own names are optional: on a public site they are published online); write the name and a short overview in `docs/concept-haptic-interaction.md`. Push, then check that the GitHub Actions run succeeds.
 
-**What is automatic, and what is not:** on every push to `main`, GitHub Actions rebuilds your site and PDF from the Markdown pages in `docs/`, adds the parts of `docs/Parts.yaml` to the Bill of Materials, and lists the `TODO:` texts left. A file you only add to a folder does not appear on the site by itself: embed photos saved in `docs/images/` with `![description](images/photo.jpg)` and link files from the other folders with `[description](../cad/exports/housing_top.stl)`; linked files are copied into the site.
+**What is automatic, and what is not**
+
+- **Automatic:** on every push to `main`, GitHub Actions rebuilds your site and PDF from the Markdown pages in `docs/`, builds the Bill of Materials from the parts listed in your Project Deliverables pages, and lists the `TODO:` texts left.
+- **Not automatic:** a file you only add to a folder does not appear on the site. Embed photos saved in `docs/images/` with `![description](images/photo.jpg)`, and link files from the other folders with `[description](../cad/exports/housing_top.stl)`; linked files are then copied into the site.
 
 | What | Folder |
 | :--- | :--- |

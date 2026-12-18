@@ -92,23 +92,57 @@ Every text you must replace in the Project Deliverables pages starts with `TODO:
 - **Automatic CI/CD Pipeline (`.github/workflows/docs.yml`):** CI/CD (*Continuous Integration / Continuous Deployment*) means GitHub automatically builds and publishes your documentation whenever you push to `main`. On every push, GitHub Actions runs `gitbuilding build-html`, renders the unified [Bill of Materials](index_BOM.html) as an HTML table + downloadable CSV (`index_BOM.csv`) from the parts referenced in your Project Deliverables pages, generates an offline PDF (`gitbuilding-pdf` artifact for private submissions), and deploys the updated site to GitHub Pages.
 - **Keep Course Guide Read-Only:** Do not edit the Course Guide pages (`project-requirements.md`, `haptic-design-guidelines.md`, `haptic-categorization.md`, `technical-stack.md`, `lab-components.md`, `repository-workflow.md`, `optional-ai-tools.md`) during the semester. Before publishing a standalone public portfolio at the end of the course, you may optionally remove them from `docs/buildconf.yaml`.
 
-## Add a Component to the Bill of Materials
+## Bill of Materials: How It Is Built
 
-The [Bill of Materials](index_BOM.html) lists every part linked from the Project Deliverables pages. To add one:
+You never edit the [Bill of Materials](index_BOM.html) page. GitBuilding builds it on every push from two sources:
 
-**1. Find or define the part in `docs/Parts.yaml`.** Most lab parts are already there (see [Lab Components](lab-components.md)). For a new part, add an entry with an ID, a name, a description, and a supplier:
+- **`docs/Parts.yaml` (the catalog):** what each part is: name, description, specifications, and supplier. Most lab parts are already there.
+- **Your Project Deliverables pages (what you use):** each page lists the parts of its stage, with a quantity.
+
+The Bill of Materials collects the parts of **all** these pages in one table: the electronics from [Electronics & Haptic Cues](electronics-software.md), the printed housing halves, screws, and heat-set inserts from [3D Modelling & Printing](3d-modelling-assembly.md), and any other page. When the same part is listed on more than one page with the same name, its quantities are added up. List each part on the page of the stage where you use it. [Lab Components](lab-components.md) is a catalog, not part of your Bill of Materials.
+
+### Example: two vibration motors, a joystick, and the housing screws
+
+**1. Find each part's ID in `docs/Parts.yaml`.** The ID is the word before the colon:
 
 <pre><code>Vibration_Motor_Iduino:
   Name: Iduino Vibration Motor Module (TC-9520268)
-  Description: Compact Arduino-compatible vibration motor module
-  Suppliers:
-    Conrad:
-      PartNo: "2380067"
-      Link: https://www.conrad.de/...</code></pre>
+  ...
+Joystick_Module:
+  Name: Joystick Module (2-axis + push)
+  ...</code></pre>
 
-**2. List it in a Project Deliverables page** (for example in Electronics & Haptic Cues), with the ID after `Parts.yaml#`, the quantity, and the category (`Electronics`, `PrintedPart`, `Fastener`, `Material`, or `Tool`):
+If a part is missing (for example something your team bought), add an entry at the end with a new ID, a name, a description, and a supplier, in the same format as the other entries.
+
+**2. List the parts on the page of their stage**, with the ID after `Parts.yaml#`, the quantity, and the category (`Electronics`, `PrintedPart`, `Fastener`, `Material`, or `Tool`). In `docs/electronics-software.md`:
+
+<pre><code>- &#91;Iduino Vibration Motor Module&#93;(Parts.yaml#Vibration_Motor_Iduino){Qty: 2, Cat: Electronics}
+- &#91;Joystick Module&#93;(Parts.yaml#Joystick_Module){Qty: 1, Cat: Electronics}</code></pre>
+
+And in `docs/3d-modelling-assembly.md`:
+
+<pre><code>- &#91;M3 Screw 10 mm&#93;(Parts.yaml#M3_Screw_10mm){Qty: 4, Cat: Fastener}
+- &#91;M3 Threaded Insert&#93;(Parts.yaml#M3_Threaded_Insert){Qty: 4, Cat: Fastener}</code></pre>
+
+**3. Push.** The Bill of Materials now lists all four parts, grouped by category, with their quantities and supplier links, plus a CSV file to download.
+
+### Format of a part line
+
+Write each part on its own line, as a link followed by braces:
 
 <pre><code>- &#91;Iduino Vibration Motor Module&#93;(Parts.yaml#Vibration_Motor_Iduino){Qty: 2, Cat: Electronics}</code></pre>
 
-Push, and the part appears in the Bill of Materials with its quantity and supplier link.
+| Part of the line | What it means | Rule |
+| :--- | :--- | :--- |
+| `[Iduino Vibration Motor Module]` | The name shown on the page and in the *Component* column of the Bill of Materials | Any text. Use the same name for the same part on every page, so its quantities are added up in one row. |
+| `(Parts.yaml#Vibration_Motor_Iduino)` | Which part it is | After `#`, the exact ID from `docs/Parts.yaml` (same capital letters and underscores). |
+| `{Qty: 2, Cat: Electronics}` | How many you use, and the group in the Bill of Materials | Directly after `)`, with no space. `Qty` is a number; `Cat` is `Electronics`, `PrintedPart`, `Fastener`, `Material`, or `Tool`. |
+
+Common mistakes:
+
+- **Wrong ID** (e.g. `joystick_module` instead of `Joystick_Module`): the build shows a warning, and the part appears in the Bill of Materials without its details or supplier.
+- **A space between `)` and `{`:** the braces show up as plain text, and the part is missing from the Bill of Materials.
+- **No `{Qty: …}`:** the part is only a link; it is missing from the Bill of Materials.
+- **Different names for the same part** (e.g. `Jumper Wires` on one page and `Jumpers` on another): the part appears in two rows instead of one.
+- **Listing parts on a Course Guide page** (e.g. Lab Components): only the Project Deliverables pages count.
 

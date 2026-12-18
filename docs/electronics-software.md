@@ -6,7 +6,7 @@
 
 ## Electronic Components
 
-GitBuilding aggregates the parts referenced below (defined in `docs/Parts.yaml`) into the unified [Bill of Materials](index_BOM.html). *(TODO: Replace or expand this starter example with your team's full hardware list — inputs, second haptic actuator, external DC power supply, drivers, etc. See [Add a Component to the Bill of Materials](repository-workflow.md#add-a-component-to-the-bill-of-materials).)*
+GitBuilding aggregates the parts referenced below (defined in `docs/Parts.yaml`) into the unified [Bill of Materials](index_BOM.html). *(TODO: Replace or expand this starter example with your team's full hardware list — inputs, second haptic actuator, external DC power supply, drivers, etc. See [Bill of Materials: How It Is Built](repository-workflow.md#bill-of-materials-how-it-is-built).)*
 
 - [Arduino UNO R4](Parts.yaml#Arduino_UNO_R4){Qty: 1, Cat: Electronics}
 - [USB-C Data Cable](Parts.yaml#USB_C_Data_Cable){Qty: 1, Cat: Electronics}

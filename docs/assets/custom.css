@@ -330,6 +330,45 @@ p > img:only-child:hover {
     color: #92400e;
 }
 
+/* Phones: the menu icon toggles the menu (script in scripts/render_bom_table.py)
+   instead of GitBuilding's hover, which a touch screen cannot close */
+@media screen and (max-width: 600px) {
+    .sidebar.js-menu:hover .nav-list {
+        display: none;
+    }
+
+    .sidebar.js-menu {
+        position: relative;
+        overflow: visible; /* GitBuilding's overflow: auto would clip the open menu */
+    }
+
+    /* The open menu lies over the page instead of pushing it sideways */
+    .sidebar.js-menu.menu-open .nav-list {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 50;
+        width: min(300px, calc(100vw - 30px));
+        max-height: 75vh;
+        overflow-y: auto;
+        padding-bottom: 5px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+    }
+
+    .sidebar.js-menu .menu-icon {
+        width: 40px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: -6px 0 0 -10px;
+    }
+}
+
 /* Wider sidebar so every page link stays on one line, also when bold (active/hover) */
 @media screen and (min-width: 601px) {
     nav {

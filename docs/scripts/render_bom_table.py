@@ -234,6 +234,31 @@ NAV_GROUPS_SCRIPT = """
     apply();
   });
   list.classList.add("js-nav-groups");
+
+  // Phones: the menu icon opens and closes the menu with each tap
+  // (GitBuilding opens it on hover only, which a touch screen cannot undo).
+  var sidebar = document.querySelector("nav.sidebar");
+  var icon = sidebar && sidebar.querySelector(".menu-icon");
+  if (sidebar && icon) {
+    sidebar.classList.add("js-menu");
+    icon.setAttribute("role", "button");
+    icon.setAttribute("aria-label", "Menu");
+    icon.setAttribute("aria-expanded", "false");
+    function setMenu(open) {
+      sidebar.classList.toggle("menu-open", open);
+      icon.setAttribute("aria-expanded", String(open));
+    }
+    icon.addEventListener("click", function (e) {
+      e.preventDefault();
+      setMenu(!sidebar.classList.contains("menu-open"));
+    });
+    document.addEventListener("click", function (e) {
+      if (!sidebar.contains(e.target)) setMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setMenu(false);
+    });
+  }
 })();
 </script>
 """

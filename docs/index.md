@@ -11,7 +11,7 @@ Project documentation template and course guide for designing, prototyping, and 
 Do not edit these reference pages during the semester (optional: remove them from `docs/buildconf.yaml` before publishing a standalone portfolio):
 
 - **Requirements & Grading:** [Project Requirements](project-requirements.md)
-- **Haptic Design Guidelines:** [Haptic Design Guidelines](haptic-design-guidelines.md) (Apple HIG, Google Android Haptics, and `Haptic_Cues_Manager.ino`)
+- **Haptic Design Guidelines:** [Haptic Design Guidelines](haptic-design-guidelines.md) (Apple, Google, Meta, Microsoft, Razer, and the 50 cues of `Haptic_Cues_Manager.ino`)
 - **Haptics Taxonomy:** [Haptic Controller Categorization](haptic-categorization.md) and [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html)
 - **Tools & Workflows:** [Technical Stack](technical-stack.md) (core tools and Fusion/GLASBOX/Serial workflows)
 - **Lab Hardware:** [Lab Components](lab-components.md) (and `electronics/inventory.md` for the Starter Kit checklist)

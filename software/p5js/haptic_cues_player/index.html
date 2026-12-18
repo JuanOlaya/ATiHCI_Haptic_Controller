@@ -32,13 +32,19 @@
         <div class="controls-left">
           <button id="connect-btn" class="btn btn-primary" type="button">Connect Arduino</button>
           <button id="action-btn" class="btn btn-loop" type="button" title="Loop: repeat the next cue until Stop">&#8635; Loop</button>
+          <div class="seg" role="group" aria-label="Haptic intensity (Xbox Accessibility Guideline 110)" title="Player-adjustable intensity (Xbox Accessibility Guideline 110)">
+            <span class="seg-label">Intensity</span>
+            <button type="button" class="seg-btn" data-pct="50" aria-pressed="false">50%</button>
+            <button type="button" class="seg-btn" data-pct="75" aria-pressed="false">75%</button>
+            <button type="button" class="seg-btn" data-pct="100" aria-pressed="true">100%</button>
+          </div>
         </div>
         <span id="status-badge" class="status-pill status-preview"><span class="status-dot"></span><span id="status-text">Visual Preview Mode</span></span>
       </div>
     </header>
 
     <div id="browser-note" class="notice" hidden>
-      WebSerial requires Chrome, Edge, or Opera over HTTPS. You can still preview all 20 PWM waveforms below.
+      WebSerial requires Chrome, Edge, or Opera over HTTPS. You can still preview all 50 PWM waveforms below.
     </div>
 
     <div class="canvas-panel">
@@ -50,10 +56,12 @@
       </div>
     </div>
 
+    <div id="category-filter" class="filter-bar" role="group" aria-label="Filter cues by category"></div>
+
     <div id="cue-groups" class="cue-groups"></div>
 
     <footer class="app-caption">
-      Haptic cues aligned with Apple HIG (Playing Haptics), Google Android Haptics Design Principles &amp; Meta Haptics Best Practices.
+      Haptic cues aligned with Apple HIG, Google Android Haptics Design Principles, Meta Haptics Best Practices, Xbox Accessibility Guideline 110 &amp; Razer Interhaptics.
     </footer>
   </div>
 

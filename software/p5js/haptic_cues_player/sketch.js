@@ -6,111 +6,153 @@
 
 const CUE_GROUPS = [
   {
-    tag: "transient",
-    title: "Selection & Impact",
+    tag: "ui",
+    title: "UI & Controls",
     color: "#2563eb",
-    bg: "#eff6ff",
-    wide: true,
     cues: [
-      { id: 1,  name: "Click" },
-      { id: 2,  name: "Double Click" },
-      { id: 8,  name: "Tick-Tick Nav" },
+      { id: 1, name: "Click" },
+      { id: 2, name: "Double Click" },
+      { id: 8, name: "Tick-Tick Nav" },
+      { id: 21, name: "Press & Release" },
+      { id: 22, name: "Soft Detent" },
+      { id: 23, name: "Hard Stop / Limit" },
+      { id: 24, name: "Toggle On / Off" },
+      { id: 25, name: "Dial Ratchet" }
+    ]
+  },
+  {
+    tag: "impact",
+    title: "Impacts & Combat",
+    color: "#dc2626",
+    cues: [
       { id: 14, name: "Light Impact" },
       { id: 16, name: "Medium Impact" },
-      { id: 15, name: "Heavy Impact" }
+      { id: 15, name: "Heavy Impact" },
+      { id: 26, name: "Recoil / Shockwave" },
+      { id: 27, name: "Damage / Hit" },
+      { id: 28, name: "Bounce / Ricochet" },
+      { id: 29, name: "Shield Block" },
+      { id: 30, name: "Explosion Rumble" },
+      { id: 31, name: "Heavy Footstep" }
     ]
   },
   {
-    tag: "continuous",
-    title: "Smooth Envelopes",
-    color: "#059669",
-    bg: "#ecfdf5",
-    wide: true,
+    tag: "feedback",
+    title: "Game Feedback",
+    color: "#d97706",
     cues: [
-      { id: 6,  name: "Breathing" },
-      { id: 7,  name: "Fade In / Out" },
+      { id: 4, name: "Success" },
+      { id: 13, name: "Warning" },
+      { id: 5, name: "Error" },
+      { id: 32, name: "Coin / Pickup" },
+      { id: 33, name: "Level Up / Fanfare" },
+      { id: 34, name: "Unlock / Latch" },
+      { id: 35, name: "Combo Streak" },
+      { id: 36, name: "Power Down / Fail" }
+    ]
+  },
+  {
+    tag: "envelope",
+    title: "Envelopes & Forces",
+    color: "#059669",
+    cues: [
+      { id: 6, name: "Breathing" },
+      { id: 7, name: "Fade In / Out" },
       { id: 17, name: "Charge & Release" },
       { id: 19, name: "Decay / Quick Fall" },
-      { id: 20, name: "Double Swell" }
+      { id: 20, name: "Double Swell" },
+      { id: 37, name: "Bow Tension / Draw" },
+      { id: 38, name: "Spring Pull & Snap" },
+      { id: 39, name: "Magnet Snap" },
+      { id: 40, name: "Overheat / Overload" }
     ]
   },
   {
-    tag: "notification",
-    title: "Semantic Feedback",
-    color: "#d97706",
-    bg: "#fffbeb",
-    wide: false,
-    cues: [
-      { id: 4,  name: "Success" },
-      { id: 13, name: "Warning" },
-      { id: 5,  name: "Error" }
-    ]
-  },
-  {
-    tag: "texture",
-    title: "Surface Qualities",
+    tag: "surface",
+    title: "Surfaces & Textures",
     color: "#7c3aed",
-    bg: "#f5f3ff",
-    wide: false,
     cues: [
       { id: 10, name: "Smooth Road" },
       { id: 11, name: "Gravel Road" },
-      { id: 12, name: "Cobblestone" }
+      { id: 12, name: "Cobblestone" },
+      { id: 41, name: "Engine Idle" },
+      { id: 42, name: "Raindrops" },
+      { id: 43, name: "Ice / Slippery" },
+      { id: 44, name: "Water Ripple" },
+      { id: 45, name: "Sand / Rough Grit" }
     ]
   },
   {
-    tag: "rhythm",
-    title: "Rhythmic Patterns",
+    tag: "access",
+    title: "Accessibility & Guidance",
     color: "#475569",
-    bg: "#f1f5f9",
-    wide: false,
     cues: [
-      { id: 3,  name: "Heartbeat" },
-      { id: 9,  name: "SOS" },
-      { id: 18, name: "Power-Up / Spin" }
+      { id: 3, name: "Heartbeat" },
+      { id: 9, name: "SOS" },
+      { id: 18, name: "Power-Up / Spin" },
+      { id: 46, name: "Proximity: Far" },
+      { id: 47, name: "Proximity: Near" },
+      { id: 48, name: "Turn Left (Short-Long)" },
+      { id: 49, name: "Turn Right (Long-Short)" },
+      { id: 50, name: "Countdown / Low Health" }
     ]
   }
 ];
 
-// Exact step tables matching Haptic_Cues_Manager.ino
+// Exact step tables generated from Haptic_Cues_Manager.ino (pattern cues)
 const STEP_TABLES = {
-  1:  [[255, 65, false]],
-  2:  [[255, 65, false], [0, 80, false], [255, 65, false]],
-  3:  [[255, 50, false], [0, 70, false], [220, 60, false]],
-  4:  [[100, 60, false], [180, 60, false], [255, 80, false]],
-  5:  [[255, 40, true], [0, 50, false], [255, 40, true], [0, 50, false], [255, 40, true], [0, 50, false]],
-  8:  [[255, 50, false], [0, 150, false], [255, 50, false], [0, 150, false], [255, 50, false], [0, 150, false], [255, 50, false], [0, 150, false], [255, 50, false]],
-  9:  [
-    [255, 80, false], [0, 80, false], [255, 80, false], [0, 80, false], [255, 80, false], [0, 200, false],
-    [255, 250, false], [0, 80, false], [255, 250, false], [0, 80, false], [255, 250, false], [0, 200, false],
-    [255, 80, false], [0, 80, false], [255, 80, false], [0, 80, false], [255, 80, false]
-  ],
+  1: [[255, 65, false]],
+  2: [[255, 65, false], [0, 80, false], [255, 65, false]],
+  3: [[255, 50, false], [0, 70, false], [220, 60, false]],
+  4: [[100, 60, false], [180, 60, false], [255, 80, false]],
+  5: [[255, 40, true], [0, 50, false], [255, 40, true], [0, 50, false], [255, 40, true], [0, 50, false]],
+  8: [[255, 50, false], [0, 150, false], [255, 50, false], [0, 150, false], [255, 50, false], [0, 150, false], [255, 50, false], [0, 150, false], [255, 50, false]],
+  9: [[255, 80, false], [0, 80, false], [255, 80, false], [0, 80, false], [255, 80, false], [0, 200, false], [255, 250, false], [0, 80, false], [255, 250, false], [0, 80, false], [255, 250, false], [0, 200, false], [255, 80, false], [0, 80, false], [255, 80, false], [0, 80, false], [255, 80, false]],
   13: [[190, 55, true], [0, 90, false], [190, 55, true]],
   14: [[155, 55, false]],
   15: [[255, 130, false]],
   16: [[205, 80, false]],
   17: [[70, 90, false], [100, 90, false], [135, 90, false], [175, 90, false], [215, 90, false], [0, 55, false], [255, 85, true]],
-  18: [
-    [110, 55, false], [0, 120, false],
-    [140, 50, false], [0, 95, false],
-    [175, 45, false], [0, 70, false],
-    [210, 40, false], [0, 50, false],
-    [240, 40, false], [0, 35, false],
-    [255, 65, true]
-  ],
+  18: [[110, 55, false], [0, 120, false], [140, 50, false], [0, 95, false], [175, 45, false], [0, 70, false], [210, 40, false], [0, 50, false], [240, 40, false], [0, 35, false], [255, 65, true]],
   19: [[255, 65, false], [205, 65, false], [160, 65, false], [120, 65, false], [85, 65, false], [55, 65, false], [30, 60, false]],
-  20: [[60, 70, false], [130, 70, false], [205, 85, false], [135, 70, false], [70, 75, false], [145, 70, false], [225, 80, false], [255, 90, false], [175, 75, false], [95, 75, false], [40, 70, false]]
+  20: [[60, 70, false], [130, 70, false], [205, 85, false], [135, 70, false], [70, 75, false], [145, 70, false], [225, 80, false], [255, 90, false], [175, 75, false], [95, 75, false], [40, 70, false]],
+  21: [[230, 55, false], [0, 160, false], [140, 45, false]],
+  22: [[130, 50, false]],
+  23: [[255, 95, true], [0, 35, false], [160, 45, false]],
+  24: [[125, 50, false], [0, 55, false], [240, 70, true]],
+  25: [[170, 40, false], [0, 70, false], [185, 40, false], [0, 70, false], [200, 40, false], [0, 70, false], [220, 45, false]],
+  26: [[255, 70, true], [0, 40, false], [175, 55, false], [115, 55, false], [60, 50, false]],
+  27: [[255, 95, true], [0, 45, false], [210, 60, true], [0, 45, false], [130, 50, false]],
+  28: [[240, 55, false], [0, 130, false], [180, 50, false], [0, 95, false], [130, 45, false], [0, 65, false], [95, 40, false]],
+  29: [[255, 60, true], [180, 140, false], [90, 60, false]],
+  30: [[255, 120, true], [0, 30, false], [235, 90, true], [190, 90, false], [150, 95, false], [110, 100, false], [75, 100, false], [45, 90, false]],
+  31: [[170, 45, false], [255, 85, false], [120, 55, false]],
+  32: [[155, 45, false], [0, 35, false], [245, 70, true]],
+  33: [[120, 55, false], [0, 40, false], [165, 55, false], [0, 40, false], [210, 60, false], [0, 55, false], [255, 130, true]],
+  34: [[150, 45, false], [0, 90, false], [255, 70, true]],
+  35: [[140, 45, false], [0, 65, false], [180, 45, false], [0, 55, false], [220, 45, false], [0, 45, false], [255, 75, true]],
+  36: [[230, 85, true], [0, 55, false], [160, 85, true], [0, 55, false], [95, 120, false]],
+  37: [[85, 95, false], [115, 95, false], [150, 95, false], [190, 95, false], [225, 80, false], [195, 55, false], [240, 80, false], [205, 55, false], [255, 90, true]],
+  38: [[90, 80, false], [130, 80, false], [175, 80, false], [220, 80, false], [0, 45, false], [255, 60, true], [0, 70, false], [140, 45, false], [0, 55, false], [90, 40, false]],
+  39: [[95, 70, false], [140, 65, false], [195, 55, false], [255, 85, true]],
+  40: [[150, 60, false], [210, 60, false], [165, 55, false], [230, 55, true], [180, 50, false], [255, 55, true], [190, 50, false], [255, 90, true]],
+  46: [[140, 70, false], [0, 420, false], [140, 70, false], [0, 420, false], [140, 70, false]],
+  47: [[235, 55, true], [0, 95, false], [235, 55, true], [0, 95, false], [235, 55, true], [0, 95, false], [235, 55, true]],
+  48: [[210, 65, false], [0, 90, false], [210, 220, true]],
+  49: [[210, 220, true], [0, 90, false], [210, 65, false]],
+  50: [[160, 60, true], [0, 280, false], [185, 60, true], [0, 200, false], [215, 60, true], [0, 130, false], [255, 110, true]]
 };
 
 // Loop mode: rest (ms) before a cue repeats. Rhythmic and notification cues need a pause
 // so each repetition reads as a distinct event (e.g., Heartbeat ~66 bpm); continuous
 // envelopes and surface textures restart immediately for a seamless sensation.
 const LOOP_GAP_MS = {
-  1: 400, 2: 400, 8: 300, 14: 400, 16: 400, 15: 500,   // Selection & Impact
-  6: 0, 7: 0, 17: 400, 19: 0, 20: 0,                    // Smooth Envelopes
-  4: 600, 13: 600, 5: 600,                              // Semantic Feedback
-  10: 0, 11: 0, 12: 0,                                  // Surface Qualities
-  3: 720, 9: 700, 18: 500                               // Rhythmic Patterns
+  1: 400, 2: 400, 8: 300, 21: 400, 22: 300, 23: 500, 24: 500, 25: 300,          // UI & Controls
+  14: 400, 16: 400, 15: 500, 26: 600, 27: 600, 28: 500, 29: 500, 30: 700, 31: 450, // Impacts & Combat
+  4: 600, 13: 600, 5: 600, 32: 500, 33: 800, 34: 600, 35: 700, 36: 800,          // Game Feedback
+  6: 0, 7: 0, 17: 400, 19: 0, 20: 0, 37: 500, 38: 500, 39: 500, 40: 500,         // Envelopes & Forces
+  10: 0, 11: 0, 12: 0, 41: 0, 42: 0, 43: 0, 44: 0, 45: 0,                        // Surfaces & Textures
+  3: 720, 9: 700, 18: 500, 46: 420, 47: 95, 48: 700, 49: 700, 50: 600            // Accessibility & Guidance
 };
 let loopEnabled = false;
 let loopTimer = null;
@@ -210,7 +252,6 @@ let activeColor = "#2870B8";
 let stepIndex = 0;
 let stepStartMs = 0;
 let stepDurationMs = 0;
-let breathT = 0;
 let rampVal = 0;
 let rampDir = 1;
 let currentPwm = 0;
@@ -227,9 +268,9 @@ function buildCueButtons() {
 
   CUE_GROUPS.forEach((group) => {
     const card = document.createElement("div");
-    card.className = group.wide ? "group-card card-wide" : "group-card";
+    card.className = "group-card";
+    card.dataset.tag = group.tag;
     card.style.setProperty("--cat-color", group.color);
-    card.style.setProperty("--cat-bg", group.bg);
 
     const hdr = document.createElement("div");
     hdr.className = "group-hdr";
@@ -254,6 +295,11 @@ function buildCueButtons() {
     container.appendChild(card);
   });
 
+  buildFilterBar();
+  document.querySelectorAll(".seg-btn").forEach((b) => {
+    b.addEventListener("click", () => setIntensity(Number(b.dataset.pct)));
+  });
+
   if (!("serial" in navigator)) {
     document.getElementById("browser-note").hidden = false;
     const connectBtn = document.getElementById("connect-btn");
@@ -272,6 +318,37 @@ function buildCueButtons() {
   }
   setTimeout(notifyParentHeight, 50);
   setTimeout(notifyParentHeight, 300);
+}
+
+// Category filter: "All" or one category (shown full width)
+function buildFilterBar() {
+  const bar = document.getElementById("category-filter");
+  const total = CUE_GROUPS.reduce((n, g) => n + g.cues.length, 0);
+  const items = [{ tag: "all", title: "All", color: "#000000", count: total }]
+    .concat(CUE_GROUPS.map((g) => ({ tag: g.tag, title: g.title, color: g.color, count: g.cues.length })));
+  items.forEach((item) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-btn";
+    btn.dataset.tag = item.tag;
+    btn.style.setProperty("--cat-color", item.color);
+    btn.setAttribute("aria-pressed", String(item.tag === "all"));
+    btn.textContent = `${item.title} (${item.count})`;
+    btn.addEventListener("click", () => applyFilter(item.tag));
+    bar.appendChild(btn);
+  });
+}
+
+function applyFilter(tag) {
+  document.querySelectorAll(".filter-btn").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.tag === tag));
+  });
+  document.querySelectorAll(".group-card").forEach((card) => {
+    const show = tag === "all" || card.dataset.tag === tag;
+    card.hidden = !show;
+    card.classList.toggle("card-full", tag !== "all");
+  });
+  notifyParentHeight();
 }
 
 function highlightButton(cueId) {
@@ -345,6 +422,7 @@ async function toggleSerialConnection() {
     serialPort = await navigator.serial.requestPort();
     await serialPort.open({ baudRate: 115200 });
     serialWriter = serialPort.writable.getWriter();
+    await sendSerial(`I,${intensityPct}\n`);
 
     btn.textContent = "Disconnect";
     btn.classList.add("connected");
@@ -369,6 +447,86 @@ async function sendSerial(cmd) {
   }
 }
 
+// --- Intensity (Microsoft XAG 110): mirrors I,<pct> in Haptic_Cues_Manager.ino ---
+let intensityPct = 100;
+let rawPwm = 0;
+function scalePwm(raw) {
+  return raw === 0 ? 0 : Math.min(255, Math.floor((raw * intensityPct) / 100));
+}
+function setPwm(raw) {
+  rawPwm = raw;
+  currentPwm = scalePwm(raw);
+}
+function setIntensity(pct) {
+  intensityPct = pct;
+  currentPwm = scalePwm(rawPwm);
+  document.querySelectorAll(".seg-btn").forEach((b) => {
+    b.setAttribute("aria-pressed", String(Number(b.dataset.pct) === pct));
+  });
+  sendSerial(`I,${pct}\n`);
+  updateTelemetry();
+}
+// Arduino random(min, max): max is exclusive
+function rnd(min, max) {
+  return Math.floor(min + Math.random() * (max - min));
+}
+
+// Procedural cues (same parameters as updateCue() in Haptic_Cues_Manager.ino).
+// start() sets the first output; step(now) returns false when the cue ends.
+let waveT = 0;
+function sineStep(now, ms, inc, end, base, amp) {
+  waveT += inc * Math.max(1, Math.floor((now - stepStartMs) / ms));
+  if (waveT >= end) return false;
+  setPwm(base + Math.trunc(amp * Math.sin(waveT)));
+  return true;
+}
+function countedStep(limit, even, odd) {
+  stepIndex++;
+  if (stepIndex >= limit) return false;
+  const [pwm, dur] = stepIndex % 2 === 0 ? even() : odd();
+  setPwm(pwm);
+  stepDurationMs = dur;
+  return true;
+}
+const PROCEDURAL = {
+  6:  { start: () => { waveT = 0; stepDurationMs = 10; setPwm(127); },
+        step: (now) => sineStep(now, 10, 0.05, 2 * Math.PI, 127, 127) },
+  7:  { start: () => { rampVal = 0; rampDir = 1; stepDurationMs = 5; setPwm(0); },
+        step: (now) => {
+          const n = Math.max(1, Math.floor((now - stepStartMs) / 5));
+          for (let i = 0; i < n; i++) {
+            rampVal += rampDir;
+            if (rampVal >= 255) { rampVal = 255; rampDir = -1; }
+            else if (rampVal <= 0 && rampDir === -1) return false;
+          }
+          setPwm(rampVal);
+          return true;
+        } },
+  10: { start: () => { setPwm(140); stepDurationMs = 40; },
+        step: () => countedStep(200, () => [140, 40], () => [120, 40]) },
+  11: { start: () => { setPwm(rnd(170, 256)); stepDurationMs = rnd(20, 50); },
+        step: () => countedStep(120, () => [rnd(170, 256), rnd(20, 50)], () => [0, rnd(20, 60)]) },
+  12: { start: () => { setPwm(255); stepDurationMs = 70; },
+        step: () => countedStep(40, () => [255, 70], () => [0, 120]) },
+  41: { start: () => { setPwm(145); stepDurationMs = 75; },
+        step: () => countedStep(48, () => [145, 75], () => [105, 55]) },
+  42: { start: () => { setPwm(rnd(120, 176)); stepDurationMs = rnd(40, 56); },
+        step: () => countedStep(36, () => [rnd(120, 176), rnd(40, 56)], () => [0, rnd(110, 211)]) },
+  43: { start: () => { setPwm(90); stepDurationMs = 60; },
+        step: () => {
+          stepIndex++;
+          if (stepIndex >= 60) return false;
+          const grip = stepIndex % 10 === 0;
+          setPwm(grip ? 155 : 90);
+          stepDurationMs = grip ? 45 : 60;
+          return true;
+        } },
+  44: { start: () => { waveT = 0; stepDurationMs = 12; setPwm(115); },
+        step: (now) => sineStep(now, 12, 0.08, 4 * Math.PI, 115, 40) },
+  45: { start: () => { setPwm(rnd(125, 196)); stepDurationMs = rnd(30, 46); },
+        step: () => countedStep(100, () => [rnd(125, 196), rnd(30, 46)], () => [rnd(125, 196), rnd(30, 46)]) }
+};
+
 // --- Cue playback engine (mirrors Arduino non-blocking state machine) ---
 function clearLoopTimer() {
   if (loopTimer !== null) {
@@ -386,6 +544,7 @@ function stopCue(sendToHardware = false) {
   activeCue = 0;
   activeCueName = "None";
   stepIndex = 0;
+  rawPwm = 0;
   currentPwm = 0;
   currentLed = false;
   highlightButton(0);
@@ -425,34 +584,14 @@ function triggerCue(id, name, color) {
   stepStartMs = performance.now();
   highlightButton(id);
 
+  currentLed = false;
   if (STEP_TABLES[id]) {
     const [pwm, dur, led] = STEP_TABLES[id][0];
-    currentPwm = pwm;
+    setPwm(pwm);
     stepDurationMs = dur;
     currentLed = led;
-  } else if (id === 6) {
-    breathT = 0.0;
-    stepDurationMs = 10;
-    currentPwm = 127;
-    currentLed = false;
-  } else if (id === 7) {
-    rampVal = 0;
-    rampDir = 1;
-    stepDurationMs = 5;
-    currentPwm = 0;
-    currentLed = false;
-  } else if (id === 10) {
-    currentPwm = 140;
-    stepDurationMs = 40;
-    currentLed = false;
-  } else if (id === 11) {
-    currentPwm = Math.floor(170 + Math.random() * 86);
-    stepDurationMs = Math.floor(20 + Math.random() * 30);
-    currentLed = false;
-  } else if (id === 12) {
-    currentPwm = 255;
-    stepDurationMs = 70;
-    currentLed = false;
+  } else if (PROCEDURAL[id]) {
+    PROCEDURAL[id].start();
   }
 
   updateTelemetry();
@@ -469,71 +608,19 @@ function stepCueSimulation() {
     const table = STEP_TABLES[activeCue];
     if (stepIndex >= table.length) {
       finishCue();
-    } else {
-      const [pwm, dur, led] = table[stepIndex];
-      currentPwm = pwm;
-      stepDurationMs = dur;
-      currentLed = led;
-      stepStartMs = now;
+      return;
     }
-  } else if (activeCue === 6) {
-    const stepsElapsed = Math.max(1, Math.floor((now - stepStartMs) / 10));
-    breathT += 0.05 * stepsElapsed;
-    if (breathT >= 2.0 * Math.PI) {
-      finishCue();
-    } else {
-      currentPwm = Math.round(127 + 127 * Math.sin(breathT));
-      stepStartMs = now;
-    }
-  } else if (activeCue === 7) {
-    const stepsElapsed = Math.max(1, Math.floor((now - stepStartMs) / 5));
-    for (let i = 0; i < stepsElapsed; i++) {
-      rampVal += rampDir;
-      if (rampVal >= 255) {
-        rampVal = 255;
-        rampDir = -1;
-      } else if (rampVal <= 0 && rampDir === -1) {
-        finishCue();
-        return;
-      }
-    }
-    currentPwm = rampVal;
+    const [pwm, dur, led] = table[stepIndex];
+    setPwm(pwm);
+    stepDurationMs = dur;
+    currentLed = led;
     stepStartMs = now;
-  } else if (activeCue === 10) {
-    stepIndex++;
-    if (stepIndex >= 200) {
+  } else if (PROCEDURAL[activeCue]) {
+    if (!PROCEDURAL[activeCue].step(now)) {
       finishCue();
-    } else {
-      currentPwm = stepIndex % 2 === 0 ? 140 : 120;
-      stepStartMs = now;
-      stepDurationMs = 40;
+      return;
     }
-  } else if (activeCue === 11) {
-    stepIndex++;
-    if (stepIndex >= 120) {
-      finishCue();
-    } else if (stepIndex % 2 === 0) {
-      currentPwm = Math.floor(170 + Math.random() * 86);
-      stepStartMs = now;
-      stepDurationMs = Math.floor(20 + Math.random() * 30);
-    } else {
-      currentPwm = 0;
-      stepStartMs = now;
-      stepDurationMs = Math.floor(20 + Math.random() * 40);
-    }
-  } else if (activeCue === 12) {
-    stepIndex++;
-    if (stepIndex >= 40) {
-      finishCue();
-    } else if (stepIndex % 2 === 0) {
-      currentPwm = 255;
-      stepStartMs = now;
-      stepDurationMs = 70;
-    } else {
-      currentPwm = 0;
-      stepStartMs = now;
-      stepDurationMs = 120;
-    }
+    stepStartMs = now;
   }
 
   updateTelemetry();

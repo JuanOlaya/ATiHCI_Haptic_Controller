@@ -1,10 +1,13 @@
 // ============================================================
-// Haptic Cues Manager (Non-Blocking with millis())
-// Aligned with Apple HIG (Playing Haptics) & Google Android
-// Haptics Design Principles.
+// Haptic Cues Manager — 50-Cue Library (Non-Blocking millis())
+// Aligned with Apple HIG, Google Android, Meta, Microsoft
+// (XAG 110 Accessibility), and Razer / Interhaptics guidelines.
 //
 // Open Serial Monitor at 115200 baud (any line ending works!)
-// Send a number (1-20) to trigger a cue immediately, or 0 to stop.
+// Commands:
+//   1-50     -> Trigger cue immediately (IDs 1-20 backward-compatible)
+//   0        -> Stop motor & reprint menu
+//   I,<pct>  -> Set global intensity scale 25-100% (e.g. I,75)
 // ============================================================
 
 const int motorPin = 9;
@@ -15,113 +18,222 @@ String serialBuf = "";
 unsigned long lastCharMs = 0;
 const unsigned long SERIAL_IDLE_MS = 30;  // Works even with "No line ending"
 
+// --- Global intensity scale (Microsoft XAG 110 accessibility) ---
+int intensityPct = 100;
+
 // --- Active cue state ---
 int activeCue = 0;
 int stepIndex = 0;
 unsigned long stepStartMs = 0;
 unsigned long stepDurationMs = 0;
-float breathT = 0.0;
+float waveT = 0.0;
 int rampVal = 0;
 int rampDir = 1;
 
-// Step structure for pattern-based cues
 struct Step {
   uint8_t pwm;
   uint16_t durationMs;
   bool led;
 };
 
-// --- Transient / Selection & Impact cues (Apple HIG: Transient / Android: Crisp feedback) ---
-const Step CLICK_STEPS[] = {
-  {255, 65, false}
+struct CueDef {
+  uint8_t id;
+  const char *name;
+  const Step *steps;
+  uint8_t count;
 };
 
-const Step DOUBLE_CLICK_STEPS[] = {
-  {255, 65, false}, {0, 80, false}, {255, 65, false}
-};
+#define STEP_COUNT(arr) (sizeof(arr) / sizeof(Step))
 
-const Step LIGHT_IMPACT_STEPS[] = {
-  {155, 55, false}
-};
-
-const Step MEDIUM_IMPACT_STEPS[] = {
-  {205, 80, false}
-};
-
-const Step HEAVY_IMPACT_STEPS[] = {
-  {255, 130, false}
-};
-
-const Step CHARGE_RELEASE_STEPS[] = {
-  {70, 90, false}, {100, 90, false}, {135, 90, false},
-  {175, 90, false}, {215, 90, false}, {0, 55, false},
-  {255, 85, true}
-};
-
-const Step DECAY_FALL_STEPS[] = {
-  {255, 65, false}, {205, 65, false}, {160, 65, false},
-  {120, 65, false}, {85, 65, false},  {55, 65, false},
-  {30, 60, false}
-};
-
-const Step DOUBLE_SWELL_STEPS[] = {
-  {60, 70, false},  {130, 70, false}, {205, 85, false},
-  {135, 70, false}, {70, 75, false},  {145, 70, false},
-  {225, 80, false}, {255, 90, false}, {175, 75, false},
-  {95, 75, false},  {40, 70, false}
-};
-
-const Step SPIN_STEPS[] = {
-  {110, 55, false}, {0, 120, false},
-  {140, 50, false}, {0, 95, false},
-  {175, 45, false}, {0, 70, false},
-  {210, 40, false}, {0, 50, false},
-  {240, 40, false}, {0, 35, false},
-  {255, 65, true}
-};
-
-const Step TICK_STEPS[] = {
-  {255, 50, false}, {0, 150, false},
-  {255, 50, false}, {0, 150, false},
-  {255, 50, false}, {0, 150, false},
-  {255, 50, false}, {0, 150, false},
+// ============================================================
+// 1. UI & Controls (ui)
+// ============================================================
+const Step S_CLICK[]        = {{255, 65, false}};
+const Step S_DBL_CLICK[]    = {{255, 65, false}, {0, 80, false}, {255, 65, false}};
+const Step S_TICK_NAV[]     = {
+  {255, 50, false}, {0, 150, false}, {255, 50, false}, {0, 150, false},
+  {255, 50, false}, {0, 150, false}, {255, 50, false}, {0, 150, false},
   {255, 50, false}
 };
-
-// --- Semantic Notification cues (Apple HIG: Success / Warning / Error; Android: CONFIRM / REJECT) ---
-const Step SUCCESS_STEPS[] = {
-  {100, 60, false}, {180, 60, false}, {255, 80, false}
+const Step S_PRESS_REL[]    = {{230, 55, false}, {0, 160, false}, {140, 45, false}};
+const Step S_SOFT_DETENT[]  = {{130, 50, false}};
+const Step S_HARD_STOP[]    = {{255, 95, true}, {0, 35, false}, {160, 45, false}};
+const Step S_TOGGLE[]       = {{125, 50, false}, {0, 55, false}, {240, 70, true}};
+const Step S_RATCHET[]      = {
+  {170, 40, false}, {0, 70, false}, {185, 40, false}, {0, 70, false},
+  {200, 40, false}, {0, 70, false}, {220, 45, false}
 };
 
-const Step WARNING_STEPS[] = {
-  {190, 55, true}, {0, 90, false}, {190, 55, true}
+// ============================================================
+// 2. Impacts & Combat (impact)
+// ============================================================
+const Step S_LIGHT_IMP[]    = {{155, 55, false}};
+const Step S_MED_IMP[]      = {{205, 80, false}};
+const Step S_HEAVY_IMP[]    = {{255, 130, false}};
+const Step S_RECOIL[]       = {
+  {255, 70, true}, {0, 40, false}, {175, 55, false}, {115, 55, false}, {60, 50, false}
 };
+const Step S_DAMAGE[]       = {
+  {255, 95, true}, {0, 45, false}, {210, 60, true}, {0, 45, false}, {130, 50, false}
+};
+const Step S_BOUNCE[]       = {
+  {240, 55, false}, {0, 130, false}, {180, 50, false}, {0, 95, false},
+  {130, 45, false}, {0, 65, false},  {95, 40, false}
+};
+const Step S_SHIELD[]       = {{255, 60, true}, {180, 140, false}, {90, 60, false}};
+const Step S_EXPLOSION[]    = {
+  {255, 120, true}, {0, 30, false},  {235, 90, true}, {190, 90, false},
+  {150, 95, false}, {110, 100, false}, {75, 100, false}, {45, 90, false}
+};
+const Step S_FOOTSTEP[]     = {{170, 45, false}, {255, 85, false}, {120, 55, false}};
 
-const Step ERROR_STEPS[] = {
-  {255, 40, true}, {0, 50, false},
-  {255, 40, true}, {0, 50, false},
+// ============================================================
+// 3. Game Feedback (feedback)
+// ============================================================
+const Step S_SUCCESS[]      = {{100, 60, false}, {180, 60, false}, {255, 80, false}};
+const Step S_WARNING[]      = {{190, 55, true}, {0, 90, false}, {190, 55, true}};
+const Step S_ERROR[]        = {
+  {255, 40, true}, {0, 50, false}, {255, 40, true}, {0, 50, false},
   {255, 40, true}, {0, 50, false}
 };
-
-// --- Rhythmic & Expressive patterns ---
-const Step HEARTBEAT_STEPS[] = {
-  {255, 50, false}, {0, 70, false}, {220, 60, false}
+const Step S_COIN[]         = {{155, 45, false}, {0, 35, false}, {245, 70, true}};
+const Step S_LEVEL_UP[]     = {
+  {120, 55, false}, {0, 40, false}, {165, 55, false}, {0, 40, false},
+  {210, 60, false}, {0, 55, false}, {255, 130, true}
+};
+const Step S_UNLOCK[]       = {{150, 45, false}, {0, 90, false}, {255, 70, true}};
+const Step S_COMBO[]        = {
+  {140, 45, false}, {0, 65, false}, {180, 45, false}, {0, 55, false},
+  {220, 45, false}, {0, 45, false}, {255, 75, true}
+};
+const Step S_POWER_DOWN[]   = {
+  {230, 85, true}, {0, 55, false}, {160, 85, true}, {0, 55, false}, {95, 120, false}
 };
 
-const Step SOS_STEPS[] = {
-  // S
-  {255, 80, false}, {0, 80, false},
-  {255, 80, false}, {0, 80, false},
-  {255, 80, false}, {0, 200, false},
-  // O
-  {255, 250, false}, {0, 80, false},
-  {255, 250, false}, {0, 80, false},
-  {255, 250, false}, {0, 200, false},
-  // S
-  {255, 80, false}, {0, 80, false},
-  {255, 80, false}, {0, 80, false},
-  {255, 80, false}
+// ============================================================
+// 4. Envelopes & Forces (envelope)
+// ============================================================
+const Step S_CHARGE_REL[]   = {
+  {70, 90, false}, {100, 90, false}, {135, 90, false}, {175, 90, false},
+  {215, 90, false}, {0, 55, false},  {255, 85, true}
 };
+const Step S_DECAY[]        = {
+  {255, 65, false}, {205, 65, false}, {160, 65, false}, {120, 65, false},
+  {85, 65, false},  {55, 65, false},  {30, 60, false}
+};
+const Step S_DBL_SWELL[]    = {
+  {60, 70, false},  {130, 70, false}, {205, 85, false}, {135, 70, false},
+  {70, 75, false},  {145, 70, false}, {225, 80, false}, {255, 90, false},
+  {175, 75, false}, {95, 75, false},  {40, 70, false}
+};
+const Step S_BOW_DRAW[]     = {
+  {85, 95, false},  {115, 95, false}, {150, 95, false}, {190, 95, false},
+  {225, 80, false}, {195, 55, false}, {240, 80, false}, {205, 55, false},
+  {255, 90, true}
+};
+const Step S_SPRING_SNAP[]  = {
+  {90, 80, false},  {130, 80, false}, {175, 80, false}, {220, 80, false},
+  {0, 45, false},   {255, 60, true},  {0, 70, false},   {140, 45, false},
+  {0, 55, false},   {90, 40, false}
+};
+const Step S_MAGNET_SNAP[]  = {
+  {95, 70, false}, {140, 65, false}, {195, 55, false}, {255, 85, true}
+};
+const Step S_OVERHEAT[]     = {
+  {150, 60, false}, {210, 60, false}, {165, 55, false}, {230, 55, true},
+  {180, 50, false}, {255, 55, true},  {190, 50, false}, {255, 90, true}
+};
+
+// 5. Surfaces & Textures (surface): all procedural, see updateCue()
+
+// ============================================================
+// 6. Accessibility & Guidance (access)
+// ============================================================
+const Step S_HEARTBEAT[]    = {{255, 50, false}, {0, 70, false}, {220, 60, false}};
+const Step S_SOS[]          = {
+  {255, 80, false},  {0, 80, false}, {255, 80, false},  {0, 80, false}, {255, 80, false},  {0, 200, false},
+  {255, 250, false}, {0, 80, false}, {255, 250, false}, {0, 80, false}, {255, 250, false}, {0, 200, false},
+  {255, 80, false},  {0, 80, false}, {255, 80, false},  {0, 80, false}, {255, 80, false}
+};
+const Step S_SPIN[]         = {
+  {110, 55, false}, {0, 120, false}, {140, 50, false}, {0, 95, false},
+  {175, 45, false}, {0, 70, false},  {210, 40, false}, {0, 50, false},
+  {240, 40, false}, {0, 35, false},  {255, 65, true}
+};
+const Step S_PROX_FAR[]     = {
+  {140, 70, false}, {0, 420, false}, {140, 70, false}, {0, 420, false}, {140, 70, false}
+};
+const Step S_PROX_NEAR[]    = {
+  {235, 55, true}, {0, 95, false}, {235, 55, true}, {0, 95, false},
+  {235, 55, true}, {0, 95, false}, {235, 55, true}
+};
+const Step S_TURN_LEFT[]    = {{210, 65, false}, {0, 90, false}, {210, 220, true}};
+const Step S_TURN_RIGHT[]   = {{210, 220, true}, {0, 90, false}, {210, 65, false}};
+const Step S_COUNTDOWN[]    = {
+  {160, 60, true}, {0, 280, false}, {185, 60, true}, {0, 200, false},
+  {215, 60, true}, {0, 130, false}, {255, 110, true}
+};
+
+// ============================================================
+// Pattern lookup table (40 pattern cues; 10 procedural cues are in updateCue())
+// ============================================================
+const CueDef PATTERN_CUES[] = {
+  {1,  "Click",                     S_CLICK,       STEP_COUNT(S_CLICK)},
+  {2,  "Double Click",              S_DBL_CLICK,   STEP_COUNT(S_DBL_CLICK)},
+  {3,  "Heartbeat",                 S_HEARTBEAT,   STEP_COUNT(S_HEARTBEAT)},
+  {4,  "Success",                   S_SUCCESS,     STEP_COUNT(S_SUCCESS)},
+  {5,  "Error (+LED)",              S_ERROR,       STEP_COUNT(S_ERROR)},
+  {8,  "Tick-Tick Nav",             S_TICK_NAV,    STEP_COUNT(S_TICK_NAV)},
+  {9,  "SOS",                       S_SOS,         STEP_COUNT(S_SOS)},
+  {13, "Warning (+LED)",            S_WARNING,     STEP_COUNT(S_WARNING)},
+  {14, "Light Impact",              S_LIGHT_IMP,   STEP_COUNT(S_LIGHT_IMP)},
+  {15, "Heavy Impact",              S_HEAVY_IMP,   STEP_COUNT(S_HEAVY_IMP)},
+  {16, "Medium Impact",             S_MED_IMP,     STEP_COUNT(S_MED_IMP)},
+  {17, "Charge & Release (+LED)",   S_CHARGE_REL,  STEP_COUNT(S_CHARGE_REL)},
+  {18, "Power-Up / Spin (+LED)",    S_SPIN,        STEP_COUNT(S_SPIN)},
+  {19, "Decay / Quick Fall",        S_DECAY,       STEP_COUNT(S_DECAY)},
+  {20, "Double Swell",              S_DBL_SWELL,   STEP_COUNT(S_DBL_SWELL)},
+  {21, "Press & Release",           S_PRESS_REL,   STEP_COUNT(S_PRESS_REL)},
+  {22, "Soft Detent",               S_SOFT_DETENT, STEP_COUNT(S_SOFT_DETENT)},
+  {23, "Hard Stop / Limit (+LED)",  S_HARD_STOP,   STEP_COUNT(S_HARD_STOP)},
+  {24, "Toggle On / Off (+LED)",    S_TOGGLE,      STEP_COUNT(S_TOGGLE)},
+  {25, "Dial Ratchet",              S_RATCHET,     STEP_COUNT(S_RATCHET)},
+  {26, "Recoil / Shockwave (+LED)", S_RECOIL,      STEP_COUNT(S_RECOIL)},
+  {27, "Damage / Hit (+LED)",       S_DAMAGE,      STEP_COUNT(S_DAMAGE)},
+  {28, "Bounce / Ricochet",         S_BOUNCE,      STEP_COUNT(S_BOUNCE)},
+  {29, "Shield Block (+LED)",       S_SHIELD,      STEP_COUNT(S_SHIELD)},
+  {30, "Explosion Rumble (+LED)",   S_EXPLOSION,   STEP_COUNT(S_EXPLOSION)},
+  {31, "Heavy Footstep",            S_FOOTSTEP,    STEP_COUNT(S_FOOTSTEP)},
+  {32, "Coin / Pickup (+LED)",      S_COIN,        STEP_COUNT(S_COIN)},
+  {33, "Level Up / Fanfare (+LED)", S_LEVEL_UP,    STEP_COUNT(S_LEVEL_UP)},
+  {34, "Unlock / Latch (+LED)",     S_UNLOCK,      STEP_COUNT(S_UNLOCK)},
+  {35, "Combo Streak (+LED)",       S_COMBO,       STEP_COUNT(S_COMBO)},
+  {36, "Power Down / Fail (+LED)",  S_POWER_DOWN,  STEP_COUNT(S_POWER_DOWN)},
+  {37, "Bow Tension / Draw (+LED)", S_BOW_DRAW,    STEP_COUNT(S_BOW_DRAW)},
+  {38, "Spring Pull & Snap (+LED)", S_SPRING_SNAP, STEP_COUNT(S_SPRING_SNAP)},
+  {39, "Magnet Snap (+LED)",        S_MAGNET_SNAP, STEP_COUNT(S_MAGNET_SNAP)},
+  {40, "Overheat / Overload (+LED)",S_OVERHEAT,    STEP_COUNT(S_OVERHEAT)},
+  {46, "Proximity: Far (Slow)",     S_PROX_FAR,    STEP_COUNT(S_PROX_FAR)},
+  {47, "Proximity: Near (+LED)",    S_PROX_NEAR,   STEP_COUNT(S_PROX_NEAR)},
+  {48, "Turn Left (Short-Long)",    S_TURN_LEFT,   STEP_COUNT(S_TURN_LEFT)},
+  {49, "Turn Right (Long-Short)",   S_TURN_RIGHT,  STEP_COUNT(S_TURN_RIGHT)},
+  {50, "Countdown / Low Health",    S_COUNTDOWN,   STEP_COUNT(S_COUNTDOWN)}
+};
+
+const uint8_t PATTERN_CUE_COUNT = sizeof(PATTERN_CUES) / sizeof(CueDef);
+const CueDef *activePattern = nullptr;
+
+uint8_t scalePwm(uint8_t raw) {
+  if (raw == 0) return 0;
+  return (uint8_t)constrain(((int)raw * intensityPct) / 100, 0, 255);
+}
+
+const CueDef *findPatternCue(int id) {
+  for (uint8_t i = 0; i < PATTERN_CUE_COUNT; i++) {
+    if (PATTERN_CUES[i].id == id) return &PATTERN_CUES[i];
+  }
+  return nullptr;
+}
 
 void setup() {
   pinMode(motorPin, OUTPUT);
@@ -156,7 +268,6 @@ void readSerialNonBlocking() {
     }
   }
 
-  // Auto-submit if user has "No line ending" enabled in Serial Monitor
   if (serialBuf.length() > 0 && (millis() - lastCharMs >= SERIAL_IDLE_MS)) {
     handleCommand(serialBuf);
     serialBuf = "";
@@ -167,6 +278,16 @@ void handleCommand(String input) {
   input.trim();
   if (input.length() == 0) return;
 
+  // Intensity scale command: I,50 / I,75 / I,100 (Microsoft XAG 110)
+  if (input.startsWith("I,") || input.startsWith("i,")) {
+    int pct = input.substring(2).toInt();
+    intensityPct = constrain(pct, 25, 100);
+    Serial.print(">> Intensity scale set to ");
+    Serial.print(intensityPct);
+    Serial.println("%");
+    return;
+  }
+
   int choice = input.toInt();
 
   if (choice == 0) {
@@ -175,12 +296,12 @@ void handleCommand(String input) {
     return;
   }
 
-  if (choice >= 1 && choice <= 20) {
+  if (choice >= 1 && choice <= 50) {
     startCue(choice);
   } else {
     Serial.print("Unknown command: ");
     Serial.println(input);
-    Serial.println("Send 1-20 (or 0 to stop/menu).");
+    Serial.println("Send 1-50, I,<25-100>, or 0 to stop/menu.");
   }
 }
 
@@ -189,9 +310,17 @@ void handleCommand(String input) {
 // ============================================================
 void stopCue() {
   activeCue = 0;
+  activePattern = nullptr;
   stepIndex = 0;
   analogWrite(motorPin, 0);
   digitalWrite(ledPin, LOW);
+}
+
+void applyStep(const Step &s) {
+  analogWrite(motorPin, scalePwm(s.pwm));
+  digitalWrite(ledPin, s.led ? HIGH : LOW);
+  stepStartMs = millis();
+  stepDurationMs = s.durationMs;
 }
 
 void startCue(int cue) {
@@ -201,111 +330,73 @@ void startCue(int cue) {
   stepStartMs = millis();
   stepDurationMs = 0;
 
+  const CueDef *def = findPatternCue(cue);
+  if (def != nullptr) {
+    activePattern = def;
+    Serial.print(">> [");
+    Serial.print(def->id);
+    Serial.print("] ");
+    Serial.println(def->name);
+    applyStep(def->steps[0]);
+    return;
+  }
+
+  // Procedural & stochastic continuous cues (10 cues)
   switch (cue) {
-    case 1:
-      Serial.println(">> [1] Click (Transient - Selection)");
-      applyStep(CLICK_STEPS[0]);
-      break;
-    case 2:
-      Serial.println(">> [2] Double Click (Transient - Confirmation)");
-      applyStep(DOUBLE_CLICK_STEPS[0]);
-      break;
-    case 3:
-      Serial.println(">> [3] Heartbeat (Rhythm)");
-      applyStep(HEARTBEAT_STEPS[0]);
-      break;
-    case 4:
-      Serial.println(">> [4] Success (Notification - Positive)");
-      applyStep(SUCCESS_STEPS[0]);
-      break;
-    case 5:
-      Serial.println(">> [5] Error (Notification - Alert + LED)");
-      applyStep(ERROR_STEPS[0]);
-      break;
     case 6:
-      Serial.println(">> [6] Breathing (Continuous - Smooth Envelope)");
-      breathT = 0.0;
+      Serial.println(">> [6] Breathing");
+      waveT = 0.0;
       stepDurationMs = 10;
-      analogWrite(motorPin, 127);
+      analogWrite(motorPin, scalePwm(127));
       break;
     case 7:
-      Serial.println(">> [7] Fade In / Fade Out (Continuous - Ramp)");
+      Serial.println(">> [7] Fade In / Out");
       rampVal = 0;
       rampDir = 1;
       stepDurationMs = 5;
       analogWrite(motorPin, 0);
       break;
-    case 8:
-      Serial.println(">> [8] Tick-Tick Navigation (Transient - Detents)");
-      applyStep(TICK_STEPS[0]);
-      break;
-    case 9:
-      Serial.println(">> [9] SOS (Pattern - Emergency)");
-      applyStep(SOS_STEPS[0]);
-      break;
     case 10:
-      Serial.println(">> [10] Texture: Smooth Road (Continuous - Texture)");
-      analogWrite(motorPin, 140);
+      Serial.println(">> [10] Smooth Road");
+      analogWrite(motorPin, scalePwm(140));
       stepDurationMs = 40;
       break;
     case 11:
-      Serial.println(">> [11] Texture: Gravel Road (Continuous - Texture)");
-      analogWrite(motorPin, random(170, 256));
+      Serial.println(">> [11] Gravel Road");
+      analogWrite(motorPin, scalePwm(random(170, 256)));
       stepDurationMs = random(20, 50);
       break;
     case 12:
-      Serial.println(">> [12] Texture: Cobblestone (Continuous - Texture)");
-      analogWrite(motorPin, 255);
+      Serial.println(">> [12] Cobblestone");
+      analogWrite(motorPin, scalePwm(255));
       stepDurationMs = 70;
       break;
-    case 13:
-      Serial.println(">> [13] Warning (Notification - Caution + LED)");
-      applyStep(WARNING_STEPS[0]);
+    case 41:
+      Serial.println(">> [41] Engine Idle");
+      analogWrite(motorPin, scalePwm(145));
+      stepDurationMs = 75;
       break;
-    case 14:
-      Serial.println(">> [14] Light Impact (Transient - Impact, low intensity)");
-      applyStep(LIGHT_IMPACT_STEPS[0]);
+    case 42:
+      Serial.println(">> [42] Raindrops");
+      analogWrite(motorPin, scalePwm(random(120, 176)));
+      stepDurationMs = random(40, 56);
       break;
-    case 15:
-      Serial.println(">> [15] Heavy Impact (Transient - Impact, high intensity)");
-      applyStep(HEAVY_IMPACT_STEPS[0]);
+    case 43:
+      Serial.println(">> [43] Ice / Slippery");
+      analogWrite(motorPin, scalePwm(90));
+      stepDurationMs = 60;
       break;
-    case 16:
-      Serial.println(">> [16] Medium Impact (Transient - Impact, medium intensity)");
-      applyStep(MEDIUM_IMPACT_STEPS[0]);
+    case 44:
+      Serial.println(">> [44] Water Ripple");
+      waveT = 0.0;
+      stepDurationMs = 12;
+      analogWrite(motorPin, scalePwm(115));
       break;
-    case 17:
-      Serial.println(">> [17] Charge & Release (Continuous - Slow Rise + Thud)");
-      applyStep(CHARGE_RELEASE_STEPS[0]);
+    case 45:
+      Serial.println(">> [45] Sand / Rough Grit");
+      analogWrite(motorPin, scalePwm(random(125, 196)));
+      stepDurationMs = random(30, 46);
       break;
-    case 18:
-      Serial.println(">> [18] Power-Up / Spin (Rhythm - Accelerating pulses)");
-      applyStep(SPIN_STEPS[0]);
-      break;
-    case 19:
-      Serial.println(">> [19] Decay / Quick Fall (Continuous - Exponential fall)");
-      applyStep(DECAY_FALL_STEPS[0]);
-      break;
-    case 20:
-      Serial.println(">> [20] Double Swell (Continuous - Dual smooth wave)");
-      applyStep(DOUBLE_SWELL_STEPS[0]);
-      break;
-  }
-}
-
-void applyStep(const Step &s) {
-  analogWrite(motorPin, s.pwm);
-  digitalWrite(ledPin, s.led ? HIGH : LOW);
-  stepStartMs = millis();
-  stepDurationMs = s.durationMs;
-}
-
-void advancePattern(const Step *steps, int count) {
-  stepIndex++;
-  if (stepIndex >= count) {
-    stopCue();
-  } else {
-    applyStep(steps[stepIndex]);
   }
 }
 
@@ -318,33 +409,28 @@ void updateCue() {
   unsigned long now = millis();
   if (now - stepStartMs < stepDurationMs) return;
 
+  if (activePattern != nullptr) {
+    stepIndex++;
+    if (stepIndex >= activePattern->count) {
+      stopCue();
+    } else {
+      applyStep(activePattern->steps[stepIndex]);
+    }
+    return;
+  }
+
   switch (activeCue) {
-    case 1:
-      advancePattern(CLICK_STEPS, sizeof(CLICK_STEPS) / sizeof(Step));
-      break;
-    case 2:
-      advancePattern(DOUBLE_CLICK_STEPS, sizeof(DOUBLE_CLICK_STEPS) / sizeof(Step));
-      break;
-    case 3:
-      advancePattern(HEARTBEAT_STEPS, sizeof(HEARTBEAT_STEPS) / sizeof(Step));
-      break;
-    case 4:
-      advancePattern(SUCCESS_STEPS, sizeof(SUCCESS_STEPS) / sizeof(Step));
-      break;
-    case 5:
-      advancePattern(ERROR_STEPS, sizeof(ERROR_STEPS) / sizeof(Step));
-      break;
-    case 6:  // Breathing
-      breathT += 0.05;
-      if (breathT >= 2.0 * PI) {
+    case 6:  // Breathing (1 full sine cycle)
+      waveT += 0.05;
+      if (waveT >= 2.0 * PI) {
         stopCue();
       } else {
-        int amp = 127 + (int)(127.0 * sin(breathT));
-        analogWrite(motorPin, amp);
+        analogWrite(motorPin, scalePwm(127 + (int)(127.0 * sin(waveT))));
         stepStartMs = now;
       }
       break;
-    case 7:  // Ramp (Fade In / Fade Out)
+
+    case 7:  // Fade In / Fade Out (linear ramp)
       rampVal += rampDir;
       if (rampVal >= 255) {
         rampVal = 255;
@@ -353,31 +439,27 @@ void updateCue() {
         stopCue();
         return;
       }
-      analogWrite(motorPin, rampVal);
+      analogWrite(motorPin, scalePwm(rampVal));
       stepStartMs = now;
       break;
-    case 8:
-      advancePattern(TICK_STEPS, sizeof(TICK_STEPS) / sizeof(Step));
-      break;
-    case 9:
-      advancePattern(SOS_STEPS, sizeof(SOS_STEPS) / sizeof(Step));
-      break;
-    case 10:  // Smooth Road (100 cycles = 200 half-steps)
+
+    case 10:  // Smooth Road
       stepIndex++;
       if (stepIndex >= 200) {
         stopCue();
       } else {
-        analogWrite(motorPin, (stepIndex % 2 == 0) ? 140 : 120);
+        analogWrite(motorPin, scalePwm((stepIndex % 2 == 0) ? 140 : 120));
         stepStartMs = now;
         stepDurationMs = 40;
       }
       break;
-    case 11:  // Gravel Road (60 cycles = 120 half-steps)
+
+    case 11:  // Gravel Road
       stepIndex++;
       if (stepIndex >= 120) {
         stopCue();
       } else if (stepIndex % 2 == 0) {
-        analogWrite(motorPin, random(170, 256));
+        analogWrite(motorPin, scalePwm(random(170, 256)));
         stepStartMs = now;
         stepDurationMs = random(20, 50);
       } else {
@@ -386,12 +468,13 @@ void updateCue() {
         stepDurationMs = random(20, 60);
       }
       break;
-    case 12:  // Cobblestone (20 cycles = 40 half-steps)
+
+    case 12:  // Cobblestone
       stepIndex++;
       if (stepIndex >= 40) {
         stopCue();
       } else if (stepIndex % 2 == 0) {
-        analogWrite(motorPin, 255);
+        analogWrite(motorPin, scalePwm(255));
         stepStartMs = now;
         stepDurationMs = 70;
       } else {
@@ -400,64 +483,97 @@ void updateCue() {
         stepDurationMs = 120;
       }
       break;
-    case 13:
-      advancePattern(WARNING_STEPS, sizeof(WARNING_STEPS) / sizeof(Step));
+
+    case 41:  // Engine Idle (subtle low vehicle throb)
+      stepIndex++;
+      if (stepIndex >= 48) {
+        stopCue();
+      } else if (stepIndex % 2 == 0) {
+        analogWrite(motorPin, scalePwm(145));
+        stepStartMs = now;
+        stepDurationMs = 75;
+      } else {
+        analogWrite(motorPin, scalePwm(105));
+        stepStartMs = now;
+        stepDurationMs = 55;
+      }
       break;
-    case 14:
-      advancePattern(LIGHT_IMPACT_STEPS, sizeof(LIGHT_IMPACT_STEPS) / sizeof(Step));
+
+    case 42:  // Raindrops (sparse light droplets)
+      stepIndex++;
+      if (stepIndex >= 36) {
+        stopCue();
+      } else if (stepIndex % 2 == 0) {
+        analogWrite(motorPin, scalePwm(random(120, 176)));
+        stepStartMs = now;
+        stepDurationMs = random(40, 56);
+      } else {
+        analogWrite(motorPin, 0);
+        stepStartMs = now;
+        stepDurationMs = random(110, 211);
+      }
       break;
-    case 15:
-      advancePattern(HEAVY_IMPACT_STEPS, sizeof(HEAVY_IMPACT_STEPS) / sizeof(Step));
+
+    case 43:  // Ice / Slippery (ultra-light glide with occasional micro-catch)
+      stepIndex++;
+      if (stepIndex >= 60) {
+        stopCue();
+      } else {
+        uint8_t pwm = (stepIndex % 10 == 0) ? 155 : 90;
+        analogWrite(motorPin, scalePwm(pwm));
+        stepStartMs = now;
+        stepDurationMs = (stepIndex % 10 == 0) ? 45 : 60;
+      }
       break;
-    case 16:
-      advancePattern(MEDIUM_IMPACT_STEPS, sizeof(MEDIUM_IMPACT_STEPS) / sizeof(Step));
+
+    case 44:  // Water Ripple (gentle low-amplitude dual wave)
+      waveT += 0.08;
+      if (waveT >= 4.0 * PI) {
+        stopCue();
+      } else {
+        analogWrite(motorPin, scalePwm(115 + (int)(40.0 * sin(waveT))));
+        stepStartMs = now;
+      }
       break;
-    case 17:
-      advancePattern(CHARGE_RELEASE_STEPS, sizeof(CHARGE_RELEASE_STEPS) / sizeof(Step));
-      break;
-    case 18:
-      advancePattern(SPIN_STEPS, sizeof(SPIN_STEPS) / sizeof(Step));
-      break;
-    case 19:
-      advancePattern(DECAY_FALL_STEPS, sizeof(DECAY_FALL_STEPS) / sizeof(Step));
-      break;
-    case 20:
-      advancePattern(DOUBLE_SWELL_STEPS, sizeof(DOUBLE_SWELL_STEPS) / sizeof(Step));
+
+    case 45:  // Sand / Rough Grit (continuous fine grain)
+      stepIndex++;
+      if (stepIndex >= 100) {
+        stopCue();
+      } else {
+        analogWrite(motorPin, scalePwm(random(125, 196)));
+        stepStartMs = now;
+        stepDurationMs = random(30, 46);
+      }
       break;
   }
 }
 
 void printMenu() {
   Serial.println();
-  Serial.println("===================================================");
-  Serial.println("   HAPTIC CUES MANAGER (Apple HIG / Android Demo)  ");
-  Serial.println("===================================================");
-  Serial.println(" [Transient - Selection & Impact]");
-  Serial.println("  1  - Click (Selection)");
-  Serial.println("  2  - Double Click (Confirmation)");
-  Serial.println("  8  - Tick-Tick Navigation (Detents)");
-  Serial.println("  14 - Light Impact (155 PWM, 55 ms)");
-  Serial.println("  16 - Medium Impact (205 PWM, 80 ms)");
-  Serial.println("  15 - Heavy Impact (255 PWM, 130 ms)");
-  Serial.println(" [Notifications - Semantic Feedback]");
-  Serial.println("  4  - Success (Rising 3-step)");
-  Serial.println("  13 - Warning (2 medium pulses + LED)");
-  Serial.println("  5  - Error (3 sharp pulses + LED)");
-  Serial.println(" [Continuous - Envelopes & Textures]");
-  Serial.println("  6  - Breathing (Sinusoidal envelope)");
-  Serial.println("  7  - Fade In / Fade Out (Linear ramp)");
-  Serial.println("  17 - Charge & Release (Slow Rise + Thud)");
-  Serial.println("  19 - Decay / Quick Fall (Exponential fall)");
-  Serial.println("  20 - Double Swell (Dual smooth wave)");
-  Serial.println("  10 - Texture: Smooth Road");
-  Serial.println("  11 - Texture: Gravel Road");
-  Serial.println("  12 - Texture: Cobblestone");
-  Serial.println(" [Rhythmic Patterns]");
-  Serial.println("  3  - Heartbeat");
-  Serial.println("  9  - SOS");
-  Serial.println("  18 - Power-Up / Spin (Accelerating pulses)");
-  Serial.println("---------------------------------------------------");
-  Serial.println("  0  - Stop & Show Menu");
-  Serial.println("===================================================");
-  Serial.println("Type a number (1-20) and press Enter:");
+  Serial.println("============================================================");
+  Serial.println("  HAPTIC CUES MANAGER — 50 Cues (ATiHCI BHT Berlin)         ");
+  Serial.println("============================================================");
+  Serial.println(" [ui] UI & Controls:");
+  Serial.println("  1 Click | 2 Double Click | 8 Tick-Tick Nav | 21 Press & Rel");
+  Serial.println("  22 Soft Detent | 23 Hard Stop | 24 Toggle | 25 Dial Ratchet");
+  Serial.println(" [impact] Impacts & Combat:");
+  Serial.println("  14 Light | 16 Medium | 15 Heavy | 26 Recoil | 27 Damage");
+  Serial.println("  28 Bounce | 29 Shield Block | 30 Explosion | 31 Footstep");
+  Serial.println(" [feedback] Game Feedback:");
+  Serial.println("  4 Success | 13 Warning | 5 Error | 32 Coin | 33 Level Up");
+  Serial.println("  34 Unlock | 35 Combo | 36 Power Down");
+  Serial.println(" [envelope] Envelopes & Forces:");
+  Serial.println("  6 Breathing | 7 Fade In/Out | 17 Charge & Rel | 19 Decay");
+  Serial.println("  20 Double Swell | 37 Bow Draw | 38 Spring | 39 Magnet | 40 Overheat");
+  Serial.println(" [surface] Surfaces & Textures:");
+  Serial.println("  10 Smooth | 11 Gravel | 12 Cobblestone | 41 Engine Idle");
+  Serial.println("  42 Raindrops | 43 Ice | 44 Water Ripple | 45 Sand Grit");
+  Serial.println(" [access] Accessibility & Guidance:");
+  Serial.println("  3 Heartbeat | 9 SOS | 18 Power-Up/Spin | 46 Prox Far");
+  Serial.println("  47 Prox Near | 48 Turn Left | 49 Turn Right | 50 Countdown");
+  Serial.println("------------------------------------------------------------");
+  Serial.println("  0 -> Stop & Menu | I,50 / I,75 / I,100 -> Intensity Scale ");
+  Serial.println("============================================================");
+  Serial.println("Type a number (1-50) and press Enter:");
 }

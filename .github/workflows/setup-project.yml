@@ -76,10 +76,18 @@ jobs:
               core.info(`Milestone created: ${m.title}`);
             }
 
-            // --- Issues: create missing ones (matched by title), in the course order ---
+            // --- Issues: create missing ones (matched by title), milestone by milestone ---
+            // (M1 first, then M2, ...; within a milestone in the course order; issues
+            // without a milestone last), so each team's numbers run in sequence.
+            const milestoneOrder = new Map(
+              srcMilestones.sort((a, b) => a.number - b.number).map((m, idx) => [m.title, idx])
+            );
+            const rank = (i) => (i.milestone && milestoneOrder.has(i.milestone.title)
+              ? milestoneOrder.get(i.milestone.title)
+              : milestoneOrder.size);
             const srcIssues = (await github.paginate(github.rest.issues.listForRepo, { ...src, state: "open", per_page: 100 }))
               .filter((i) => !i.pull_request)
-              .sort((a, b) => a.number - b.number);
+              .sort((a, b) => rank(a) - rank(b) || a.number - b.number);
             const dstIssues = (await github.paginate(github.rest.issues.listForRepo, { ...dst, state: "all", per_page: 100 }))
               .filter((i) => !i.pull_request);
             const dstByTitle = new Map(dstIssues.map((i) => [i.title, i.number]));

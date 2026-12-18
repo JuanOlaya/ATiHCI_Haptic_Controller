@@ -398,7 +398,7 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
 - [Test Lead 1.0 mm², 1.0 m, Black (shrouded)](Parts.yaml#Test_Lead_Black){Qty: 1, Cat: Tool}
 - [Joy-it Alligator Clip Cables (COM-KROKO-50)](Parts.yaml#Alligator_Clips_Joyit){Qty: 1, Cat: Electronics}
 
-## Fasteners & Mechanical
+## Fasteners & Mechanical Parts
 
 - [M3 x 10 mm Machine Screw (Standard)](Parts.yaml#M3_Screw_10mm){Qty: 70, Cat: Fastener} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span>
 - [M3 Heat-Set Brass Threaded Insert (Standard)](Parts.yaml#M3_Threaded_Insert){Qty: 1, Cat: Fastener} <span style="display:inline-block;padding:1px 7px;margin-left:6px;font-size:0.78em;font-weight:600;border-radius:10px;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;vertical-align:middle;">starter kit</span>

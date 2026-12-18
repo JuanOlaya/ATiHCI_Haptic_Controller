@@ -8,7 +8,7 @@ from pathlib import Path
 CATEGORY_LABELS = {
     "electronics": "Electronics & Modules",
     "printedpart": "3D Printed Parts",
-    "fastener": "Mechanical & Fasteners",
+    "fastener": "Fasteners & Mechanical Parts",
     "material": "Prototyping Materials",
     "tool": "Tools",
 }

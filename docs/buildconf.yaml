@@ -22,7 +22,7 @@ CustomCategories:
     DisplayName: 3D Printed Parts
   Fastener:
     Reuse: false
-    DisplayName: Mechanical & Fasteners
+    DisplayName: Fasteners & Mechanical Parts
   Material:
     Reuse: false
     DisplayName: Prototyping Materials

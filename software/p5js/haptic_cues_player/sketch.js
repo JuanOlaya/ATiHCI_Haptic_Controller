@@ -48,7 +48,8 @@ const CUE_GROUPS = [
       { id: 33, name: "Level Up / Fanfare" },
       { id: 34, name: "Unlock / Latch" },
       { id: 35, name: "Combo Streak" },
-      { id: 36, name: "Power Down / Fail" }
+      { id: 36, name: "Power Down / Fail" },
+      { id: 18, name: "Power-Up / Spin" }
     ]
   },
   {
@@ -89,11 +90,17 @@ const CUE_GROUPS = [
     cues: [
       { id: 3, name: "Heartbeat" },
       { id: 9, name: "SOS" },
-      { id: 18, name: "Power-Up / Spin" },
       { id: 46, name: "Proximity: Far" },
       { id: 47, name: "Proximity: Near" },
       { id: 48, name: "Turn Left (Short-Long)" },
       { id: 49, name: "Turn Right (Long-Short)" },
+      { id: 51, name: "Slight Turn (Short Gap)" },
+      { id: 52, name: "Sharp Turn (Long Gap)" },
+      { id: 53, name: "On Course" },
+      { id: 54, name: "Wrong Way" },
+      { id: 55, name: "Arrived" },
+      { id: 56, name: "Obstacle / Stop" },
+      { id: 57, name: "U-Turn" },
       { id: 50, name: "Countdown / Low Health" }
     ]
   }
@@ -140,7 +147,14 @@ const STEP_TABLES = {
   47: [[235, 55, true], [0, 95, false], [235, 55, true], [0, 95, false], [235, 55, true], [0, 95, false], [235, 55, true]],
   48: [[210, 65, false], [0, 90, false], [210, 220, true]],
   49: [[210, 220, true], [0, 90, false], [210, 65, false]],
-  50: [[160, 60, true], [0, 280, false], [185, 60, true], [0, 200, false], [215, 60, true], [0, 130, false], [255, 110, true]]
+  50: [[160, 60, true], [0, 280, false], [185, 60, true], [0, 200, false], [215, 60, true], [0, 130, false], [255, 110, true]],
+  51: [[200, 70, false], [0, 120, false], [200, 70, false]],
+  52: [[200, 70, false], [0, 450, false], [200, 70, false]],
+  53: [[100, 180, false]],
+  54: [[230, 45, true], [80, 45, false], [230, 45, true], [80, 45, false], [230, 45, true], [80, 45, false], [230, 45, true]],
+  55: [[220, 80, false], [0, 80, false], [220, 80, false], [0, 80, false], [220, 80, false], [0, 150, false], [180, 150, false], [120, 150, false], [70, 150, false], [35, 120, false]],
+  56: [[255, 35, true], [0, 35, false], [255, 35, true], [0, 35, false], [255, 35, true], [0, 35, false], [255, 35, true], [0, 35, false], [255, 35, true], [0, 35, false], [255, 35, true]],
+  57: [[220, 250, false], [0, 120, false], [220, 250, false], [0, 120, false], [220, 250, false]]
 };
 
 // Loop mode: rest (ms) before a cue repeats. Rhythmic and notification cues need a pause
@@ -149,10 +163,11 @@ const STEP_TABLES = {
 const LOOP_GAP_MS = {
   1: 400, 2: 400, 8: 300, 21: 400, 22: 300, 23: 500, 24: 500, 25: 300,          // UI & Controls
   14: 400, 16: 400, 15: 500, 26: 600, 27: 600, 28: 500, 29: 500, 30: 700, 31: 450, // Impacts & Combat
-  4: 600, 13: 600, 5: 600, 32: 500, 33: 800, 34: 600, 35: 700, 36: 800,          // Game Feedback
+  4: 600, 13: 600, 5: 600, 32: 500, 33: 800, 34: 600, 35: 700, 36: 800, 18: 500, // Game Feedback
   6: 0, 7: 0, 17: 400, 19: 0, 20: 0, 37: 500, 38: 500, 39: 500, 40: 500,         // Envelopes & Forces
   10: 0, 11: 0, 12: 0, 41: 0, 42: 0, 43: 0, 44: 0, 45: 0,                        // Surfaces & Textures
-  3: 720, 9: 700, 18: 500, 46: 420, 47: 95, 48: 700, 49: 700, 50: 600            // Accessibility & Guidance
+  3: 720, 9: 700, 46: 420, 47: 95, 48: 700, 49: 700, 50: 600,                    // Accessibility & Guidance
+  51: 700, 52: 700, 53: 900, 54: 300, 55: 1000, 56: 150, 57: 700
 };
 let loopEnabled = false;
 let loopTimer = null;

@@ -49,19 +49,19 @@ Vibrotactile feedback is haptic feedback delivered through vibration, such as th
 ## Haptic Cues Manager (`Haptic_Cues_Manager.ino`)
 
 - **Code:** `firmware/arduino_uno_r4/Haptic_Cues_Manager/Haptic_Cues_Manager.ino` (also as a [GitHub Gist](https://gist.github.com/JuanOlaya/19d38309abf783e5848dd28bf05e0185)). It uses `millis()` instead of `delay()`, so the Arduino stays responsive while a cue plays.
-- **Commands (Serial Monitor, `115200 baud`):** `1`–`50` starts a cue and interrupts the current one; `0` stops the motor and prints the menu; `I,50` / `I,75` / `I,100` sets the intensity (Xbox Accessibility Guideline 110).
+- **Commands (Serial Monitor, `115200 baud`):** `1`–`57` starts a cue and interrupts the current one; `0` stops the motor and prints the menu; `I,50` / `I,75` / `I,100` sets the intensity (Xbox Accessibility Guideline 110).
 - **Wiring:** Vibration motor module on pin `9`, onboard LED on pin `13` for cues marked "+LED". See the Starter Schematic (Arduino + Vibromotor) in [Electronics & Haptic Cues](electronics-software.md#wiring-circuit-documentation).
-- **Try it:** The [Haptic Cues Player](demo-results.md#interactive-experience-video-game) plays all 50 cues with a live PWM waveform, category filters, and intensity control, with or without an Arduino (source: `software/p5js/haptic_cues_player/`).
+- **Try it:** The [Haptic Cues Player](demo-results.md#interactive-experience-video-game) plays all 57 cues with a live PWM waveform, category filters, and intensity control, with or without an Arduino (source: `software/p5js/haptic_cues_player/`).
 
-### The 50 Cues by Category
+### The 57 Cues by Category
 
 | Category | Design idea | Cues |
 | :--- | :--- | :--- |
 | <span class="cue-tag cue-ui">ui</span> UI & Controls | Brief, crisp pulses for frequent actions and discrete steps (Apple, Google) | `1` Click, `2` Double Click, `8` Tick-Tick Nav, `21` Press & Release, `22` Soft Detent, `23` Hard Stop, `24` Toggle, `25` Dial Ratchet |
 | <span class="cue-tag cue-impact">impact</span> Impacts & Combat | Intensity and duration convey weight; strongest effects for rare events (Apple, Meta, Razer) | `14` Light, `16` Medium, `15` Heavy Impact, `26` Recoil, `27` Damage / Hit, `28` Bounce, `29` Shield Block, `30` Explosion, `31` Heavy Footstep |
-| <span class="cue-tag cue-feedback">feedback</span> Game Feedback | Distinct patterns for positive and negative outcomes, synced with the LED (Apple, Google) | `4` Success, `13` Warning, `5` Error, `32` Coin, `33` Level Up, `34` Unlock, `35` Combo, `36` Power Down |
+| <span class="cue-tag cue-feedback">feedback</span> Game Feedback | Distinct patterns for positive and negative outcomes, synced with the LED (Apple, Google) | `4` Success, `13` Warning, `5` Error, `32` Coin, `33` Level Up, `34` Unlock, `35` Combo, `36` Power Down, `18` Power-Up / Spin |
 | <span class="cue-tag cue-envelope">envelope</span> Envelopes & Forces | Smooth amplitude changes and a short silence before a release (Apple, Google, Meta) | `6` Breathing, `7` Fade In / Out, `17` Charge & Release, `19` Decay, `20` Double Swell, `37` Bow Draw, `38` Spring Snap, `39` Magnet Snap, `40` Overheat |
 | <span class="cue-tag cue-surface">surface</span> Surfaces & Textures | Varying PWM and timing render surfaces and environments (Meta, Razer) | `10` Smooth Road, `11` Gravel, `12` Cobblestone, `41` Engine Idle, `42` Raindrops, `43` Ice, `44` Water Ripple, `45` Sand |
-| <span class="cue-tag cue-access">access</span> Accessibility & Guidance | Rhythm and silence encode direction, distance, and urgency without looking (Meta, Microsoft) | `3` Heartbeat, `9` SOS, `18` Power-Up / Spin, `46` Proximity Far, `47` Proximity Near, `48` Turn Left, `49` Turn Right, `50` Countdown |
+| <span class="cue-tag cue-access">access</span> Accessibility & Guidance | Rhythm and silence encode direction, distance, and urgency without looking (Meta, Microsoft) | `3` Heartbeat, `9` SOS, `46` Proximity Far, `47` Proximity Near, `48` Turn Left, `49` Turn Right, `51` Slight Turn, `52` Sharp Turn, `53` On Course, `54` Wrong Way, `55` Arrived, `56` Obstacle / Stop, `57` U-Turn, `50` Countdown |
 
-*(Tip: In the Haptic Cues Player, compare `1` Click, `4` Success, `6` Breathing, and `11` Gravel Road to feel how timing and intensity shape perception.)*
+*(Tip: In the Haptic Cues Player, compare `1` Click, `4` Success, `6` Breathing, and `11` Gravel Road to feel how timing and intensity shape perception. A single motor cannot show direction by location, so compare two time-based encodings: `48` / `49` code the side by pulse length (short-long vs. long-short), and `51` / `52` code the turn angle by the gap between two pulses.)*

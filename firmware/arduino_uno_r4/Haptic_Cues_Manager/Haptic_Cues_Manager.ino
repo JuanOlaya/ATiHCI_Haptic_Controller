@@ -1,15 +1,16 @@
 // ============================================================
-// Haptic Cues Manager — 50-Cue Library (Non-Blocking millis())
+// Haptic Cues Manager — 57-Cue Library (Non-Blocking millis())
 // Aligned with Apple HIG, Google Android, Meta, Microsoft
 // (XAG 110 Accessibility), and Razer / Interhaptics guidelines.
 //
 // Open Serial Monitor at 115200 baud (any line ending works!)
 // Commands:
-//   1-50     -> Trigger cue immediately (IDs 1-20 backward-compatible)
+//   1-57     -> Trigger cue immediately (IDs 1-20 backward-compatible)
 //   0        -> Stop motor & reprint menu
 //   I,<pct>  -> Set global intensity scale 25-100% (e.g. I,75)
 // ============================================================
 
+const int MAX_CUE = 57;
 const int motorPin = 9;
 const int ledPin   = 13;
 
@@ -106,6 +107,11 @@ const Step S_COMBO[]        = {
   {140, 45, false}, {0, 65, false}, {180, 45, false}, {0, 55, false},
   {220, 45, false}, {0, 45, false}, {255, 75, true}
 };
+const Step S_SPIN[]         = {
+  {110, 55, false}, {0, 120, false}, {140, 50, false}, {0, 95, false},
+  {175, 45, false}, {0, 70, false},  {210, 40, false}, {0, 50, false},
+  {240, 40, false}, {0, 35, false},  {255, 65, true}
+};
 const Step S_POWER_DOWN[]   = {
   {230, 85, true}, {0, 55, false}, {160, 85, true}, {0, 55, false}, {95, 120, false}
 };
@@ -155,11 +161,6 @@ const Step S_SOS[]          = {
   {255, 250, false}, {0, 80, false}, {255, 250, false}, {0, 80, false}, {255, 250, false}, {0, 200, false},
   {255, 80, false},  {0, 80, false}, {255, 80, false},  {0, 80, false}, {255, 80, false}
 };
-const Step S_SPIN[]         = {
-  {110, 55, false}, {0, 120, false}, {140, 50, false}, {0, 95, false},
-  {175, 45, false}, {0, 70, false},  {210, 40, false}, {0, 50, false},
-  {240, 40, false}, {0, 35, false},  {255, 65, true}
-};
 const Step S_PROX_FAR[]     = {
   {140, 70, false}, {0, 420, false}, {140, 70, false}, {0, 420, false}, {140, 70, false}
 };
@@ -173,9 +174,30 @@ const Step S_COUNTDOWN[]    = {
   {160, 60, true}, {0, 280, false}, {185, 60, true}, {0, 200, false},
   {215, 60, true}, {0, 130, false}, {255, 110, true}
 };
+// Turn angle by gap between two pulses (NaviRadar-style): short gap = slight, long gap = sharp
+const Step S_SLIGHT_TURN[]  = {{200, 70, false}, {0, 120, false}, {200, 70, false}};
+const Step S_SHARP_TURN[]   = {{200, 70, false}, {0, 450, false}, {200, 70, false}};
+const Step S_ON_COURSE[]    = {{100, 180, false}};
+const Step S_WRONG_WAY[]    = {
+  {230, 45, true}, {80, 45, false}, {230, 45, true}, {80, 45, false},
+  {230, 45, true}, {80, 45, false}, {230, 45, true}
+};
+const Step S_ARRIVED[]      = {
+  {220, 80, false}, {0, 80, false},   {220, 80, false}, {0, 80, false},
+  {220, 80, false}, {0, 150, false},  {180, 150, false}, {120, 150, false},
+  {70, 150, false}, {35, 120, false}
+};
+const Step S_OBSTACLE[]     = {
+  {255, 35, true}, {0, 35, false}, {255, 35, true}, {0, 35, false},
+  {255, 35, true}, {0, 35, false}, {255, 35, true}, {0, 35, false},
+  {255, 35, true}, {0, 35, false}, {255, 35, true}
+};
+const Step S_U_TURN[]       = {
+  {220, 250, false}, {0, 120, false}, {220, 250, false}, {0, 120, false}, {220, 250, false}
+};
 
 // ============================================================
-// Pattern lookup table (40 pattern cues; 10 procedural cues are in updateCue())
+// Pattern lookup table (47 pattern cues; 10 procedural cues are in updateCue())
 // ============================================================
 const CueDef PATTERN_CUES[] = {
   {1,  "Click",                     S_CLICK,       STEP_COUNT(S_CLICK)},
@@ -217,7 +239,14 @@ const CueDef PATTERN_CUES[] = {
   {47, "Proximity: Near (+LED)",    S_PROX_NEAR,   STEP_COUNT(S_PROX_NEAR)},
   {48, "Turn Left (Short-Long)",    S_TURN_LEFT,   STEP_COUNT(S_TURN_LEFT)},
   {49, "Turn Right (Long-Short)",   S_TURN_RIGHT,  STEP_COUNT(S_TURN_RIGHT)},
-  {50, "Countdown / Low Health",    S_COUNTDOWN,   STEP_COUNT(S_COUNTDOWN)}
+  {50, "Countdown / Low Health",    S_COUNTDOWN,   STEP_COUNT(S_COUNTDOWN)},
+  {51, "Slight Turn (Short Gap)",   S_SLIGHT_TURN, STEP_COUNT(S_SLIGHT_TURN)},
+  {52, "Sharp Turn (Long Gap)",     S_SHARP_TURN,  STEP_COUNT(S_SHARP_TURN)},
+  {53, "On Course",                 S_ON_COURSE,   STEP_COUNT(S_ON_COURSE)},
+  {54, "Wrong Way (+LED)",          S_WRONG_WAY,   STEP_COUNT(S_WRONG_WAY)},
+  {55, "Arrived",                   S_ARRIVED,     STEP_COUNT(S_ARRIVED)},
+  {56, "Obstacle / Stop (+LED)",    S_OBSTACLE,    STEP_COUNT(S_OBSTACLE)},
+  {57, "U-Turn",                    S_U_TURN,      STEP_COUNT(S_U_TURN)}
 };
 
 const uint8_t PATTERN_CUE_COUNT = sizeof(PATTERN_CUES) / sizeof(CueDef);
@@ -296,12 +325,12 @@ void handleCommand(String input) {
     return;
   }
 
-  if (choice >= 1 && choice <= 50) {
+  if (choice >= 1 && choice <= MAX_CUE) {
     startCue(choice);
   } else {
     Serial.print("Unknown command: ");
     Serial.println(input);
-    Serial.println("Send 1-50, I,<25-100>, or 0 to stop/menu.");
+    Serial.println("Send 1-57, I,<25-100>, or 0 to stop/menu.");
   }
 }
 
@@ -552,7 +581,7 @@ void updateCue() {
 void printMenu() {
   Serial.println();
   Serial.println("============================================================");
-  Serial.println("  HAPTIC CUES MANAGER — 50 Cues (ATiHCI BHT Berlin)         ");
+  Serial.println("  HAPTIC CUES MANAGER — 57 Cues (ATiHCI BHT Berlin)         ");
   Serial.println("============================================================");
   Serial.println(" [ui] UI & Controls:");
   Serial.println("  1 Click | 2 Double Click | 8 Tick-Tick Nav | 21 Press & Rel");
@@ -562,7 +591,7 @@ void printMenu() {
   Serial.println("  28 Bounce | 29 Shield Block | 30 Explosion | 31 Footstep");
   Serial.println(" [feedback] Game Feedback:");
   Serial.println("  4 Success | 13 Warning | 5 Error | 32 Coin | 33 Level Up");
-  Serial.println("  34 Unlock | 35 Combo | 36 Power Down");
+  Serial.println("  34 Unlock | 35 Combo | 36 Power Down | 18 Power-Up/Spin");
   Serial.println(" [envelope] Envelopes & Forces:");
   Serial.println("  6 Breathing | 7 Fade In/Out | 17 Charge & Rel | 19 Decay");
   Serial.println("  20 Double Swell | 37 Bow Draw | 38 Spring | 39 Magnet | 40 Overheat");
@@ -570,10 +599,12 @@ void printMenu() {
   Serial.println("  10 Smooth | 11 Gravel | 12 Cobblestone | 41 Engine Idle");
   Serial.println("  42 Raindrops | 43 Ice | 44 Water Ripple | 45 Sand Grit");
   Serial.println(" [access] Accessibility & Guidance:");
-  Serial.println("  3 Heartbeat | 9 SOS | 18 Power-Up/Spin | 46 Prox Far");
-  Serial.println("  47 Prox Near | 48 Turn Left | 49 Turn Right | 50 Countdown");
+  Serial.println("  3 Heartbeat | 9 SOS | 46 Prox Far | 47 Prox Near");
+  Serial.println("  48 Turn Left | 49 Turn Right | 51 Slight Turn | 52 Sharp Turn");
+  Serial.println("  53 On Course | 54 Wrong Way | 55 Arrived | 56 Obstacle");
+  Serial.println("  57 U-Turn | 50 Countdown / Low Health");
   Serial.println("------------------------------------------------------------");
   Serial.println("  0 -> Stop & Menu | I,50 / I,75 / I,100 -> Intensity Scale ");
   Serial.println("============================================================");
-  Serial.println("Type a number (1-50) and press Enter:");
+  Serial.println("Type a number (1-57) and press Enter:");
 }

@@ -241,7 +241,7 @@ function ensureAudio() {
 let phoneVibration = false;
 let vibLevel = 0;      // 0 = off, 1-3 = pulsed, 4 = full
 let vibRenewAt = 0;
-const VIB_CHUNK_MS = 1000; // pattern sent at a time, renewed while the level holds
+const VIB_CHUNK_MS = 1000; // longest pattern sent at a time, renewed while the level holds
 const VIB_ON_MS = [0, 12, 22, 32, 45]; // "on" time per 45 ms period for each level
 
 function vibLevelFor(pwm) {
@@ -260,11 +260,16 @@ function updatePhoneVibration(pwm) {
     navigator.vibrate(0);
     return;
   }
+  // Vibrate only until the current step ends: some phones ignore a cancel
+  // (vibrate(0)) sent a few ms after a vibration starts, so a longer pattern
+  // could keep the phone buzzing after the cue has finished.
+  const stepLeft = stepStartMs + stepDurationMs - performance.now();
+  const chunk = Math.round(Math.max(20, Math.min(VIB_CHUNK_MS, stepLeft + 10)));
   const on = VIB_ON_MS[level];
-  const pattern = level === 4 ? [VIB_CHUNK_MS] : [];
-  for (let t = 0; level < 4 && t < VIB_CHUNK_MS; t += 45) pattern.push(on, 45 - on);
+  const pattern = level === 4 ? [chunk] : [];
+  for (let t = 0; level < 4 && t < chunk; t += 45) pattern.push(Math.min(on, chunk - t), 45 - on);
   navigator.vibrate(pattern);
-  vibRenewAt = now + VIB_CHUNK_MS - 100;
+  vibRenewAt = now + chunk - 15;
 }
 
 function canVibratePhone() {

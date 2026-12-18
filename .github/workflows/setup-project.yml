@@ -7,6 +7,9 @@
 # It copies the course milestones (M1–M6), labels, and starter issues from the
 # course repository. Anything that already exists (same name / title) is skipped,
 # so running it twice does not create duplicates.
+#
+# It also removes AI_ASSISTANCE.md, the lecturer's AI declaration for the course
+# template; declare your own AI use in AI_USAGE.md.
 
 name: Set up milestones & issues
 
@@ -19,7 +22,7 @@ on:
         default: "JuanOlaya/advanced-topics-in-hci"
 
 permissions:
-  contents: read
+  contents: write # only to remove AI_ASSISTANCE.md
   issues: write
 
 jobs:
@@ -116,9 +119,29 @@ jobs:
               }
             }
 
+            // --- Remove the lecturer's AI declaration (AI_ASSISTANCE.md) from the team repository ---
+            let removedDeclaration = false;
+            if (`${dst.owner}/${dst.repo}`.toLowerCase() !== "juanolaya/advanced-topics-in-hci") {
+              try {
+                const file = await github.rest.repos.getContent({ ...dst, path: "AI_ASSISTANCE.md" });
+                await github.rest.repos.deleteFile({
+                  ...dst,
+                  path: "AI_ASSISTANCE.md",
+                  sha: file.data.sha,
+                  message: "Remove the course's AI_ASSISTANCE.md (declare your own AI use in AI_USAGE.md)",
+                });
+                removedDeclaration = true;
+                core.info("Removed AI_ASSISTANCE.md");
+              } catch (e) {
+                if (e.status !== 404) throw e;
+                core.info("AI_ASSISTANCE.md not found (already removed)");
+              }
+            }
+
             await core.summary
               .addHeading("Milestones, labels & issues are ready")
               .addRaw(`Copied from ${process.env.SOURCE_REPO}: ${srcLabels.length} labels, ` +
                       `${srcMilestones.length} milestones, ${createdNow.length} new issues ` +
-                      `(${srcIssues.length - createdNow.length} already existed).`)
+                      `(${srcIssues.length - createdNow.length} already existed).` +
+                      (removedDeclaration ? " Removed the course's AI_ASSISTANCE.md." : ""))
               .write();

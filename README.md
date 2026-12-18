@@ -72,7 +72,7 @@ electronics/   Optional KiCad schematic & lab inventory
 
 ## AI Assistance
 
-The course was originally defined in Moodle, with its slides and assignments. [`AI_ASSISTANCE.md`](AI_ASSISTANCE.md) explains how AI was used as an aid to turn it into this template.
+The course was originally defined in Moodle, with its slides and assignments. [`AI_ASSISTANCE.md`](https://github.com/JuanOlaya/advanced-topics-in-hci/blob/main/AI_ASSISTANCE.md) explains how AI was used as an aid to turn it into this template.
 
 ## License
 

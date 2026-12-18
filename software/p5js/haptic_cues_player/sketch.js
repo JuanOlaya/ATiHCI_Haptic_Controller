@@ -356,7 +356,7 @@ function highlightButton(cueId) {
 function updateTelemetry() {
   const pct = Math.round((currentPwm / 255) * 100);
   document.getElementById("active-cue-label").textContent = activeCue ? `[${activeCue}] ${activeCueName}` : "None";
-  document.getElementById("pwm-label").textContent = `${currentPwm} / 255 (${pct}%)`;
+  document.getElementById("pwm-label").textContent = `${String(currentPwm).padStart(3)} / 255 (${String(pct).padStart(3)}%)`; // fixed width
   document.getElementById("led-dot").classList.toggle("on", currentLed);
   updateActionButton();
 }

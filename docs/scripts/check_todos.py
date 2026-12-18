@@ -33,9 +33,9 @@ PAGES = [
 HIGHLIGHT_CSS = """
 <style>
   em.todo {
-    background: #fef08a;
-    color: #713f12;
-    font-style: normal;
+    background: #fef9c3;
+    color: #6b5a1e;
+    font-style: italic;
     padding: 0 3px;
     border-radius: 3px;
     box-decoration-break: clone;

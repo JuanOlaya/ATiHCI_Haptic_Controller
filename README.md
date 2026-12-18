@@ -2,6 +2,8 @@
 
 Template repository for semester projects in **Advanced Topics in Human Computer Interaction (ATiHCI)** at the **Berliner Hochschule für Technik (BHT)**: a customized, 3D-printed haptic controller for a video game or interactive experience.
 
+Use it to manage your project with GitHub milestones and issues, and to generate your documentation: fill in the pages in `docs/`, add your images and files, and push — GitHub Actions builds and publishes a site like [this one](https://juanolaya.github.io/advanced-topics-in-hci/) in your own GitHub account.
+
 > **Full documentation & BOM:** [juanolaya.github.io/advanced-topics-in-hci](https://juanolaya.github.io/advanced-topics-in-hci/)
 
 ## Documentation Site

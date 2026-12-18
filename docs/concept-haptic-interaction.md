@@ -1,5 +1,7 @@
 # Concept & Haptic Interaction
 
+**Why:** A physical cardboard prototype lets you test the size, the grip, and where the electronics go before any 3D modelling.
+
 *(TODO: Template — replace the italicized prompts and example rows below with your team's concept, related work, haptic interaction mapping, and cardboard prototype. See [Project Requirements](project-requirements.md), [Haptic Controller Categorization](haptic-categorization.md), and [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html) for reference.)*
 
 *(TODO: This page describes your current concept. Update it as the concept changes during the semester and record each change in the Concept Changes log at the end.)*

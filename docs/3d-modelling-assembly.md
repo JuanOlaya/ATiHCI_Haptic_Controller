@@ -1,5 +1,7 @@
 # 3D Modelling & Printing
 
+**Why:** A modular housing of two hollow halves lets you mount the electronics inside. Development is iterative, so when one part changes you reprint only that half, not the whole controller.
+
 *(TODO: Template — document your 3D-modelled housing in Autodesk Fusion, Bambu Studio slicer preview, 3D printing iterations, and mechanical assembly with screws and heat-set threaded inserts. See [Technical Stack](technical-stack.md) for the Fusion, Bambu Studio, and GLASBOX Makerspace workflow.)*
 
 ## Mechanical & 3D-Printed Parts
@@ -8,6 +10,7 @@
 
 ## 3D Modelling (Autodesk Fusion)
 
+- **Modular Housing (Two Pieces):** Model the housing as two hollow halves joined with M3 screws and heat-set threaded inserts, never as one closed piece, so you can open it, mount and fix the electronics, and reprint one half at a time.
 - **Autodesk Fusion Screenshots:** *(TODO: Add screenshots showing the two hollow halves, internal component mounts, wall-connected screw/insert supports, and a cable exit hole/opening for the wires going to the external Arduino/ESP32.)*
 - **Mechanism Simulation & Fit Check** <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> — *(TODO: For moving mechanisms, add a screenshot or short video/GIF of an Autodesk Fusion Motion Study / Section Analysis — or optional ROS 2 simulation — verifying clearances and mechanical movement before 3D printing.)*
 - **Exported `.stl` Files:** *(TODO: Link to your printable `.stl` files exported from Autodesk Fusion — and optional `.f3d` source files — committed in `cad/`.)*

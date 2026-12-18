@@ -43,9 +43,7 @@ Vibrotactile feedback is haptic feedback delivered through vibration, such as th
 | Microsoft | [Xbox Accessibility Guideline 110](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/110) | Haptics on/off and adjustable intensity; haptics must not be the only channel for information |
 | Razer | [Interhaptics — Haptic Design for Video Games](https://doc.wyvrn.com/docs/interhaptics-sdk/guides-and-tutorials/haptic-design-for-video-games/) | Effects for typical game events (weapons, vehicles, explosions, footsteps on different surfaces), often designed from the sound effect so haptics follow the audio |
 
-- **Research:** Singhal & Schneider, [Juicy Haptic Design](https://doi.org/10.1145/3411764.3445463) (CHI 2021): vibration that repeats what players already see improved enjoyment and immersion in games.
 - **More accessibility:** [Game Accessibility Guidelines — toggle / slider for any haptics](https://gameaccessibilityguidelines.com/include-toggle-slider-for-any-haptics/).
-- **Game controllers from the browser (p5.js / Three.js):** The Gamepad API [`vibrationActuator.playEffect()`](https://developer.mozilla.org/en-US/docs/Web/API/GamepadHapticActuator/playEffect) drives the rumble motors of a console controller (`dual-rumble`, intensity 0–1, duration in ms).
 
 ## Haptic Cues Manager (`Haptic_Cues_Manager.ino`)
 

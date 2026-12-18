@@ -21,9 +21,10 @@
 
 *(TODO: Write a concise Related Work section — 1 to 2 pages including images — using at least three references from Google Scholar, ACM Digital Library, IEEE Xplore, or [Haptic Controller Categorization](haptic-categorization.md). Identify what researchers or companies have done in your context, include reference images in `docs/images/`, and highlight the research gap or new use case your design addresses.)*
 
-1. *(TODO: Reference 1 — Author(s), Year, Title, key takeaway and relevance to your controller.)*
-2. *(TODO: Reference 2 — Author(s), Year, Title, key takeaway and relevance to your controller.)*
-3. *(TODO: Reference 3 — Author(s), Year, Title, key takeaway and relevance to your controller.)*
+1. *(TODO: example)* Singhal & Schneider, 2021, [Juicy Haptic Design: Vibrotactile Embellishments Can Improve Player Experience in Games](https://doi.org/10.1145/3411764.3445463) (CHI 2021). Key takeaway: vibration that repeats what players already see improved enjoyment and immersion in games. Relevance: supports adding vibration cues that match the on-screen events of our game.
+2. *(TODO: Reference 1 — Author(s), Year, Title, key takeaway and relevance to your controller.)*
+3. *(TODO: Reference 2 — Author(s), Year, Title, key takeaway and relevance to your controller.)*
+4. *(TODO: Reference 3 — Author(s), Year, Title, key takeaway and relevance to your controller.)*
 
 ## Haptic Interaction Mapping
 

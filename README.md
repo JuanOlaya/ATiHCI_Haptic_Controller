@@ -52,7 +52,7 @@ gitbuilding serve
 docs/          GitBuilding documentation source & BOM (Parts.yaml)
 firmware/      Arduino UNO R4 / ESP32 starter code
 software/      Processing, p5.js, and Unity starter projects
-cad/           Exported .stl / .3mf files (+ optional .f3d)
+cad/           3D models: exports/ (.stl, .3mf) + optional Fusion .f3d
 electronics/   Optional KiCad schematic & lab inventory
 ```
 

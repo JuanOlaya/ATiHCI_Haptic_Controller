@@ -233,6 +233,46 @@ function ensureAudio() {
   }
 }
 
+// --- Phone vibration (Chrome on Android) ---------------------------------
+// Plays the cue on the phone's own vibration motor without an Arduino.
+// That motor is only on or off, so PWM levels are approximated with pulses:
+// the lower the level, the shorter the "on" part of each 45 ms period.
+let phoneVibration = false;
+let vibLevel = 0;      // 0 = off, 1-3 = pulsed, 4 = full
+let vibRenewAt = 0;
+const VIB_CHUNK_MS = 1000; // pattern sent at a time, renewed while the level holds
+const VIB_ON_MS = [0, 12, 22, 32, 45]; // "on" time per 45 ms period for each level
+
+function vibLevelFor(pwm) {
+  if (pwm <= 0) return 0;
+  if (pwm >= 230) return 4;
+  return 1 + Math.min(2, Math.floor(((pwm - MIN_PWM) * 3) / (230 - MIN_PWM)));
+}
+
+function updatePhoneVibration(pwm) {
+  if (!phoneVibration) return;
+  const level = vibLevelFor(pwm);
+  const now = millis();
+  if (level === vibLevel && (level === 0 || now < vibRenewAt)) return;
+  vibLevel = level;
+  if (level === 0) {
+    navigator.vibrate(0);
+    return;
+  }
+  const on = VIB_ON_MS[level];
+  const pattern = level === 4 ? [VIB_CHUNK_MS] : [];
+  for (let t = 0; level < 4 && t < VIB_CHUNK_MS; t += 45) pattern.push(on, 45 - on);
+  navigator.vibrate(pattern);
+  vibRenewAt = now + VIB_CHUNK_MS - 100;
+}
+
+function setPhoneVibration(on) {
+  phoneVibration = on;
+  document.getElementById("phone-vib-btn").setAttribute("aria-pressed", String(on));
+  vibLevel = 0;
+  navigator.vibrate(0);
+}
+
 function updateAudio(pwm) {
   if (!audioCtx || !gainNode || !mainOsc || !subOsc) return;
   const now = audioCtx.currentTime;
@@ -323,9 +363,17 @@ function buildCueButtons() {
     container.appendChild(card);
   });
 
-  document.querySelectorAll(".seg-btn").forEach((b) => {
+  document.querySelectorAll(".seg-btn[data-pct]").forEach((b) => {
     b.addEventListener("click", () => setIntensity(Number(b.dataset.pct)));
   });
+
+  // Phone vibration: only on touch devices whose browser can vibrate (Chrome on Android)
+  const vibBtn = document.getElementById("phone-vib-btn");
+  if ("vibrate" in navigator && window.matchMedia("(pointer: coarse)").matches) {
+    vibBtn.hidden = false;
+    vibBtn.addEventListener("click", () => setPhoneVibration(!phoneVibration));
+    setPhoneVibration(true);
+  }
 
   if (!("serial" in navigator)) {
     document.getElementById("browser-note").hidden = false;
@@ -462,7 +510,7 @@ function setPwm(raw) {
 function setIntensity(pct) {
   intensityPct = pct;
   currentPwm = scalePwm(rawPwm);
-  document.querySelectorAll(".seg-btn").forEach((b) => {
+  document.querySelectorAll(".seg-btn[data-pct]").forEach((b) => {
     b.setAttribute("aria-pressed", String(Number(b.dataset.pct) === pct));
   });
   sendSerial(`I,${pct}\n`);
@@ -673,6 +721,7 @@ function windowResized() {
 function draw() {
   stepCueSimulation();
   updateAudio(currentPwm);
+  updatePhoneVibration(currentPwm);
 
   pwmHistory.shift();
   pwmHistory.push(currentPwm);

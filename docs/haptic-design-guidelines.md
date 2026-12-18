@@ -52,7 +52,7 @@ Vibrotactile feedback is haptic feedback delivered through vibration, such as th
 - **Commands (Serial Monitor, `115200 baud`):** `1`–`65` starts a cue and interrupts the current one; `0` stops the motor and prints the menu; `I,50` / `I,75` / `I,100` sets the intensity (Xbox Accessibility Guideline 110).
 - **Motor threshold (`MIN_PWM`):** ERM motors usually stop spinning below about PWM 60 of 255 (about 24 % duty cycle), so non-zero outputs never go lower and the intensity scales only the range above it; curves keep their shape and cues never fade into silence. Tune `MIN_PWM` for your motor.
 - **Wiring:** Vibration motor module on pin `9`, onboard LED on pin `13` for cues marked "+LED". See the Starter Schematic (Arduino + Vibromotor) in [Electronics & Haptic Cues](electronics-software.md#wiring-circuit-documentation).
-- **Try it:** The [Haptic Cues Player](demo-results.md#interactive-experience-video-game) plays all 65 cues with a live PWM waveform, a loop mode, and intensity control, with or without an Arduino (source: `software/p5js/haptic_cues_player/`).
+- **Try it:** The [Haptic Cues Player](demo-results.md#interactive-experience-video-game) plays all 65 cues with a live PWM waveform, a loop mode, and intensity control, with or without an Arduino; on Android phones, *Phone vibration* approximates the cues on the phone's own motor (on/off only) (source: `software/p5js/haptic_cues_player/`).
 
 ### The 65 Cues by Category
 

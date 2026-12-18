@@ -46,3 +46,5 @@ Replace the example rows with your planned mapping between interactive/game even
 | Milestone | What changed | Why (test, peer, or lecturer feedback) |
 |---|---|---|
 | *(e.g., M2)* | *(e.g., replaced the second vibration motor with a servo for a kinesthetic cue)* | *(e.g., lecturer review #31: two vibration motors felt too similar)* |
+
+*(Keep this log up to date across milestones as your prototype evolves.)*

@@ -78,6 +78,14 @@ The milestones are iterations, not one-way steps: when testing, peer feedback, o
   </tbody>
 </table>
 
+## Template Texts (`TODO:`)
+
+Every text you must replace in the Project Deliverables pages starts with `TODO:`, e.g. `(TODO: Paste URL here)`. Before you submit, none should be left.
+
+- **On your site:** each `TODO:` text is highlighted in yellow.
+- **In GitHub Actions:** each run lists the `TODO:` texts left, as warnings and as a table per page in the run's summary. It never stops your site from publishing.
+- **In your editor:** search `docs/` for `TODO:` (VS Code: `Ctrl+Shift+F`).
+
 ## Documentation, Automatic BOM & CI/CD (GitBuilding + GitHub Actions)
 
 - **No Local Install Required:** You do not need to install Python, GitBuilding, or WeasyPrint locally. Simply edit your Markdown files in `docs/` (`index.md`, `concept-haptic-interaction.md`, `electronics-software.md`, `3d-modelling-assembly.md`, `demo-results.md`) and your component definitions in `docs/Parts.yaml`, then push to `main`.

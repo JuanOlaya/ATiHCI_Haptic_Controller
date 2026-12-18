@@ -68,5 +68,6 @@ Project development is tracked using **GitHub Milestones & Issues** (`M1`–`M6`
   </tbody>
 </table>
 
+- **Before you submit:** Replace every `TODO:` template text in the Project Deliverables pages; the latest Actions run should list none (see [Repository & Workflow](repository-workflow.md)).
 - **Public delivery:** Publish this GitBuilding site on GitHub Pages (optional: itch.io showcase or PDF).
 - **Private delivery (no online publication):** Download the auto-generated `gitbuilding-pdf` artifact from GitHub Actions (or run `gitbuilding build-pdf` locally) and submit the PDF.

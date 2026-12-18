@@ -4,7 +4,7 @@ Project documentation template and course guide for designing, prototyping, and 
 
 ## Project Overview
 
-*(Replace this section with a short description of your haptic controller concept, the target video game or interactive experience, your user input(s), and at least **two different kinds of haptic output**. You can also embed a hero photo of your finished controller here.)*
+*(TODO: Replace this section with a short description of your haptic controller concept, the target video game or interactive experience, your user input(s), and at least **two different kinds of haptic output**. You can also embed a hero photo of your finished controller here.)*
 
 ## Course Guide *(Read-Only)*
 

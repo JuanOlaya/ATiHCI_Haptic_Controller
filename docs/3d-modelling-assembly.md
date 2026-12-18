@@ -1,27 +1,27 @@
 # 3D Modelling & Printing
 
-*(Template — document your 3D-modelled housing in Autodesk Fusion, Bambu Studio slicer preview, 3D printing iterations, and mechanical assembly with screws and heat-set threaded inserts. See [Technical Stack](technical-stack.md) for the Fusion, Bambu Studio, and GLASBOX Makerspace workflow.)*
+*(TODO: Template — document your 3D-modelled housing in Autodesk Fusion, Bambu Studio slicer preview, 3D printing iterations, and mechanical assembly with screws and heat-set threaded inserts. See [Technical Stack](technical-stack.md) for the Fusion, Bambu Studio, and GLASBOX Makerspace workflow.)*
 
 ## Mechanical & 3D-Printed Parts
 
-*(List your 3D-printed housing halves and fasteners here — e.g., `Parts.yaml#Controller_Shell_3D`, `Parts.yaml#M3_Screw_10mm`, and `Parts.yaml#M3_Threaded_Insert` — using GitBuilding `{Qty: ..., Cat: ...}` links so they are automatically added to your unified [Bill of Materials](index_BOM.html).)*
+*(TODO: List your 3D-printed housing halves and fasteners here — e.g., `Parts.yaml#Controller_Shell_3D`, `Parts.yaml#M3_Screw_10mm`, and `Parts.yaml#M3_Threaded_Insert` — using GitBuilding `{Qty: ..., Cat: ...}` links so they are automatically added to your unified [Bill of Materials](index_BOM.html).)*
 
 ## 3D Modelling (Autodesk Fusion)
 
-- **Autodesk Fusion Screenshots:** *(Add screenshots showing the two hollow halves, internal component mounts, wall-connected screw/insert supports, and a cable exit hole/opening for the wires going to the external Arduino/ESP32.)*
-- **Mechanism Simulation & Fit Check** <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> — *(For moving mechanisms, add a screenshot or short video/GIF of an Autodesk Fusion Motion Study / Section Analysis — or optional ROS 2 simulation — verifying clearances and mechanical movement before 3D printing.)*
-- **Exported `.stl` Files:** *(Link to your printable `.stl` files exported from Autodesk Fusion — and optional `.f3d` source files — committed in `cad/`.)*
+- **Autodesk Fusion Screenshots:** *(TODO: Add screenshots showing the two hollow halves, internal component mounts, wall-connected screw/insert supports, and a cable exit hole/opening for the wires going to the external Arduino/ESP32.)*
+- **Mechanism Simulation & Fit Check** <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> — *(TODO: For moving mechanisms, add a screenshot or short video/GIF of an Autodesk Fusion Motion Study / Section Analysis — or optional ROS 2 simulation — verifying clearances and mechanical movement before 3D printing.)*
+- **Exported `.stl` Files:** *(TODO: Link to your printable `.stl` files exported from Autodesk Fusion — and optional `.f3d` source files — committed in `cad/`.)*
 
 ## Slicing (Bambu Studio)
 
-- **Bambu Studio Preview:** *(Import your `.stl` into Bambu Studio, select the target Bambu printer profile with a `0.4 mm` nozzle, `PLA`, and `0.20mm Standard`, tick **Enable support** under **Support**, click **Slice plate**, and replace the example screenshot below with your own **Preview** tab showing wall thickness, estimated print time, and auto-generated print supports.)*
+- **Bambu Studio Preview:** *(TODO: Import your `.stl` into Bambu Studio, select the target Bambu printer profile with a `0.4 mm` nozzle, `PLA`, and `0.20mm Standard`, tick **Enable support** under **Support**, click **Slice plate**, and replace the example screenshot below with your own **Preview** tab showing wall thickness, estimated print time, and auto-generated print supports.)*
 
 ![Example Bambu Studio Preview showing Support → Enable support (tree(auto)), Slice plate, and Export plate sliced file (.3mf)](images/examples/bambu-studio-preview.png)
 
-- **`.3mf` Print File:** *(Click **Export plate sliced file** in Bambu Studio, save the `.3mf` file for the Bambu 3D printer in `cad/`, and link to it here.)*
+- **`.3mf` Print File:** *(TODO: Click **Export plate sliced file** in Bambu Studio, save the `.3mf` file for the Bambu 3D printer in `cad/`, and link to it here.)*
 
 ## 3D Printing & Hardware Assembly
 
-- **3D-Printed Parts Photo:** *(Add a photo of your 3D-printed housing halves and mechanical parts before assembly.)*
-- **Internal Hardware & Inserts:** *(Add photos showing heat-set threaded inserts installed, internal electronic components fastened with screws, and cable routing / strain relief.)*
-- **Iterations & Tolerance Notes:** *(Briefly note any adjustments made between your first print and final housing — e.g., ergonomics, wall thickness, screw alignment, or actuator clearance.)*
+- **3D-Printed Parts Photo:** *(TODO: Add a photo of your 3D-printed housing halves and mechanical parts before assembly.)*
+- **Internal Hardware & Inserts:** *(TODO: Add photos showing heat-set threaded inserts installed, internal electronic components fastened with screws, and cable routing / strain relief.)*
+- **Iterations & Tolerance Notes:** *(TODO: Briefly note any adjustments made between your first print and final housing — e.g., ergonomics, wall thickness, screw alignment, or actuator clearance.)*

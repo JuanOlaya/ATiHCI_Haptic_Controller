@@ -48,6 +48,10 @@ jobs:
           cp -r ../software/p5js/haptic_cues_player/* _site/haptic-cues-player/
           mkdir -p _site/lib && cp ../software/p5js/lib/p5.min.js _site/lib/
 
+      - name: List template texts left to replace (TODO:) and highlight them
+        working-directory: docs
+        run: python scripts/check_todos.py
+
       - name: Build GitBuilding PDF (for offline / private submission)
         working-directory: docs
         run: gitbuilding build-pdf

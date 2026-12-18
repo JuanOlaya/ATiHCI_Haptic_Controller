@@ -1,6 +1,6 @@
 # Electronics & Haptic Cues
 
-*(Template — document your hardware components in `docs/Parts.yaml`, wiring, Arduino code, visual/interactive experience, and haptic cue parameters. See [Technical Stack](technical-stack.md) for power, KiCad, Serial protocol, and Wokwi guidelines, and [Lab Components](lab-components.md) for available lab hardware.)*
+*(TODO: Template — document your hardware components in `docs/Parts.yaml`, wiring, Arduino code, visual/interactive experience, and haptic cue parameters. See [Technical Stack](technical-stack.md) for power, KiCad, Serial protocol, and Wokwi guidelines, and [Lab Components](lab-components.md) for available lab hardware.)*
 
 ## Hardware Components
 
@@ -13,7 +13,7 @@ GitBuilding aggregates the parts referenced below (defined in `docs/Parts.yaml`)
 
 ## Wiring & Circuit Documentation
 
-- **KiCad Schematic** <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> — Starter Schematic (Arduino + Vibromotor): `electronics/haptic_controller.kicad_sch` ([Open fullscreen in KiCanvas](https://kicanvas.org/?github=https://github.com/JuanOlaya/advanced-topics-in-hci/blob/main/electronics/haptic_controller.kicad_sch)). *(Replace `electronics/haptic_controller.kicad_sch` with your team's schematic and optional `electronics/schematic.pdf`.)*
+- **KiCad Schematic** <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> — Starter Schematic (Arduino + Vibromotor): `electronics/haptic_controller.kicad_sch` ([Open fullscreen in KiCanvas](https://kicanvas.org/?github=https://github.com/JuanOlaya/advanced-topics-in-hci/blob/main/electronics/haptic_controller.kicad_sch)). *(TODO: Replace `electronics/haptic_controller.kicad_sch` with your team's schematic and optional `electronics/schematic.pdf`.)*
 
 <script>try{localStorage.setItem("kc:prefs:theme",JSON.stringify({val:"kicad"}));}catch(e){}</script>
 <script type="module" src="https://kicanvas.org/kicanvas/kicanvas.js"></script>
@@ -21,18 +21,18 @@ GitBuilding aggregates the parts referenced below (defined in `docs/Parts.yaml`)
   <kicanvas-embed src="electronics/haptic_controller.kicad_sch" theme="kicad" controls="basic" controlslist="nooverlay" style="display:block;width:100%;height:460px;"></kicanvas-embed>
 </div>
 
-- **Wiring Photo:** *(Add a clear top-down photo of your wired electronics — on a breadboard or directly connected with jumper wires — in `docs/images/` and embed it here.)*
+- **Wiring Photo:** *(TODO: Add a clear top-down photo of your wired electronics — on a breadboard or directly connected with jumper wires — in `docs/images/` and embed it here.)*
 
 ## Haptic Cue Library
 
-Replace the example rows with your implemented haptic cues and tuned parameters (see [Vibrotactile Design Guidelines](haptic-design-guidelines.md) for industry guidelines and the 65 cues of `Haptic_Cues_Manager.ino`, and [Technical Stack](technical-stack.md) for the starter Serial protocol):
+*(TODO: Replace the example rows with your implemented haptic cues and tuned parameters (see [Vibrotactile Design Guidelines](haptic-design-guidelines.md) for industry guidelines and the 65 cues of `Haptic_Cues_Manager.ino`, and [Technical Stack](technical-stack.md) for the starter Serial protocol).)*
 
 | Cue Name | Triggering Event | Actuator & Modality | Tuned Parameters (Intensity / Frequency / Angle / Timing) | Serial Command <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> |
 | :--- | :--- | :--- | :--- | :--- |
-| Wall impact | Player hits obstacle | Vibration motor — cutaneous (`vibration`) | 180/255 intensity, 60 ms pulse | `P,180,60` |
-| Heavy lift | Picking up heavy object | MG90S micro servo — kinesthetic (`shape` / `motion`) | Rotate lever to 45° while held | `S,45` |
+| *(TODO: example)* Wall impact | Player hits obstacle | Vibration motor — cutaneous (`vibration`) | 180/255 intensity, 60 ms pulse | `P,180,60` |
+| *(TODO: example)* Heavy lift | Picking up heavy object | MG90S micro servo — kinesthetic (`shape` / `motion`) | Rotate lever to 45° while held | `S,45` |
 
 ## Arduino Code & Visual Experience
 
-- **Arduino Code:** *(Link to your Arduino / ESP32 code in `firmware/` and briefly describe the main loop and actuator control.)*
-- **Visual / Interactive Experience:** *(State whether you use Processing, p5.js, Unity 3D, or Three.js, link to `software/`, and briefly explain how interactive events communicate with the microcontroller. Showcase screenshots and your playable web/p5.js embed in [Demo & Results](demo-results.md).)*
+- **Arduino Code:** *(TODO: Link to your Arduino / ESP32 code in `firmware/` and briefly describe the main loop and actuator control.)*
+- **Visual / Interactive Experience:** *(TODO: State whether you use Processing, p5.js, Unity 3D, or Three.js, link to `software/`, and briefly explain how interactive events communicate with the microcontroller. Showcase screenshots and your playable web/p5.js embed in [Demo & Results](demo-results.md).)*

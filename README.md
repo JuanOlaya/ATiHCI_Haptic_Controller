@@ -35,7 +35,8 @@ Do this once per team, at the start of the semester:
 
 1. Work through the issues milestone by milestone (`M1`–`M6`); the concept and prototype are expected to change as you iterate.
 2. Document your project in `docs/` (`index.md`, `concept-haptic-interaction.md`, `electronics-software.md`, `3d-modelling-assembly.md`, `demo-results.md`) and list your components in `docs/Parts.yaml`.
-3. Keep [`AI_USAGE.md`](AI_USAGE.md) up to date if you use optional AI tools.
+3. Replace every `TODO:` template text in `docs/` (highlighted in yellow on your site); none should be left when you submit.
+4. Keep [`AI_USAGE.md`](AI_USAGE.md) up to date if you use optional AI tools.
 
 Optional local preview:
 

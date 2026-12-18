@@ -51,6 +51,8 @@ Vibration_Motor_Iduino:
   Name: Iduino Vibration Motor Module (TC-9520268)
   Description: Compact Arduino-compatible vibration motor module for cutaneous haptic feedback
   Specs:
+    Manufacturer: Iduino
+    Manufacturer Part No.: TC-9520268
     Kit: Starter Kit
     German: Vibrationsmotor-Modul
     Voltage: 3.0–5.3 V DC

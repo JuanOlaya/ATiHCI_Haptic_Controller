@@ -63,7 +63,6 @@ def main() -> None:
         cat_label = CATEGORY_LABELS.get(cat_raw, cat_raw.title() or "Other")
         qty = (row.get("Qty") or "").strip()
         supplier = (row.get("Supplier 1") or "").strip()
-        part_no = (row.get("Part No") or "").strip()
         link = (row.get("Link") or "").strip()
 
         href = part_links.get(doc_name)
@@ -78,7 +77,6 @@ def main() -> None:
             else "—"
         )
 
-        part_no_cell = f"<code>{html.escape(part_no)}</code>" if part_no else "—"
         supplier_cell = html.escape(supplier) if supplier else "—"
 
         table_rows.append(
@@ -87,7 +85,6 @@ def main() -> None:
             f"<td>{html.escape(cat_label)}</td>"
             f'<td class="bom-qty">{html.escape(qty)}</td>'
             f"<td>{supplier_cell}</td>"
-            f"<td>{part_no_cell}</td>"
             f"<td>{link_cell}</td>"
             "</tr>"
         )
@@ -100,7 +97,6 @@ def main() -> None:
         "<th>Category</th>"
         '<th class="bom-qty">Qty</th>'
         "<th>Supplier</th>"
-        "<th>Part No.</th>"
         "<th>Link</th>"
         "</tr></thead>\n"
         "<tbody>\n"

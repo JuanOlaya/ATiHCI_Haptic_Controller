@@ -70,6 +70,10 @@ cad/           3D models: exports/ (.stl, .3mf) + optional Fusion .f3d
 electronics/   Optional KiCad schematic & lab inventory
 ```
 
+## AI Assistance
+
+The course was originally defined in Moodle, with its slides and assignments. [`AI_ASSISTANCE.md`](AI_ASSISTANCE.md) explains how AI was used as an aid to turn it into this template.
+
 ## License
 
 - **Code** (`firmware/`, `software/`): MIT License.

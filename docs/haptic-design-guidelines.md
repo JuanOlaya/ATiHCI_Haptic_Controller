@@ -49,10 +49,11 @@ Vibrotactile feedback is haptic feedback delivered through vibration, such as th
 ## Haptic Cues Manager (`Haptic_Cues_Manager.ino`)
 
 - **Code:** `firmware/arduino_uno_r4/Haptic_Cues_Manager/Haptic_Cues_Manager.ino` (also as a [GitHub Gist](https://gist.github.com/JuanOlaya/19d38309abf783e5848dd28bf05e0185)). It uses `millis()` instead of `delay()`, so the Arduino stays responsive while a cue plays.
-- **Commands (Serial Monitor, `115200 baud`):** `1`–`65` starts a cue and interrupts the current one; `0` stops the motor and prints the menu; `I,50` / `I,75` / `I,100` sets the intensity (Xbox Accessibility Guideline 110).
-- **Motor threshold (`MIN_PWM`):** ERM motors usually stop spinning below about PWM 60 of 255 (about 24 % duty cycle), so non-zero outputs never go lower and the intensity scales only the range above it; curves keep their shape and cues never fade into silence. Tune `MIN_PWM` for your motor.
+- **Commands (Serial Monitor, `115200 baud`):** `1`–`65` starts a cue and interrupts the current one; `0` stops the motor and prints the menu; `I,50` / `I,75` / `I,100` sets the intensity (Xbox Accessibility Guideline 110); `P,<0-255>` holds a raw PWM for calibration.
+- **Actuator:** The Iduino Vibration Motor Module (TC-9520268) is an ERM with one parameter, intensity (PWM 0–255). Its vibration frequency (about 90–180 Hz) follows the motor speed and cannot be set separately, so rhythm, duration, and envelope do the rest. Wideband actuators (voice coils, wideband LRAs) set intensity and frequency separately, as in the iPhone, Nintendo Switch (HD Rumble), PS5 DualSense, and modern VR controllers.
+- **Motor threshold (`MIN_PWM`):** ERM motors usually stop spinning below about PWM 60 of 255 (about 24 % duty cycle), so non-zero outputs never go lower and the intensity scales only the range above it; curves keep their shape and cues never fade into silence. Tune `MIN_PWM` for your motor: send `P,40`, `P,50`, `P,60`, `P,70`, `P,80` and use the lowest value you can still feel.
 - **Wiring:** Vibration motor module on pin `9`, onboard LED on pin `13` for cues marked "+LED". See the Starter Schematic (Arduino + Vibromotor) in [Electronics & Haptic Cues](electronics-software.md#wiring-circuit-documentation).
-- **Try it:** The [Haptic Cues Player](demo-results.md#interactive-experience-video-game) plays all 65 cues with a live PWM waveform, a loop mode, and intensity control, with or without an Arduino; on Android phones, *Phone vibration* approximates the cues on the phone's own motor (on/off only) (source: `software/p5js/haptic_cues_player/`).
+- **Try it:** The [Haptic Cues Player](demo-results.md#interactive-experience-video-game) plays all 65 cues with a live PWM waveform, a loop mode, and intensity control, with or without an Arduino; on Android phones (Chrome), the phone's own motor also vibrates, as an on/off approximation (source: `software/p5js/haptic_cues_player/`).
 
 ### The 65 Cues by Category
 

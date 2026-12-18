@@ -47,6 +47,15 @@ function fitHcpFrame() {
 }
 fitHcpFrame();
 window.addEventListener("resize", fitHcpFrame);
+// Phones: tell the player where it is on screen, so its plot can stay in view
+function postHcpViewport() {
+  var f = document.getElementById("hcp-iframe");
+  if (f && f.contentWindow) {
+    f.contentWindow.postMessage({ type: "hcp-viewport", top: f.getBoundingClientRect().top }, "*");
+  }
+}
+window.addEventListener("scroll", postHcpViewport, { passive: true });
+window.addEventListener("resize", postHcpViewport);
 window.addEventListener("message", function (e) {
   if (e.data && e.data.type === "hcp-height" && typeof e.data.height === "number") {
     var f = document.getElementById("hcp-iframe");

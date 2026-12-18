@@ -28,7 +28,11 @@ body {
   font-family: var(--mono);
   background: var(--bg);
   color: var(--ink);
-  overflow: hidden;
+  overflow-x: hidden;
+}
+
+body.embedded {
+  overflow: hidden; /* the iframe grows to the player's height instead */
 }
 
 .app {
@@ -96,6 +100,10 @@ body {
   padding: 3px 8px;
   border: 1px solid var(--ink);
   font-size: 0.72rem;
+}
+
+.status-pill[hidden] {
+  display: none;
 }
 
 .status-dot {
@@ -201,6 +209,8 @@ body {
 
 /* --- Waveform canvas --- */
 .canvas-panel {
+  position: relative;
+  z-index: 5; /* stays above the cue cards when it follows the scroll (phones) */
   background: var(--paper);
   border: 1px solid var(--ink);
   margin-bottom: 10px; /* 20px to the cue cards with the .app gap */
@@ -316,10 +326,6 @@ body {
   }
   .seg-btn[data-pct] {
     flex: 1;
-    min-height: 36px;
-  }
-  #phone-vib-btn {
-    grid-column: 1 / -1;
     min-height: 36px;
   }
   .status-pill {

@@ -234,7 +234,8 @@ function ensureAudio() {
 }
 
 // --- Phone vibration (Chrome on Android) ---------------------------------
-// Plays the cue on the phone's own vibration motor without an Arduino.
+// Turns on by itself on Android phones whose browser can vibrate, and plays
+// the cue on the phone's own vibration motor while no Arduino is connected.
 // That motor is only on or off, so PWM levels are approximated with pulses:
 // the lower the level, the shorter the "on" part of each 45 ms period.
 let phoneVibration = false;
@@ -250,7 +251,7 @@ function vibLevelFor(pwm) {
 }
 
 function updatePhoneVibration(pwm) {
-  if (!phoneVibration) return;
+  if (!phoneVibration || serialPort) return; // with an Arduino, its motor vibrates
   const level = vibLevelFor(pwm);
   const now = millis();
   if (level === vibLevel && (level === 0 || now < vibRenewAt)) return;
@@ -266,11 +267,12 @@ function updatePhoneVibration(pwm) {
   vibRenewAt = now + VIB_CHUNK_MS - 100;
 }
 
-function setPhoneVibration(on) {
-  phoneVibration = on;
-  document.getElementById("phone-vib-btn").setAttribute("aria-pressed", String(on));
-  vibLevel = 0;
-  navigator.vibrate(0);
+function canVibratePhone() {
+  return (
+    "vibrate" in navigator &&
+    /Android/i.test(navigator.userAgent) &&
+    window.matchMedia("(pointer: coarse)").matches
+  );
 }
 
 function updateAudio(pwm) {
@@ -295,9 +297,11 @@ function toggleSound() {
   const iconOff = document.getElementById("sound-icon-off");
   btn.classList.toggle("active", soundEnabled);
   btn.title = soundEnabled ? "Sound feedback: ON" : "Sound feedback: OFF";
+  btn.setAttribute("aria-pressed", String(soundEnabled));
   if (iconOn && iconOff) {
-    iconOn.hidden = !soundEnabled;
-    iconOff.hidden = soundEnabled;
+    // SVG elements have no .hidden property: set the attribute itself
+    iconOn.toggleAttribute("hidden", !soundEnabled);
+    iconOff.toggleAttribute("hidden", soundEnabled);
   }
   if (!soundEnabled) {
     updateAudio(0);
@@ -305,6 +309,38 @@ function toggleSound() {
     ensureAudio();
   }
 }
+
+// --- Phones: keep the plot in view while the cue cards scroll under it ---
+// Standalone page: follows the window scroll. Embedded in Demo & Results (an
+// iframe as tall as the player): the parent page sends where the iframe's top
+// is in its viewport ("hcp-viewport"), and the plot is shifted down to match.
+let parentViewTop = null;
+
+function updateStickyPlot() {
+  const panel = document.querySelector(".canvas-panel");
+  const groups = document.getElementById("cue-groups");
+  if (!panel || !groups) return;
+  panel.style.transform = "";
+  if (window.innerWidth > 480) {
+    panel.classList.remove("is-stuck");
+    return;
+  }
+  const visibleTop = parentViewTop !== null ? -parentViewTop : window.scrollY;
+  const naturalTop = panel.getBoundingClientRect().top + window.scrollY;
+  const lastTop = groups.getBoundingClientRect().bottom + window.scrollY - panel.offsetHeight;
+  const offset = Math.max(0, Math.min(visibleTop, lastTop) - naturalTop);
+  if (offset > 0) panel.style.transform = `translateY(${offset}px)`;
+  panel.classList.toggle("is-stuck", offset > 0);
+}
+
+window.addEventListener("scroll", updateStickyPlot, { passive: true });
+window.addEventListener("resize", updateStickyPlot);
+window.addEventListener("message", (e) => {
+  if (e.source === window.parent && e.data && e.data.type === "hcp-viewport" && typeof e.data.top === "number") {
+    parentViewTop = e.data.top;
+    updateStickyPlot();
+  }
+});
 
 function notifyParentHeight() {
   if (window.parent && window.parent !== window) {
@@ -367,13 +403,11 @@ function buildCueButtons() {
     b.addEventListener("click", () => setIntensity(Number(b.dataset.pct)));
   });
 
-  // Phone vibration: only on touch devices whose browser can vibrate (Chrome on Android)
-  const vibBtn = document.getElementById("phone-vib-btn");
-  if ("vibrate" in navigator && window.matchMedia("(pointer: coarse)").matches) {
-    vibBtn.hidden = false;
-    vibBtn.addEventListener("click", () => setPhoneVibration(!phoneVibration));
-    setPhoneVibration(true);
-  }
+  // Embedded in a page: the parent page scrolls, not the player
+  if (window.self !== window.top) document.body.classList.add("embedded");
+
+  // Phone vibration: automatic on Android phones (Chrome)
+  phoneVibration = canVibratePhone();
 
   if (!("serial" in navigator)) {
     document.getElementById("browser-note").hidden = false;
@@ -459,6 +493,7 @@ async function toggleSerialConnection() {
     btn.classList.remove("connected");
     statusText.textContent = "Visual Preview Mode";
     badge.className = "status-pill status-preview";
+    badge.hidden = true; // the badge only shows while an Arduino is connected
     return;
   }
 
@@ -472,6 +507,7 @@ async function toggleSerialConnection() {
     btn.classList.add("connected");
     statusText.textContent = "Arduino Connected (115200 baud)";
     badge.className = "status-pill status-connected";
+    badge.hidden = false;
   } catch (err) {
     serialPort = null;
     serialWriter = null;
@@ -494,6 +530,8 @@ async function sendSerial(cmd) {
 // --- Intensity (Microsoft XAG 110): mirrors I,<pct> in Haptic_Cues_Manager.ino ---
 let intensityPct = 100;
 let rawPwm = 0;
+// The ERM motor has one parameter, intensity (PWM 0-255): it sets the speed,
+// and the vibration frequency follows the speed (it cannot be set on its own).
 // Lowest PWM at which an ERM motor keeps spinning (MIN_PWM in the .ino):
 // non-zero outputs never go below it, and intensity scales only the range
 // above it, so cues never fade into silence and curves keep their shape.

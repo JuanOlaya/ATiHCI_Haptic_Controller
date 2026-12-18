@@ -3,11 +3,43 @@
 // Aligned with Apple HIG, Google Android, Meta, Microsoft
 // (XAG 110 Accessibility), and Razer / Interhaptics guidelines.
 //
-// Open Serial Monitor at 115200 baud (any line ending works!)
+// Open Serial Monitor at 115200 baud (any line ending works!), or play
+// the cues from the Haptic Cues Player (Chrome or Edge, USB):
+//   https://juanolaya.github.io/advanced-topics-in-hci/demo-results.html
+//
 // Commands:
 //   1-65     -> Trigger cue immediately (IDs 1-20 backward-compatible)
 //   0        -> Stop motor & reprint menu
 //   I,<pct>  -> Set global intensity scale 25-100% (e.g. I,75)
+//   P,<pwm>  -> Calibration: hold a raw PWM 0-255 (no MIN_PWM, no intensity)
+//               until 0 or a cue. Try P,40 / P,50 / P,60 / P,70 / P,80 and set
+//               MIN_PWM to the lowest value you can still feel.
+//
+// Categories (cue IDs):
+//   UI                  1, 2, 8, 21-25, 58-61
+//   Impacts             14-16, 26-31
+//   Game Feedback       4, 5, 9, 13, 18, 32-36, 50
+//   Envelopes & Forces  3, 6, 7, 17, 19, 20, 37-40
+//   Surfaces & Textures 10-12, 41-45, 62-65
+//   Guidance            46-49, 51-57
+//
+// The actuator: Iduino Vibration Motor Module (TC-9520268), an ERM coin motor.
+// It has ONE parameter: intensity, set with PWM 0-255 on motorPin.
+//   PWM -> average voltage -> rotation speed -> vibration strength.
+//   The vibration frequency (about 90-180 Hz) follows the speed, so it
+//   cannot be chosen on its own. Lower intensity also feels lower.
+//
+//   Actuator type   Parameters                           Examples
+//   ERM             intensity only (frequency follows)   Iduino Vibration Motor Module
+//                                                        (TC-9520268), classic rumble
+//   LRA             intensity at a near-fixed frequency  many Android phones
+//   Wideband        intensity and frequency separately   iPhone, Nintendo Switch
+//   (voice coil,                                         (HD Rumble), PS5 DualSense,
+//    wideband LRA)                                       modern VR controllers
+//
+// So each cue builds its meaning from:
+//   intensity (pwm), duration (durationMs), rhythm (pulses and gaps),
+//   and envelope (ramps, e.g. Breathing, Fade In / Out).
 // ============================================================
 
 const int MAX_CUE = 65;
@@ -38,10 +70,11 @@ int rampDir = 1;
 int windVal = 0;     // Wind / Turbulence: current level
 int windTarget = 0;  // Wind / Turbulence: level it drifts toward
 
+// One step of a cue: hold an intensity for a time. A cue is a list of steps.
 struct Step {
-  uint8_t pwm;
-  uint16_t durationMs;
-  bool led;
+  uint8_t pwm;          // intensity 0-255 (0 = off); scalePwm() maps it to the motor
+  uint16_t durationMs;  // how long the step lasts
+  bool led;             // onboard LED (D13) on during the step
 };
 
 struct CueDef {
@@ -282,6 +315,9 @@ const CueDef PATTERN_CUES[] = {
 const uint8_t PATTERN_CUE_COUNT = sizeof(PATTERN_CUES) / sizeof(CueDef);
 const CueDef *activePattern = nullptr;
 
+// Step intensity (0-255) -> PWM sent to the motor:
+// 0 stays off, low values are lifted to MIN_PWM so the motor keeps spinning,
+// and the intensity setting (I,<pct>) scales only the range above MIN_PWM.
 uint8_t scalePwm(uint8_t raw) {
   if (raw == 0) return 0;
   if (raw <= MIN_PWM) return MIN_PWM;
@@ -348,6 +384,19 @@ void handleCommand(String input) {
     return;
   }
 
+  // Calibration command: P,<0-255> holds a raw PWM to find MIN_PWM for your motor
+  if (input.startsWith("P,") || input.startsWith("p,")) {
+    int pwm = constrain(input.substring(2).toInt(), 0, 255);
+    stopCue();
+    analogWrite(motorPin, pwm);  // raw value: no MIN_PWM, no intensity scale
+    Serial.print(">> Calibration: PWM ");
+    Serial.print(pwm);
+    Serial.print(" / 255 (");
+    Serial.print((pwm * 100) / 255);
+    Serial.println("% duty). Send 0 to stop.");
+    return;
+  }
+
   int choice = input.toInt();
 
   if (choice == 0) {
@@ -361,7 +410,7 @@ void handleCommand(String input) {
   } else {
     Serial.print("Unknown command: ");
     Serial.println(input);
-    Serial.println("Send 1-65, I,<25-100>, or 0 to stop/menu.");
+    Serial.println("Send 1-65, I,<25-100>, P,<0-255>, or 0 to stop/menu.");
   }
 }
 
@@ -719,6 +768,7 @@ void printMenu() {
   Serial.println("  55 Arrived | 56 Obstacle | 57 U-Turn");
   Serial.println("------------------------------------------------------------");
   Serial.println("  0 -> Stop & Menu | I,50 / I,75 / I,100 -> Intensity Scale ");
+  Serial.println("  P,<0-255> -> Calibration: hold a raw PWM to find MIN_PWM  ");
   Serial.println("============================================================");
   Serial.println("Type a number (1-65) and press Enter:");
 }

@@ -29,6 +29,7 @@ Vibrotactile feedback is haptic feedback delivered through vibration, such as th
 - **Transient vs. continuous:** Use short, crisp pulses for discrete events (clicks, collisions, confirmations) and continuous vibration for sustained sensations (engine, textures, resistance).
 - **One pattern, one meaning:** Map each pattern to a single event so users learn what it communicates; do not reuse a pattern for unrelated events.
 - **Restraint and contrast:** Use subtle feedback for frequent actions and keep the strongest effects for rare or critical moments. Leave short silences between effects so the skin can rest.
+- **How the hand feels vibration:** Receptors deep in the skin (Pacinian corpuscles) detect vibration across the palm and fingers, so one motor per grip is usually enough.
 - **Synchronize with visuals and sound:** Play haptics in time with the related visual or audio event.
 - **Accessibility:** Let users turn haptics off and adjust their intensity, and never use haptics as the only channel for information.
 

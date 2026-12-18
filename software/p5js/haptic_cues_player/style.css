@@ -201,6 +201,7 @@ body {
 .canvas-panel {
   background: var(--paper);
   border: 1px solid var(--ink);
+  margin-bottom: 10px; /* 20px to the cue cards with the .app gap */
 }
 
 #p5-container {
@@ -253,14 +254,6 @@ body {
   border-top: 4px solid var(--cat-color, var(--ink));
 }
 
-.group-card.card-full {
-  grid-column: 1 / -1;
-}
-
-.group-card[hidden] {
-  display: none;
-}
-
 @media (max-width: 900px) {
   .group-card {
     grid-column: span 3;
@@ -271,21 +264,12 @@ body {
   .cue-groups {
     grid-template-columns: 1fr;
   }
-  .group-card,
-  .group-card.card-full {
+  .group-card {
     grid-column: span 1;
   }
 }
 
-/* --- Category filter & intensity: flat toggle buttons --- */
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-
-.filter-btn,
+/* --- Intensity: flat toggle buttons --- */
 .seg-btn {
   border: 1px solid var(--ink);
   border-radius: 0;
@@ -298,18 +282,8 @@ body {
   cursor: pointer;
 }
 
-.filter-btn {
-  border-left: 4px solid var(--cat-color, var(--ink));
-}
-
-.filter-btn:hover,
 .seg-btn:hover {
   background: var(--hover);
-}
-
-.filter-btn[aria-pressed="true"] {
-  background: var(--cat-color, var(--ink));
-  color: #ffffff;
 }
 
 .seg {
@@ -332,7 +306,6 @@ body {
   color: #ffffff;
 }
 
-.filter-btn:focus-visible,
 .seg-btn:focus-visible {
   outline: 2px solid var(--p5-pink);
   outline-offset: 2px;

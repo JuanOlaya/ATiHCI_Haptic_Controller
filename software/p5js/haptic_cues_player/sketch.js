@@ -49,7 +49,9 @@ const CUE_GROUPS = [
       { id: 34, name: "Unlock / Latch" },
       { id: 35, name: "Combo Streak" },
       { id: 36, name: "Power Down / Fail" },
-      { id: 18, name: "Power-Up / Spin" }
+      { id: 18, name: "Power-Up / Spin" },
+      { id: 9, name: "SOS" },
+      { id: 50, name: "Countdown / Low Health" }
     ]
   },
   {
@@ -65,7 +67,8 @@ const CUE_GROUPS = [
       { id: 37, name: "Bow Tension / Draw" },
       { id: 38, name: "Spring Pull & Snap" },
       { id: 39, name: "Magnet Snap" },
-      { id: 40, name: "Overheat / Overload" }
+      { id: 40, name: "Overheat / Overload" },
+      { id: 3, name: "Heartbeat" }
     ]
   },
   {
@@ -88,8 +91,6 @@ const CUE_GROUPS = [
     title: "Accessibility & Guidance",
     color: "#475569",
     cues: [
-      { id: 3, name: "Heartbeat" },
-      { id: 9, name: "SOS" },
       { id: 46, name: "Proximity: Far" },
       { id: 47, name: "Proximity: Near" },
       { id: 48, name: "Turn Left (Short-Long)" },
@@ -100,8 +101,7 @@ const CUE_GROUPS = [
       { id: 54, name: "Wrong Way" },
       { id: 55, name: "Arrived" },
       { id: 56, name: "Obstacle / Stop" },
-      { id: 57, name: "U-Turn" },
-      { id: 50, name: "Countdown / Low Health" }
+      { id: 57, name: "U-Turn" }
     ]
   }
 ];
@@ -121,8 +121,8 @@ const STEP_TABLES = {
   16: [[205, 80, false]],
   17: [[70, 90, false], [100, 90, false], [135, 90, false], [175, 90, false], [215, 90, false], [0, 55, false], [255, 85, true]],
   18: [[110, 55, false], [0, 120, false], [140, 50, false], [0, 95, false], [175, 45, false], [0, 70, false], [210, 40, false], [0, 50, false], [240, 40, false], [0, 35, false], [255, 65, true]],
-  19: [[255, 65, false], [205, 65, false], [160, 65, false], [120, 65, false], [85, 65, false], [55, 65, false], [30, 60, false]],
-  20: [[60, 70, false], [130, 70, false], [205, 85, false], [135, 70, false], [70, 75, false], [145, 70, false], [225, 80, false], [255, 90, false], [175, 75, false], [95, 75, false], [40, 70, false]],
+  19: [[255, 65, false], [205, 65, false], [160, 65, false], [120, 65, false], [85, 65, false], [60, 125, false]],
+  20: [[60, 70, false], [130, 70, false], [205, 85, false], [135, 70, false], [70, 75, false], [145, 70, false], [225, 80, false], [255, 90, false], [175, 75, false], [95, 75, false], [60, 70, false]],
   21: [[230, 55, false], [0, 160, false], [140, 45, false]],
   22: [[130, 50, false]],
   23: [[255, 95, true], [0, 35, false], [160, 45, false]],
@@ -284,7 +284,6 @@ function buildCueButtons() {
   CUE_GROUPS.forEach((group) => {
     const card = document.createElement("div");
     card.className = "group-card";
-    card.dataset.tag = group.tag;
     card.style.setProperty("--cat-color", group.color);
 
     const hdr = document.createElement("div");
@@ -310,7 +309,6 @@ function buildCueButtons() {
     container.appendChild(card);
   });
 
-  buildFilterBar();
   document.querySelectorAll(".seg-btn").forEach((b) => {
     b.addEventListener("click", () => setIntensity(Number(b.dataset.pct)));
   });
@@ -333,37 +331,6 @@ function buildCueButtons() {
   }
   setTimeout(notifyParentHeight, 50);
   setTimeout(notifyParentHeight, 300);
-}
-
-// Category filter: "All" or one category (shown full width)
-function buildFilterBar() {
-  const bar = document.getElementById("category-filter");
-  const total = CUE_GROUPS.reduce((n, g) => n + g.cues.length, 0);
-  const items = [{ tag: "all", title: "All", color: "#000000", count: total }]
-    .concat(CUE_GROUPS.map((g) => ({ tag: g.tag, title: g.title, color: g.color, count: g.cues.length })));
-  items.forEach((item) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "filter-btn";
-    btn.dataset.tag = item.tag;
-    btn.style.setProperty("--cat-color", item.color);
-    btn.setAttribute("aria-pressed", String(item.tag === "all"));
-    btn.textContent = `${item.title} (${item.count})`;
-    btn.addEventListener("click", () => applyFilter(item.tag));
-    bar.appendChild(btn);
-  });
-}
-
-function applyFilter(tag) {
-  document.querySelectorAll(".filter-btn").forEach((b) => {
-    b.setAttribute("aria-pressed", String(b.dataset.tag === tag));
-  });
-  document.querySelectorAll(".group-card").forEach((card) => {
-    const show = tag === "all" || card.dataset.tag === tag;
-    card.hidden = !show;
-    card.classList.toggle("card-full", tag !== "all");
-  });
-  notifyParentHeight();
 }
 
 function highlightButton(cueId) {
@@ -465,8 +432,12 @@ async function sendSerial(cmd) {
 // --- Intensity (Microsoft XAG 110): mirrors I,<pct> in Haptic_Cues_Manager.ino ---
 let intensityPct = 100;
 let rawPwm = 0;
+// Lowest PWM at which an ERM motor keeps spinning (MIN_PWM in the .ino):
+// any non-zero output is raised to it, so cues never fade into silence.
+const MIN_PWM = 60;
 function scalePwm(raw) {
-  return raw === 0 ? 0 : Math.min(255, Math.floor((raw * intensityPct) / 100));
+  if (raw === 0) return 0;
+  return Math.min(255, Math.max(MIN_PWM, Math.floor((raw * intensityPct) / 100)));
 }
 function setPwm(raw) {
   rawPwm = raw;
@@ -504,15 +475,15 @@ function countedStep(limit, even, odd) {
   return true;
 }
 const PROCEDURAL = {
-  6:  { start: () => { waveT = 0; stepDurationMs = 10; setPwm(127); },
-        step: (now) => sineStep(now, 10, 0.05, 2 * Math.PI, 127, 127) },
-  7:  { start: () => { rampVal = 0; rampDir = 1; stepDurationMs = 5; setPwm(0); },
+  6:  { start: () => { waveT = 0; stepDurationMs = 10; setPwm(160); },
+        step: (now) => sineStep(now, 10, 0.05, 2 * Math.PI, 160, 95) },
+  7:  { start: () => { rampVal = MIN_PWM; rampDir = 1; stepDurationMs = 5; setPwm(MIN_PWM); },
         step: (now) => {
           const n = Math.max(1, Math.floor((now - stepStartMs) / 5));
           for (let i = 0; i < n; i++) {
             rampVal += rampDir;
             if (rampVal >= 255) { rampVal = 255; rampDir = -1; }
-            else if (rampVal <= 0 && rampDir === -1) return false;
+            else if (rampVal <= MIN_PWM && rampDir === -1) return false;
           }
           setPwm(rampVal);
           return true;

@@ -11,6 +11,9 @@
 // ============================================================
 
 const int MAX_CUE = 57;
+// Lowest PWM at which an ERM vibration motor keeps spinning (tune for your motor).
+// Any non-zero output is raised to this value, so cues never fade into silence.
+const int MIN_PWM = 60;
 const int motorPin = 9;
 const int ledPin   = 13;
 
@@ -116,6 +119,15 @@ const Step S_POWER_DOWN[]   = {
   {230, 85, true}, {0, 55, false}, {160, 85, true}, {0, 55, false}, {95, 120, false}
 };
 
+const Step S_SOS[]          = {
+  {255, 80, false},  {0, 80, false}, {255, 80, false},  {0, 80, false}, {255, 80, false},  {0, 200, false},
+  {255, 250, false}, {0, 80, false}, {255, 250, false}, {0, 80, false}, {255, 250, false}, {0, 200, false},
+  {255, 80, false},  {0, 80, false}, {255, 80, false},  {0, 80, false}, {255, 80, false}
+};
+const Step S_COUNTDOWN[]    = {
+  {160, 60, true}, {0, 280, false}, {185, 60, true}, {0, 200, false},
+  {215, 60, true}, {0, 130, false}, {255, 110, true}
+};
 // ============================================================
 // 4. Envelopes & Forces (envelope)
 // ============================================================
@@ -125,12 +137,12 @@ const Step S_CHARGE_REL[]   = {
 };
 const Step S_DECAY[]        = {
   {255, 65, false}, {205, 65, false}, {160, 65, false}, {120, 65, false},
-  {85, 65, false},  {55, 65, false},  {30, 60, false}
+  {85, 65, false},  {60, 125, false}
 };
 const Step S_DBL_SWELL[]    = {
   {60, 70, false},  {130, 70, false}, {205, 85, false}, {135, 70, false},
   {70, 75, false},  {145, 70, false}, {225, 80, false}, {255, 90, false},
-  {175, 75, false}, {95, 75, false},  {40, 70, false}
+  {175, 75, false}, {95, 75, false},  {60, 70, false}
 };
 const Step S_BOW_DRAW[]     = {
   {85, 95, false},  {115, 95, false}, {150, 95, false}, {190, 95, false},
@@ -149,18 +161,13 @@ const Step S_OVERHEAT[]     = {
   {150, 60, false}, {210, 60, false}, {165, 55, false}, {230, 55, true},
   {180, 50, false}, {255, 55, true},  {190, 50, false}, {255, 90, true}
 };
+const Step S_HEARTBEAT[]    = {{255, 50, false}, {0, 70, false}, {220, 60, false}};
 
 // 5. Surfaces & Textures (surface): all procedural, see updateCue()
 
 // ============================================================
 // 6. Accessibility & Guidance (access)
 // ============================================================
-const Step S_HEARTBEAT[]    = {{255, 50, false}, {0, 70, false}, {220, 60, false}};
-const Step S_SOS[]          = {
-  {255, 80, false},  {0, 80, false}, {255, 80, false},  {0, 80, false}, {255, 80, false},  {0, 200, false},
-  {255, 250, false}, {0, 80, false}, {255, 250, false}, {0, 80, false}, {255, 250, false}, {0, 200, false},
-  {255, 80, false},  {0, 80, false}, {255, 80, false},  {0, 80, false}, {255, 80, false}
-};
 const Step S_PROX_FAR[]     = {
   {140, 70, false}, {0, 420, false}, {140, 70, false}, {0, 420, false}, {140, 70, false}
 };
@@ -170,10 +177,6 @@ const Step S_PROX_NEAR[]    = {
 };
 const Step S_TURN_LEFT[]    = {{210, 65, false}, {0, 90, false}, {210, 220, true}};
 const Step S_TURN_RIGHT[]   = {{210, 220, true}, {0, 90, false}, {210, 65, false}};
-const Step S_COUNTDOWN[]    = {
-  {160, 60, true}, {0, 280, false}, {185, 60, true}, {0, 200, false},
-  {215, 60, true}, {0, 130, false}, {255, 110, true}
-};
 // Turn angle by gap between two pulses (NaviRadar-style): short gap = slight, long gap = sharp
 const Step S_SLIGHT_TURN[]  = {{200, 70, false}, {0, 120, false}, {200, 70, false}};
 const Step S_SHARP_TURN[]   = {{200, 70, false}, {0, 450, false}, {200, 70, false}};
@@ -254,7 +257,7 @@ const CueDef *activePattern = nullptr;
 
 uint8_t scalePwm(uint8_t raw) {
   if (raw == 0) return 0;
-  return (uint8_t)constrain(((int)raw * intensityPct) / 100, 0, 255);
+  return (uint8_t)constrain(((int)raw * intensityPct) / 100, MIN_PWM, 255);
 }
 
 const CueDef *findPatternCue(int id) {
@@ -376,14 +379,14 @@ void startCue(int cue) {
       Serial.println(">> [6] Breathing");
       waveT = 0.0;
       stepDurationMs = 10;
-      analogWrite(motorPin, scalePwm(127));
+      analogWrite(motorPin, scalePwm(160));
       break;
     case 7:
       Serial.println(">> [7] Fade In / Out");
-      rampVal = 0;
+      rampVal = MIN_PWM;
       rampDir = 1;
       stepDurationMs = 5;
-      analogWrite(motorPin, 0);
+      analogWrite(motorPin, scalePwm(MIN_PWM));
       break;
     case 10:
       Serial.println(">> [10] Smooth Road");
@@ -449,22 +452,22 @@ void updateCue() {
   }
 
   switch (activeCue) {
-    case 6:  // Breathing (1 full sine cycle)
+    case 6:  // Breathing (1 full sine cycle between 65 and 255, never silent)
       waveT += 0.05;
       if (waveT >= 2.0 * PI) {
         stopCue();
       } else {
-        analogWrite(motorPin, scalePwm(127 + (int)(127.0 * sin(waveT))));
+        analogWrite(motorPin, scalePwm(160 + (int)(95.0 * sin(waveT))));
         stepStartMs = now;
       }
       break;
 
-    case 7:  // Fade In / Fade Out (linear ramp)
+    case 7:  // Fade In / Fade Out (linear ramp between MIN_PWM and 255)
       rampVal += rampDir;
       if (rampVal >= 255) {
         rampVal = 255;
         rampDir = -1;
-      } else if (rampVal <= 0 && rampDir == -1) {
+      } else if (rampVal <= MIN_PWM && rampDir == -1) {
         stopCue();
         return;
       }
@@ -592,17 +595,18 @@ void printMenu() {
   Serial.println(" [feedback] Game Feedback:");
   Serial.println("  4 Success | 13 Warning | 5 Error | 32 Coin | 33 Level Up");
   Serial.println("  34 Unlock | 35 Combo | 36 Power Down | 18 Power-Up/Spin");
+  Serial.println("  9 SOS | 50 Countdown / Low Health");
   Serial.println(" [envelope] Envelopes & Forces:");
   Serial.println("  6 Breathing | 7 Fade In/Out | 17 Charge & Rel | 19 Decay");
   Serial.println("  20 Double Swell | 37 Bow Draw | 38 Spring | 39 Magnet | 40 Overheat");
+  Serial.println("  3 Heartbeat");
   Serial.println(" [surface] Surfaces & Textures:");
   Serial.println("  10 Smooth | 11 Gravel | 12 Cobblestone | 41 Engine Idle");
   Serial.println("  42 Raindrops | 43 Ice | 44 Water Ripple | 45 Sand Grit");
   Serial.println(" [access] Accessibility & Guidance:");
-  Serial.println("  3 Heartbeat | 9 SOS | 46 Prox Far | 47 Prox Near");
-  Serial.println("  48 Turn Left | 49 Turn Right | 51 Slight Turn | 52 Sharp Turn");
-  Serial.println("  53 On Course | 54 Wrong Way | 55 Arrived | 56 Obstacle");
-  Serial.println("  57 U-Turn | 50 Countdown / Low Health");
+  Serial.println("  46 Prox Far | 47 Prox Near | 48 Turn Left | 49 Turn Right");
+  Serial.println("  51 Slight Turn | 52 Sharp Turn | 53 On Course | 54 Wrong Way");
+  Serial.println("  55 Arrived | 56 Obstacle | 57 U-Turn");
   Serial.println("------------------------------------------------------------");
   Serial.println("  0 -> Stop & Menu | I,50 / I,75 / I,100 -> Intensity Scale ");
   Serial.println("============================================================");

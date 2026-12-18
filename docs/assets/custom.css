@@ -385,3 +385,13 @@ p > img:only-child:hover {
 .wrapper {
     max-width: 1120px;
 }
+
+/* Project name and team still to replace (buildconf.yaml Title / Authors);
+   added on the Project Deliverables pages by scripts/render_bom_table.py */
+.todo-field {
+    background: #fef9c3;
+    color: #6b5a1e;
+    font-style: italic;
+    padding: 0 4px;
+    border-radius: 3px;
+}

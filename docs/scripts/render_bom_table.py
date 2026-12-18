@@ -118,6 +118,7 @@ def main() -> None:
 
     inject_image_lightbox(site_dir)
     inject_nav_groups(site_dir)
+    set_page_headers(site_dir)
 
 
 LIGHTBOX_SCRIPT = """
@@ -276,6 +277,61 @@ def inject_nav_groups(site_dir: Path) -> None:
         html_path.write_text(updated, encoding="utf-8")
         count += 1
     print(f"Injected collapsible sidebar groups into {count} HTML pages.")
+
+
+# Page headers: the Project Deliverables pages show the project name (Title in
+# buildconf.yaml); the Course Guide pages show the course name instead.
+COURSE_NAME = "Advanced Topics in Human Computer Interaction"
+PLACEHOLDERS = ("Project Name", "Student Team Name")
+FIRST_DELIVERABLE = "concept-haptic-interaction.md"
+
+
+def course_guide_pages() -> set[str]:
+    """Pages listed in the Navigation of buildconf.yaml before the first deliverable."""
+    conf = Path("buildconf.yaml")
+    if not conf.is_file():
+        return set()
+    pages = set()
+    for link in re.findall(r"^\s*Link:\s*(\S+)", conf.read_text(encoding="utf-8"), flags=re.MULTILINE):
+        if link == FIRST_DELIVERABLE:
+            break
+        pages.add(re.sub(r"\.md$", ".html", link))
+    return pages
+
+
+def set_page_headers(site_dir: Path) -> None:
+    guide = course_guide_pages()
+    for html_path in site_dir.rglob("*.html"):
+        if "haptic-cues-player" in html_path.parts:
+            continue
+        content = html_path.read_text(encoding="utf-8")
+        title = re.search(r'<h1 class="site-title">(.*?)</h1>', content)
+        if not title:
+            continue
+        project = title.group(1)
+        rel = html_path.relative_to(site_dir).as_posix()
+        if rel in guide:
+            # Course Guide: course name in the header, sidebar, tab and footer
+            content = content.replace(f'<h1 class="site-title">{project}</h1>', f'<h1 class="site-title">{COURSE_NAME}</h1>', 1)
+            content = content.replace(f"<title>{project}</title>", f"<title>{COURSE_NAME}</title>", 1)
+            content = content.replace(f'<p class="license">{project} is released', f'<p class="license">{COURSE_NAME} is released', 1)
+            content = content.replace(f'<p class="affiliation">{COURSE_NAME}, ', '<p class="affiliation">', 1)
+            content = re.sub(
+                rf'(<a class="navhome" href="[^"]*">\s*){re.escape(project)}(\s*</a>)',
+                lambda m: m.group(1) + COURSE_NAME + m.group(2),
+                content,
+                count=1,
+            )
+        else:
+            # Project Deliverables: highlight the names still to replace
+            for name in PLACEHOLDERS:
+                content = re.sub(
+                    rf'(<(?:h1 class="site-title"|p class="author"|p class="license")>(?:by |©\d{{4}} )?){re.escape(name)}\b',
+                    rf'\1<span class="todo-field">{name}</span>',
+                    content,
+                )
+        html_path.write_text(content, encoding="utf-8")
+    print(f"Set page headers ({len(guide)} Course Guide pages show the course name).")
 
 
 if __name__ == "__main__":

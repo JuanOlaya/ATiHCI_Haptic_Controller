@@ -21,7 +21,7 @@ from pathlib import Path
 DOCS = Path(__file__).resolve().parent.parent
 SITE = DOCS / "_site"
 MARK = "TODO:"
-TEMPLATE_TITLE = "Advanced Topics in Human Computer Interaction"
+TEMPLATE_TITLE = "Project Name"
 # The Project Deliverables pages (the Course Guide pages have no TODOs)
 PAGES = [
     "concept-haptic-interaction.md",

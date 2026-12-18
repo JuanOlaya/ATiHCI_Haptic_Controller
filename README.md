@@ -40,7 +40,7 @@ Do this once per team, at the start of the semester:
 | KiCad schematic | `electronics/` |
 | Arduino / ESP32 code | `firmware/` |
 | Visual / interactive experience | `software/` |
-| `.stl` and `.3mf` files (+ optional `.f3d` in `cad/`) | `cad/exports/` |
+| `.stl` and `.3mf` files | `cad/exports/` |
 | AI disclosure | `AI_USAGE.md` |
 
 ## Work on Your Project

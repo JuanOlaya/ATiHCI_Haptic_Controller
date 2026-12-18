@@ -728,8 +728,9 @@ function draw() {
 
   background(255);
 
-  const padLeft = 42;
-  const padRight = 92;
+  const narrow = width < 420; // phones: less room around the plot
+  const padLeft = narrow ? 36 : 42;
+  const padRight = narrow ? 70 : 92;
   const padTop = 16;
   const padBottom = 18;
   const plotW = Math.max(100, width - padLeft - padRight);
@@ -790,7 +791,7 @@ function draw() {
     noFill();
     stroke(red(c), green(c), blue(c), 90);
     strokeWeight(1.5);
-    const r = 24 + (currentPwm / 255) * 14;
+    const r = 24 + (currentPwm / 255) * (narrow ? 8 : 14);
     circle(cx, cy, r * 2);
   }
 

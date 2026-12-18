@@ -20,10 +20,33 @@
 - **Screenshots:** *(Add 1–2 screenshots in `docs/images/` showing how your final video game or interactive experience looks in action.)*
 - **Playable Link or Embedded p5.js App:** *(Below is the starter **Haptic Cues Player** example built in p5.js + WebSerial (`software/p5js/haptic_cues_player/`) for `Haptic_Cues_Manager.ino`. Replace this embed with your team's own p5.js / Three.js `<iframe>` — keeping `allow="serial"` if using WebSerial — or paste a playable link to GitHub Pages, p5.js Web Editor, or itch.io.)*
 
-<div style="border:1px solid #000;overflow:hidden;margin:12px 0 22px 0;background:#ccc;">
+<style>
+/* Phones: wrap long code paths so the page does not get wider than the screen */
+@media (max-width: 640px) {
+  .wrapper code { overflow-wrap: anywhere; }
+}
+.hcp-frame.hcp-full { border-left: none !important; border-right: none !important; }
+</style>
+
+<div class="hcp-frame" style="border:1px solid #000;overflow:hidden;margin:12px 0 22px 0;background:#ccc;">
   <iframe id="hcp-iframe" src="haptic-cues-player/index.html" allow="serial" scrolling="no" title="Interactive Haptic Cues Player (p5.js + WebSerial)" style="display:block;width:100%;height:680px;border:none;overflow:hidden;"></iframe>
 </div>
 <script>
+// Phones: stretch the player to the full screen width (past the menu column and page padding)
+function fitHcpFrame() {
+  var fr = document.querySelector(".hcp-frame");
+  if (!fr) return;
+  fr.style.marginLeft = fr.style.marginRight = "0";
+  fr.classList.remove("hcp-full");
+  if (window.innerWidth <= 640) {
+    var r = fr.getBoundingClientRect();
+    fr.style.marginLeft = -r.left + "px";
+    fr.style.marginRight = -(document.documentElement.clientWidth - r.right) + "px";
+    fr.classList.add("hcp-full");
+  }
+}
+fitHcpFrame();
+window.addEventListener("resize", fitHcpFrame);
 window.addEventListener("message", function (e) {
   if (e.data && e.data.type === "hcp-height" && typeof e.data.height === "number") {
     var f = document.getElementById("hcp-iframe");

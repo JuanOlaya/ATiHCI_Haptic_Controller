@@ -54,7 +54,7 @@ struct CueDef {
 #define STEP_COUNT(arr) (sizeof(arr) / sizeof(Step))
 
 // ============================================================
-// 1. UI & Controls (ui)
+// 1. UI (ui)
 // ============================================================
 const Step S_CLICK[]        = {{255, 65, false}};
 const Step S_DBL_CLICK[]    = {{255, 65, false}, {0, 80, false}, {255, 65, false}};
@@ -92,7 +92,7 @@ const Step S_SLIDER_STEP[]  = {
 };
 
 // ============================================================
-// 2. Impacts & Combat (impact)
+// 2. Impacts (impact)
 // ============================================================
 const Step S_LIGHT_IMP[]    = {{155, 55, false}};
 const Step S_MED_IMP[]      = {{205, 80, false}};
@@ -189,7 +189,7 @@ const Step S_HEARTBEAT[]    = {{255, 50, false}, {0, 70, false}, {220, 60, false
 // 5. Surfaces & Textures (surface): all procedural, see updateCue()
 
 // ============================================================
-// 6. Accessibility & Guidance (access)
+// 6. Guidance (access)
 // ============================================================
 const Step S_PROX_FAR[]     = {
   {140, 70, false}, {0, 420, false}, {140, 70, false}, {0, 420, false}, {140, 70, false}
@@ -694,11 +694,11 @@ void printMenu() {
   Serial.println("============================================================");
   Serial.println("  HAPTIC CUES MANAGER — 65 Cues (ATiHCI BHT Berlin)         ");
   Serial.println("============================================================");
-  Serial.println(" [ui] UI & Controls:");
+  Serial.println(" [ui] UI:");
   Serial.println("  1 Click | 2 Double Click | 8 Tick-Tick Nav | 21 Press & Rel");
   Serial.println("  22 Soft Detent | 23 Hard Stop | 24 Toggle | 25 Dial Ratchet");
   Serial.println("  58 Long Press | 59 Pick Up/Drop | 60 Scroll Inertia | 61 Slider");
-  Serial.println(" [impact] Impacts & Combat:");
+  Serial.println(" [impact] Impacts:");
   Serial.println("  14 Light | 16 Medium | 15 Heavy | 26 Recoil | 27 Damage");
   Serial.println("  28 Bounce | 29 Shield Block | 30 Explosion | 31 Footstep");
   Serial.println(" [feedback] Game Feedback:");
@@ -710,10 +710,10 @@ void printMenu() {
   Serial.println("  20 Double Swell | 37 Bow Draw | 38 Spring | 39 Magnet | 40 Overheat");
   Serial.println("  3 Heartbeat");
   Serial.println(" [surface] Surfaces & Textures:");
-  Serial.println("  10 Smooth | 11 Gravel | 12 Cobblestone | 41 Engine Idle");
-  Serial.println("  42 Raindrops | 43 Ice | 44 Water Ripple | 45 Sand Grit");
-  Serial.println("  62 Wind | 63 Snow Crunch | 64 Rumble Strip | 65 Wooden Bridge");
-  Serial.println(" [access] Accessibility & Guidance:");
+  Serial.println("  10 Smooth | 11 Gravel | 12 Cobblestone | 64 Rumble Strip");
+  Serial.println("  41 Engine Idle | 42 Raindrops | 43 Ice | 44 Water Ripple");
+  Serial.println("  45 Sand Grit | 62 Wind | 63 Snow Crunch | 65 Wooden Bridge");
+  Serial.println(" [access] Guidance:");
   Serial.println("  46 Prox Far | 47 Prox Near | 48 Turn Left | 49 Turn Right");
   Serial.println("  51 Slight Turn | 52 Sharp Turn | 53 On Course | 54 Wrong Way");
   Serial.println("  55 Arrived | 56 Obstacle | 57 U-Turn");

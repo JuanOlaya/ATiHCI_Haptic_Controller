@@ -7,7 +7,7 @@
 const CUE_GROUPS = [
   {
     tag: "ui",
-    title: "UI & Controls",
+    title: "UI",
     color: "#2563eb",
     cues: [
       { id: 1, name: "Click" },
@@ -26,7 +26,7 @@ const CUE_GROUPS = [
   },
   {
     tag: "impact",
-    title: "Impacts & Combat",
+    title: "Impacts",
     color: "#dc2626",
     cues: [
       { id: 14, name: "Light Impact" },
@@ -83,6 +83,7 @@ const CUE_GROUPS = [
       { id: 10, name: "Smooth Road" },
       { id: 11, name: "Gravel Road" },
       { id: 12, name: "Cobblestone" },
+      { id: 64, name: "Rumble Strip" },
       { id: 41, name: "Engine Idle" },
       { id: 42, name: "Raindrops" },
       { id: 43, name: "Ice / Slippery" },
@@ -90,13 +91,12 @@ const CUE_GROUPS = [
       { id: 45, name: "Sand / Rough Grit" },
       { id: 62, name: "Wind / Turbulence" },
       { id: 63, name: "Snow Crunch" },
-      { id: 64, name: "Rumble Strip" },
       { id: 65, name: "Wooden Bridge" }
     ]
   },
   {
     tag: "access",
-    title: "Accessibility & Guidance",
+    title: "Guidance",
     color: "#475569",
     cues: [
       { id: 46, name: "Proximity: Far" },
@@ -173,14 +173,14 @@ const STEP_TABLES = {
 // so each repetition reads as a distinct event (e.g., Heartbeat ~66 bpm); continuous
 // envelopes and surface textures restart immediately for a seamless sensation.
 const LOOP_GAP_MS = {
-  1: 400, 2: 400, 8: 300, 21: 400, 22: 300, 23: 500, 24: 500, 25: 300,          // UI & Controls
+  1: 400, 2: 400, 8: 300, 21: 400, 22: 300, 23: 500, 24: 500, 25: 300,          // UI
   58: 600, 59: 600, 60: 500, 61: 400,
-  14: 400, 16: 400, 15: 500, 26: 600, 27: 600, 28: 500, 29: 500, 30: 700, 31: 450, // Impacts & Combat
+  14: 400, 16: 400, 15: 500, 26: 600, 27: 600, 28: 500, 29: 500, 30: 700, 31: 450, // Impacts
   4: 600, 13: 600, 5: 600, 32: 500, 33: 800, 34: 600, 35: 700, 36: 800, 18: 500, // Game Feedback
   6: 0, 7: 0, 17: 400, 19: 0, 20: 0, 37: 500, 38: 500, 39: 500, 40: 500,         // Envelopes & Forces
   10: 0, 11: 0, 12: 0, 41: 0, 42: 0, 43: 0, 44: 0, 45: 0,                        // Surfaces & Textures
   62: 0, 63: 0, 64: 0, 65: 0,
-  3: 720, 9: 700, 46: 420, 47: 95, 48: 700, 49: 700, 50: 600,                    // Accessibility & Guidance
+  3: 720, 9: 700, 46: 420, 47: 95, 48: 700, 49: 700, 50: 600,                    // Guidance
   51: 700, 52: 700, 53: 900, 54: 300, 55: 1000, 56: 150, 57: 700
 };
 let loopEnabled = false;

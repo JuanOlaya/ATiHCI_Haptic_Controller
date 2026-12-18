@@ -1,6 +1,6 @@
 /* Section headers with native typography and clear visual hierarchy in the sidebar */
-.nav-list li:has(> a[href$="index.html"])::before,
-.nav-list li:has(> a[href$="concept-haptic-interaction.html"])::before {
+.nav-list:not(.js-nav-groups) li:has(> a[href$="index.html"])::before,
+.nav-list:not(.js-nav-groups) li:has(> a[href$="concept-haptic-interaction.html"])::before {
     display: block;
     margin-top: 10px;
     margin-bottom: 4px;
@@ -17,14 +17,72 @@
     color: #0f172a;
 }
 
-.nav-list li:has(> a[href$="index.html"])::before {
+.nav-list:not(.js-nav-groups) li:has(> a[href$="index.html"])::before {
     content: "Course Guide";
     border-left: 3px solid #64748b;
 }
 
-.nav-list li:has(> a[href$="concept-haptic-interaction.html"])::before {
+.nav-list:not(.js-nav-groups) li:has(> a[href$="concept-haptic-interaction.html"])::before {
     content: "Project Deliverables";
     border-left: 3px solid #2870B8;
+}
+
+/* Collapsible section headers (buttons added by scripts/render_bom_table.py) */
+.nav-list li.nav-group {
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
+
+.nav-list li.nav-group button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 12px 9px 13px;
+    border: none;
+    border-top: 1px solid #cbd5e1;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f1f5f9;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: left;
+    white-space: nowrap;
+    color: #0f172a;
+    cursor: pointer;
+}
+
+.nav-list li.nav-group-course-guide button {
+    border-left: 3px solid #64748b;
+}
+
+.nav-list li.nav-group-project-deliverables button {
+    border-left: 3px solid #2870B8;
+}
+
+.nav-list li.nav-group button::before {
+    content: "\25B6";
+    font-size: 0.7rem;
+    color: #64748b;
+    transition: transform 0.15s ease;
+}
+
+.nav-list li.nav-group button[aria-expanded="true"]::before {
+    transform: rotate(90deg);
+}
+
+.nav-list li.nav-group button:hover {
+    background: #e2e8f0;
+}
+
+.nav-list li.nav-group button:focus-visible {
+    outline: 2px solid #2870B8;
+    outline-offset: -2px;
+}
+
+.nav-list li[hidden] {
+    display: none;
 }
 
 /* Slightly smaller, lighter, and indented child pages for clear typographic hierarchy */

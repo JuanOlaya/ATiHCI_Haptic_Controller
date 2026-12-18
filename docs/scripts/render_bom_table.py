@@ -121,6 +121,7 @@ def main() -> None:
     print(f"Rendered HTML BOM table with {len(rows)} rows into {bom_html_path}.")
 
     inject_image_lightbox(site_dir)
+    inject_nav_groups(site_dir)
 
 
 LIGHTBOX_SCRIPT = """
@@ -183,6 +184,77 @@ def inject_image_lightbox(site_dir: Path) -> None:
         html_path.write_text(updated, encoding="utf-8")
         count += 1
     print(f"Injected click-to-zoom image lightbox into {count} HTML pages.")
+
+
+# Sidebar: "Course Guide" and "Project Deliverables" become buttons that show
+# or hide their pages. Both start open; the browser remembers each choice.
+NAV_GROUPS_SCRIPT = """
+<script>
+(function () {
+  var list = document.querySelector(".nav-list");
+  if (!list) return;
+  var groups = [
+    { id: "course-guide", title: "Course Guide", first: "index.html" },
+    { id: "project-deliverables", title: "Project Deliverables", first: "concept-haptic-interaction.html" }
+  ];
+  var items = Array.prototype.slice.call(list.children);
+  function startsGroup(li) {
+    var a = li.querySelector(":scope > a");
+    if (!a) return null;
+    var href = a.getAttribute("href") || "";
+    for (var g = 0; g < groups.length; g++) {
+      if (href.slice(-groups[g].first.length) === groups[g].first) return groups[g];
+    }
+    return null;
+  }
+  var current = null, members = {};
+  items.forEach(function (li) {
+    var g = startsGroup(li);
+    if (g) { current = g; members[g.id] = []; }
+    if (current && li.id !== "nav-search" && !li.querySelector(".navhome")) members[current.id].push(li);
+  });
+  groups.forEach(function (g) {
+    var lis = members[g.id];
+    if (!lis || !lis.length) return;
+    var key = "atihci-nav:" + g.id;
+    var open = true;
+    try { open = localStorage.getItem(key) !== "closed"; } catch (e) {}
+    var head = document.createElement("li");
+    head.className = "nav-group nav-group-" + g.id;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = g.title;
+    head.appendChild(btn);
+    lis[0].parentNode.insertBefore(head, lis[0]);
+    function apply() {
+      btn.setAttribute("aria-expanded", String(open));
+      lis.forEach(function (li) { li.hidden = !open; });
+    }
+    btn.addEventListener("click", function () {
+      open = !open;
+      try { localStorage.setItem(key, open ? "open" : "closed"); } catch (e) {}
+      apply();
+    });
+    apply();
+  });
+  list.classList.add("js-nav-groups");
+})();
+</script>
+"""
+
+
+def inject_nav_groups(site_dir: Path) -> None:
+    count = 0
+    for html_path in site_dir.rglob("*.html"):
+        if "haptic-cues-player" in html_path.parts:
+            continue
+        content = html_path.read_text(encoding="utf-8")
+        if "atihci-nav:" in content or "</body>" not in content or "nav-list" not in content:
+            continue
+        updated = content.replace("</body>", NAV_GROUPS_SCRIPT + "\n</body>", 1)
+        html_path.write_text(updated, encoding="utf-8")
+        count += 1
+    print(f"Injected collapsible sidebar groups into {count} HTML pages.")
 
 
 if __name__ == "__main__":

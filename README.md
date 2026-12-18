@@ -8,7 +8,7 @@ Template repository for semester projects in **Advanced Topics in Human Computer
 
 The [documentation site](https://juanolaya.github.io/advanced-topics-in-hci/) has two sections:
 
-- **Course Guide (read-only):** requirements, grading, haptic design guidelines, technical stack, lab components, and workflow. Read it; do not edit it. Start with [Project Requirements](https://juanolaya.github.io/advanced-topics-in-hci/project-requirements.html) and [Repository & Workflow](https://juanolaya.github.io/advanced-topics-in-hci/repository-workflow.html).
+- **Course Guide (read-only):** requirements, grading, vibrotactile design guidelines, technical stack, lab components, and workflow. Read it; do not edit it. Start with [Project Requirements](https://juanolaya.github.io/advanced-topics-in-hci/project-requirements.html) and [Repository & Workflow](https://juanolaya.github.io/advanced-topics-in-hci/repository-workflow.html).
 - **Project Deliverables (editable):** your team's documentation. These pages are the result of working through the issues: the issues of each milestone include documenting that stage in its page (for example, #4 for M1, #11 for M2, #17 for M3, and #26 for M6).
 
 | Project Deliverable | Milestones |

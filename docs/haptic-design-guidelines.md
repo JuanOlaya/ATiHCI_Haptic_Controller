@@ -1,9 +1,9 @@
 <!-- COURSE GUIDE (READ-ONLY): Do not modify this file during student project work. -->
-# Haptic Design Guidelines
+# Vibrotactile Design Guidelines
 
 *(Course Guide — read-only; students do not need to edit this page.)*
 
-Use these industry guidelines and the starter Arduino code to design haptic cues that are clear, expressive, and comfortable.
+Vibrotactile feedback is haptic feedback delivered through vibration, such as the vibration motors in phones and game controllers. Use these industry guidelines and the starter Arduino code to design vibration cues that are clear, expressive, and comfortable.
 
 <style>
 .cue-tag {

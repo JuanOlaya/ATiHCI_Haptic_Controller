@@ -1,18 +1,19 @@
 // ============================================================
-// Haptic Cues Manager — 57-Cue Library (Non-Blocking millis())
+// Haptic Cues Manager — 65-Cue Library (Non-Blocking millis())
 // Aligned with Apple HIG, Google Android, Meta, Microsoft
 // (XAG 110 Accessibility), and Razer / Interhaptics guidelines.
 //
 // Open Serial Monitor at 115200 baud (any line ending works!)
 // Commands:
-//   1-57     -> Trigger cue immediately (IDs 1-20 backward-compatible)
+//   1-65     -> Trigger cue immediately (IDs 1-20 backward-compatible)
 //   0        -> Stop motor & reprint menu
 //   I,<pct>  -> Set global intensity scale 25-100% (e.g. I,75)
 // ============================================================
 
-const int MAX_CUE = 57;
+const int MAX_CUE = 65;
 // Lowest PWM at which an ERM vibration motor keeps spinning (tune for your motor).
-// Any non-zero output is raised to this value, so cues never fade into silence.
+// Non-zero outputs never go below it, so cues never fade into silence, and the
+// intensity setting scales only the range above it, so curves keep their shape.
 const int MIN_PWM = 60;
 const int motorPin = 9;
 const int ledPin   = 13;
@@ -33,6 +34,8 @@ unsigned long stepDurationMs = 0;
 float waveT = 0.0;
 int rampVal = 0;
 int rampDir = 1;
+int windVal = 0;     // Wind / Turbulence: current level
+int windTarget = 0;  // Wind / Turbulence: level it drifts toward
 
 struct Step {
   uint8_t pwm;
@@ -67,6 +70,25 @@ const Step S_RATCHET[]      = {
   {170, 40, false}, {0, 70, false}, {185, 40, false}, {0, 70, false},
   {200, 40, false}, {0, 70, false}, {220, 45, false}
 };
+// Long Press: gentle rising hum, then a firm click when the hold threshold is reached
+const Step S_LONG_PRESS[]   = {
+  {70, 110, false}, {90, 110, false}, {110, 110, false}, {130, 110, false},
+  {0, 40, false},   {255, 60, false}
+};
+// Pick Up / Drop: soft pulse when picking up, firm thud when dropping
+const Step S_PICK_DROP[]    = {{130, 50, false}, {0, 350, false}, {240, 80, false}};
+// Scroll Inertia: ticks that spread out until the list stops
+const Step S_SCROLL_INERTIA[] = {
+  {200, 30, false}, {0, 60, false},  {200, 30, false}, {0, 90, false},
+  {190, 30, false}, {0, 130, false}, {180, 30, false}, {0, 180, false},
+  {170, 30, false}, {0, 240, false}, {160, 30, false}
+};
+// Slider Step: four soft ticks and a stronger tick on every major mark
+const Step S_SLIDER_STEP[]  = {
+  {140, 35, false}, {0, 110, false}, {140, 35, false}, {0, 110, false},
+  {140, 35, false}, {0, 110, false}, {140, 35, false}, {0, 110, false},
+  {240, 50, false}
+};
 
 // ============================================================
 // 2. Impacts & Combat (impact)
@@ -87,7 +109,7 @@ const Step S_BOUNCE[]       = {
 const Step S_SHIELD[]       = {{255, 60, true}, {180, 140, false}, {90, 60, false}};
 const Step S_EXPLOSION[]    = {
   {255, 120, true}, {0, 30, false},  {235, 90, true}, {190, 90, false},
-  {150, 95, false}, {110, 100, false}, {75, 100, false}, {45, 90, false}
+  {150, 95, false}, {110, 100, false}, {75, 100, false}, {60, 90, false}
 };
 const Step S_FOOTSTEP[]     = {{170, 45, false}, {255, 85, false}, {120, 55, false}};
 
@@ -188,7 +210,7 @@ const Step S_WRONG_WAY[]    = {
 const Step S_ARRIVED[]      = {
   {220, 80, false}, {0, 80, false},   {220, 80, false}, {0, 80, false},
   {220, 80, false}, {0, 150, false},  {180, 150, false}, {120, 150, false},
-  {70, 150, false}, {35, 120, false}
+  {70, 150, false}, {60, 120, false}
 };
 const Step S_OBSTACLE[]     = {
   {255, 35, true}, {0, 35, false}, {255, 35, true}, {0, 35, false},
@@ -200,7 +222,7 @@ const Step S_U_TURN[]       = {
 };
 
 // ============================================================
-// Pattern lookup table (47 pattern cues; 10 procedural cues are in updateCue())
+// Pattern lookup table (51 pattern cues; 14 procedural cues are in updateCue())
 // ============================================================
 const CueDef PATTERN_CUES[] = {
   {1,  "Click",                     S_CLICK,       STEP_COUNT(S_CLICK)},
@@ -249,7 +271,11 @@ const CueDef PATTERN_CUES[] = {
   {54, "Wrong Way (+LED)",          S_WRONG_WAY,   STEP_COUNT(S_WRONG_WAY)},
   {55, "Arrived",                   S_ARRIVED,     STEP_COUNT(S_ARRIVED)},
   {56, "Obstacle / Stop (+LED)",    S_OBSTACLE,    STEP_COUNT(S_OBSTACLE)},
-  {57, "U-Turn",                    S_U_TURN,      STEP_COUNT(S_U_TURN)}
+  {57, "U-Turn",                    S_U_TURN,      STEP_COUNT(S_U_TURN)},
+  {58, "Long Press",                S_LONG_PRESS,  STEP_COUNT(S_LONG_PRESS)},
+  {59, "Pick Up / Drop",            S_PICK_DROP,   STEP_COUNT(S_PICK_DROP)},
+  {60, "Scroll Inertia",            S_SCROLL_INERTIA, STEP_COUNT(S_SCROLL_INERTIA)},
+  {61, "Slider Step",               S_SLIDER_STEP, STEP_COUNT(S_SLIDER_STEP)}
 };
 
 const uint8_t PATTERN_CUE_COUNT = sizeof(PATTERN_CUES) / sizeof(CueDef);
@@ -257,7 +283,8 @@ const CueDef *activePattern = nullptr;
 
 uint8_t scalePwm(uint8_t raw) {
   if (raw == 0) return 0;
-  return (uint8_t)constrain(((int)raw * intensityPct) / 100, MIN_PWM, 255);
+  if (raw <= MIN_PWM) return MIN_PWM;
+  return (uint8_t)(MIN_PWM + ((int)(raw - MIN_PWM) * intensityPct) / 100);
 }
 
 const CueDef *findPatternCue(int id) {
@@ -333,7 +360,7 @@ void handleCommand(String input) {
   } else {
     Serial.print("Unknown command: ");
     Serial.println(input);
-    Serial.println("Send 1-57, I,<25-100>, or 0 to stop/menu.");
+    Serial.println("Send 1-65, I,<25-100>, or 0 to stop/menu.");
   }
 }
 
@@ -373,7 +400,7 @@ void startCue(int cue) {
     return;
   }
 
-  // Procedural & stochastic continuous cues (10 cues)
+  // Procedural & stochastic continuous cues (14 cues)
   switch (cue) {
     case 6:
       Serial.println(">> [6] Breathing");
@@ -428,6 +455,28 @@ void startCue(int cue) {
       Serial.println(">> [45] Sand / Rough Grit");
       analogWrite(motorPin, scalePwm(random(125, 196)));
       stepDurationMs = random(30, 46);
+      break;
+    case 62:
+      Serial.println(">> [62] Wind / Turbulence");
+      windVal = 110;
+      windTarget = random(70, 201);
+      analogWrite(motorPin, scalePwm(windVal));
+      stepDurationMs = 30;
+      break;
+    case 63:
+      Serial.println(">> [63] Snow Crunch");
+      analogWrite(motorPin, scalePwm(random(150, 231)));
+      stepDurationMs = random(15, 26);
+      break;
+    case 64:
+      Serial.println(">> [64] Rumble Strip");
+      analogWrite(motorPin, scalePwm(255));
+      stepDurationMs = 40;
+      break;
+    case 65:
+      Serial.println(">> [65] Wooden Bridge");
+      analogWrite(motorPin, scalePwm(random(170, 221)));
+      stepDurationMs = 60;
       break;
   }
 }
@@ -578,17 +627,76 @@ void updateCue() {
         stepDurationMs = random(30, 46);
       }
       break;
+
+    case 62:  // Wind / Turbulence (level drifts slowly toward a new random target)
+      stepIndex++;
+      if (stepIndex >= 120) {
+        stopCue();
+      } else {
+        if (stepIndex % 5 == 0) windTarget = random(70, 201);
+        windVal += (windTarget - windVal) / 4;
+        analogWrite(motorPin, scalePwm(windVal));
+        stepStartMs = now;
+        stepDurationMs = 30;
+      }
+      break;
+
+    case 63:  // Snow Crunch (6 footsteps: 5 rough grains, then a pause)
+      stepIndex++;
+      if (stepIndex >= 66) {
+        stopCue();
+      } else if (stepIndex % 11 == 10) {
+        analogWrite(motorPin, 0);
+        stepStartMs = now;
+        stepDurationMs = random(250, 351);
+      } else if (stepIndex % 2 == 0) {
+        analogWrite(motorPin, scalePwm(random(150, 231)));
+        stepStartMs = now;
+        stepDurationMs = random(15, 26);
+      } else {
+        analogWrite(motorPin, 0);
+        stepStartMs = now;
+        stepDurationMs = random(10, 21);
+      }
+      break;
+
+    case 64:  // Rumble Strip (strong, regular, fast bumps)
+      stepIndex++;
+      if (stepIndex >= 60) {
+        stopCue();
+      } else {
+        analogWrite(motorPin, (stepIndex % 2 == 0) ? scalePwm(255) : 0);
+        stepStartMs = now;
+        stepDurationMs = (stepIndex % 2 == 0) ? 40 : 60;
+      }
+      break;
+
+    case 65:  // Wooden Bridge (planks with slightly uneven spacing)
+      stepIndex++;
+      if (stepIndex >= 24) {
+        stopCue();
+      } else if (stepIndex % 2 == 0) {
+        analogWrite(motorPin, scalePwm(random(170, 221)));
+        stepStartMs = now;
+        stepDurationMs = 60;
+      } else {
+        analogWrite(motorPin, 0);
+        stepStartMs = now;
+        stepDurationMs = random(220, 301);
+      }
+      break;
   }
 }
 
 void printMenu() {
   Serial.println();
   Serial.println("============================================================");
-  Serial.println("  HAPTIC CUES MANAGER — 57 Cues (ATiHCI BHT Berlin)         ");
+  Serial.println("  HAPTIC CUES MANAGER — 65 Cues (ATiHCI BHT Berlin)         ");
   Serial.println("============================================================");
   Serial.println(" [ui] UI & Controls:");
   Serial.println("  1 Click | 2 Double Click | 8 Tick-Tick Nav | 21 Press & Rel");
   Serial.println("  22 Soft Detent | 23 Hard Stop | 24 Toggle | 25 Dial Ratchet");
+  Serial.println("  58 Long Press | 59 Pick Up/Drop | 60 Scroll Inertia | 61 Slider");
   Serial.println(" [impact] Impacts & Combat:");
   Serial.println("  14 Light | 16 Medium | 15 Heavy | 26 Recoil | 27 Damage");
   Serial.println("  28 Bounce | 29 Shield Block | 30 Explosion | 31 Footstep");
@@ -603,6 +711,7 @@ void printMenu() {
   Serial.println(" [surface] Surfaces & Textures:");
   Serial.println("  10 Smooth | 11 Gravel | 12 Cobblestone | 41 Engine Idle");
   Serial.println("  42 Raindrops | 43 Ice | 44 Water Ripple | 45 Sand Grit");
+  Serial.println("  62 Wind | 63 Snow Crunch | 64 Rumble Strip | 65 Wooden Bridge");
   Serial.println(" [access] Accessibility & Guidance:");
   Serial.println("  46 Prox Far | 47 Prox Near | 48 Turn Left | 49 Turn Right");
   Serial.println("  51 Slight Turn | 52 Sharp Turn | 53 On Course | 54 Wrong Way");
@@ -610,5 +719,5 @@ void printMenu() {
   Serial.println("------------------------------------------------------------");
   Serial.println("  0 -> Stop & Menu | I,50 / I,75 / I,100 -> Intensity Scale ");
   Serial.println("============================================================");
-  Serial.println("Type a number (1-57) and press Enter:");
+  Serial.println("Type a number (1-65) and press Enter:");
 }

@@ -17,7 +17,11 @@ const CUE_GROUPS = [
       { id: 22, name: "Soft Detent" },
       { id: 23, name: "Hard Stop / Limit" },
       { id: 24, name: "Toggle On / Off" },
-      { id: 25, name: "Dial Ratchet" }
+      { id: 25, name: "Dial Ratchet" },
+      { id: 58, name: "Long Press" },
+      { id: 59, name: "Pick Up / Drop" },
+      { id: 60, name: "Scroll Inertia" },
+      { id: 61, name: "Slider Step" }
     ]
   },
   {
@@ -83,7 +87,11 @@ const CUE_GROUPS = [
       { id: 42, name: "Raindrops" },
       { id: 43, name: "Ice / Slippery" },
       { id: 44, name: "Water Ripple" },
-      { id: 45, name: "Sand / Rough Grit" }
+      { id: 45, name: "Sand / Rough Grit" },
+      { id: 62, name: "Wind / Turbulence" },
+      { id: 63, name: "Snow Crunch" },
+      { id: 64, name: "Rumble Strip" },
+      { id: 65, name: "Wooden Bridge" }
     ]
   },
   {
@@ -132,7 +140,7 @@ const STEP_TABLES = {
   27: [[255, 95, true], [0, 45, false], [210, 60, true], [0, 45, false], [130, 50, false]],
   28: [[240, 55, false], [0, 130, false], [180, 50, false], [0, 95, false], [130, 45, false], [0, 65, false], [95, 40, false]],
   29: [[255, 60, true], [180, 140, false], [90, 60, false]],
-  30: [[255, 120, true], [0, 30, false], [235, 90, true], [190, 90, false], [150, 95, false], [110, 100, false], [75, 100, false], [45, 90, false]],
+  30: [[255, 120, true], [0, 30, false], [235, 90, true], [190, 90, false], [150, 95, false], [110, 100, false], [75, 100, false], [60, 90, false]],
   31: [[170, 45, false], [255, 85, false], [120, 55, false]],
   32: [[155, 45, false], [0, 35, false], [245, 70, true]],
   33: [[120, 55, false], [0, 40, false], [165, 55, false], [0, 40, false], [210, 60, false], [0, 55, false], [255, 130, true]],
@@ -152,9 +160,13 @@ const STEP_TABLES = {
   52: [[200, 70, false], [0, 450, false], [200, 70, false]],
   53: [[100, 180, false]],
   54: [[230, 45, true], [80, 45, false], [230, 45, true], [80, 45, false], [230, 45, true], [80, 45, false], [230, 45, true]],
-  55: [[220, 80, false], [0, 80, false], [220, 80, false], [0, 80, false], [220, 80, false], [0, 150, false], [180, 150, false], [120, 150, false], [70, 150, false], [35, 120, false]],
+  55: [[220, 80, false], [0, 80, false], [220, 80, false], [0, 80, false], [220, 80, false], [0, 150, false], [180, 150, false], [120, 150, false], [70, 150, false], [60, 120, false]],
   56: [[255, 35, true], [0, 35, false], [255, 35, true], [0, 35, false], [255, 35, true], [0, 35, false], [255, 35, true], [0, 35, false], [255, 35, true], [0, 35, false], [255, 35, true]],
-  57: [[220, 250, false], [0, 120, false], [220, 250, false], [0, 120, false], [220, 250, false]]
+  57: [[220, 250, false], [0, 120, false], [220, 250, false], [0, 120, false], [220, 250, false]],
+  58: [[70, 110, false], [90, 110, false], [110, 110, false], [130, 110, false], [0, 40, false], [255, 60, false]],
+  59: [[130, 50, false], [0, 350, false], [240, 80, false]],
+  60: [[200, 30, false], [0, 60, false], [200, 30, false], [0, 90, false], [190, 30, false], [0, 130, false], [180, 30, false], [0, 180, false], [170, 30, false], [0, 240, false], [160, 30, false]],
+  61: [[140, 35, false], [0, 110, false], [140, 35, false], [0, 110, false], [140, 35, false], [0, 110, false], [140, 35, false], [0, 110, false], [240, 50, false]]
 };
 
 // Loop mode: rest (ms) before a cue repeats. Rhythmic and notification cues need a pause
@@ -162,10 +174,12 @@ const STEP_TABLES = {
 // envelopes and surface textures restart immediately for a seamless sensation.
 const LOOP_GAP_MS = {
   1: 400, 2: 400, 8: 300, 21: 400, 22: 300, 23: 500, 24: 500, 25: 300,          // UI & Controls
+  58: 600, 59: 600, 60: 500, 61: 400,
   14: 400, 16: 400, 15: 500, 26: 600, 27: 600, 28: 500, 29: 500, 30: 700, 31: 450, // Impacts & Combat
   4: 600, 13: 600, 5: 600, 32: 500, 33: 800, 34: 600, 35: 700, 36: 800, 18: 500, // Game Feedback
   6: 0, 7: 0, 17: 400, 19: 0, 20: 0, 37: 500, 38: 500, 39: 500, 40: 500,         // Envelopes & Forces
   10: 0, 11: 0, 12: 0, 41: 0, 42: 0, 43: 0, 44: 0, 45: 0,                        // Surfaces & Textures
+  62: 0, 63: 0, 64: 0, 65: 0,
   3: 720, 9: 700, 46: 420, 47: 95, 48: 700, 49: 700, 50: 600,                    // Accessibility & Guidance
   51: 700, 52: 700, 53: 900, 54: 300, 55: 1000, 56: 150, 57: 700
 };
@@ -433,11 +447,13 @@ async function sendSerial(cmd) {
 let intensityPct = 100;
 let rawPwm = 0;
 // Lowest PWM at which an ERM motor keeps spinning (MIN_PWM in the .ino):
-// any non-zero output is raised to it, so cues never fade into silence.
+// non-zero outputs never go below it, and intensity scales only the range
+// above it, so cues never fade into silence and curves keep their shape.
 const MIN_PWM = 60;
 function scalePwm(raw) {
   if (raw === 0) return 0;
-  return Math.min(255, Math.max(MIN_PWM, Math.floor((raw * intensityPct) / 100)));
+  if (raw <= MIN_PWM) return MIN_PWM;
+  return MIN_PWM + Math.floor(((raw - MIN_PWM) * intensityPct) / 100);
 }
 function setPwm(raw) {
   rawPwm = raw;
@@ -460,6 +476,8 @@ function rnd(min, max) {
 // Procedural cues (same parameters as updateCue() in Haptic_Cues_Manager.ino).
 // start() sets the first output; step(now) returns false when the cue ends.
 let waveT = 0;
+let windVal = 0;    // Wind / Turbulence: current level
+let windTarget = 0; // Wind / Turbulence: level it drifts toward
 function sineStep(now, ms, inc, end, base, amp) {
   waveT += inc * Math.max(1, Math.floor((now - stepStartMs) / ms));
   if (waveT >= end) return false;
@@ -510,7 +528,30 @@ const PROCEDURAL = {
   44: { start: () => { waveT = 0; stepDurationMs = 12; setPwm(115); },
         step: (now) => sineStep(now, 12, 0.08, 4 * Math.PI, 115, 40) },
   45: { start: () => { setPwm(rnd(125, 196)); stepDurationMs = rnd(30, 46); },
-        step: () => countedStep(100, () => [rnd(125, 196), rnd(30, 46)], () => [rnd(125, 196), rnd(30, 46)]) }
+        step: () => countedStep(100, () => [rnd(125, 196), rnd(30, 46)], () => [rnd(125, 196), rnd(30, 46)]) },
+  62: { start: () => { windVal = 110; windTarget = rnd(70, 201); setPwm(windVal); stepDurationMs = 30; },
+        step: () => {
+          stepIndex++;
+          if (stepIndex >= 120) return false;
+          if (stepIndex % 5 === 0) windTarget = rnd(70, 201);
+          windVal += Math.trunc((windTarget - windVal) / 4);
+          setPwm(windVal);
+          stepDurationMs = 30;
+          return true;
+        } },
+  63: { start: () => { setPwm(rnd(150, 231)); stepDurationMs = rnd(15, 26); },
+        step: () => {
+          stepIndex++;
+          if (stepIndex >= 66) return false;
+          if (stepIndex % 11 === 10) { setPwm(0); stepDurationMs = rnd(250, 351); }
+          else if (stepIndex % 2 === 0) { setPwm(rnd(150, 231)); stepDurationMs = rnd(15, 26); }
+          else { setPwm(0); stepDurationMs = rnd(10, 21); }
+          return true;
+        } },
+  64: { start: () => { setPwm(255); stepDurationMs = 40; },
+        step: () => countedStep(60, () => [255, 40], () => [0, 60]) },
+  65: { start: () => { setPwm(rnd(170, 221)); stepDurationMs = 60; },
+        step: () => countedStep(24, () => [rnd(170, 221), 60], () => [0, rnd(220, 301)]) }
 };
 
 // --- Cue playback engine (mirrors Arduino non-blocking state machine) ---

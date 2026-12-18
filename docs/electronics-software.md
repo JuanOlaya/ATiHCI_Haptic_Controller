@@ -1,10 +1,10 @@
 # Electronics & Haptic Cues
 
-**Why:** Documenting the components and the wiring helps you plan how to connect the circuit and spot inconsistencies (wrong pins, a missing ground, too little power for an actuator) before you build or debug it.
+**Why:** Documenting the electronic components and the wiring helps you plan how to connect the circuit and spot inconsistencies (wrong pins, a missing ground, too little power for an actuator) before you build or debug it.
 
-*(TODO: Template — document your hardware components in `docs/Parts.yaml`, wiring, Arduino code, visual/interactive experience, and haptic cue parameters. See [Technical Stack](technical-stack.md) for power, KiCad, Serial protocol, and Wokwi guidelines, and [Lab Components](lab-components.md) for available lab hardware.)*
+*(TODO: Template — document your electronic components in `docs/Parts.yaml`, wiring, Arduino code, visual/interactive experience, and haptic cue parameters. See [Technical Stack](technical-stack.md) for power, KiCad, Serial protocol, and Wokwi guidelines, and [Lab Components](lab-components.md) for available lab hardware.)*
 
-## Hardware Components
+## Electronic Components
 
 GitBuilding aggregates the parts referenced below (defined in `docs/Parts.yaml`) into the unified [Bill of Materials](index_BOM.html). *(TODO: Replace or expand this starter example with your team's full hardware list — inputs, second haptic actuator, external DC power supply, drivers, etc.)*
 

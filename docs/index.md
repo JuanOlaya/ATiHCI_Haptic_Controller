@@ -2,10 +2,6 @@
 
 Project documentation template and course guide for designing, prototyping, and documenting a custom haptic controller in Advanced Topics in Human Computer Interaction (ATiHCI) at the Berliner Hochschule für Technik (BHT).
 
-## Project Overview
-
-*(TODO: Replace this section with a short description of your haptic controller concept, the target video game or interactive experience, your user input(s), and at least **two different kinds of haptic output**. You can also embed a hero photo of your finished controller here.)*
-
 ## Course Guide *(Read-Only)*
 
 Do not edit these reference pages during the semester (optional: remove them from `docs/buildconf.yaml` before publishing a standalone portfolio):
@@ -22,7 +18,7 @@ Do not edit these reference pages during the semester (optional: remove them fro
 
 These pages are the result of working through the GitHub issues: the issues of each milestone include documenting that stage here, and earlier pages are updated as the concept and prototype change. Edit these pages and `docs/Parts.yaml` to document your controller. GitBuilding automatically aggregates every referenced part into the unified [Bill of Materials]{BOM}:
 
-- [Concept & Haptic Interaction](concept-haptic-interaction.md){step} — Concept & goal, Related Work, Haptic Interaction Mapping table, and low-fidelity cardboard prototype.
+- [Concept & Haptic Interaction](concept-haptic-interaction.md){step} — Concept & goal, Related Work, Haptic Interaction Mapping table, and cardboard prototype.
 - [Electronics & Haptic Cues](electronics-software.md){step} — Hardware components (`Parts.yaml`), wiring, optional KiCad schematic, Haptic Cue Library, Arduino code, and visual/interactive prototype.
 - [3D Modelling & Printing](3d-modelling-assembly.md){step} — Autodesk Fusion 3D model (two hollow halves, M3 screws & threaded inserts), Bambu Studio slicing, 3D printing, and internal assembly.
 - [Bill of Materials]{BOM} — Unified hardware table and downloadable CSV automatically generated from `docs/Parts.yaml` and the pages above.

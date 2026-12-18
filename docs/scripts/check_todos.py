@@ -21,9 +21,9 @@ from pathlib import Path
 DOCS = Path(__file__).resolve().parent.parent
 SITE = DOCS / "_site"
 MARK = "TODO:"
+TEMPLATE_TITLE = "Advanced Topics in Human Computer Interaction"
 # The Project Deliverables pages (the Course Guide pages have no TODOs)
 PAGES = [
-    "index.md",
     "concept-haptic-interaction.md",
     "electronics-software.md",
     "3d-modelling-assembly.md",
@@ -54,6 +54,14 @@ def find_todos():
         for n, line in enumerate(md.read_text(encoding="utf-8").splitlines(), 1):
             for m in re.finditer(r"\(TODO:\s*([^)*|]{0,80})", line):
                 found.append((md.name, n, m.group(1).strip()))
+    # The project name and the team go in buildconf.yaml (Title, Authors)
+    conf = DOCS / "buildconf.yaml"
+    if conf.is_file():
+        for n, line in enumerate(conf.read_text(encoding="utf-8").splitlines(), 1):
+            if line.strip() == "Title: " + TEMPLATE_TITLE:
+                found.append((conf.name, n, "Set Title to your project name"))
+            if "Student Team Name" in line:
+                found.append((conf.name, n, "Replace Student Team Name with your team members' names"))
     return found
 
 
@@ -77,7 +85,7 @@ def report(found):
         for name, _, _ in found:
             counts[name] = counts.get(name, 0) + 1
         out.write(f"## Template texts left to replace: {len(found)}\n\n")
-        out.write("Replace every *(TODO: …)* text with your own before you submit.\n\n")
+        out.write("Replace every *(TODO: …)* text with your own, and set your project name and team in `docs/buildconf.yaml`, before you submit.\n\n")
         out.write("| Page | TODOs left |\n| :--- | ---: |\n")
         for name, c in counts.items():
             out.write(f"| `docs/{name}` | {c} |\n")

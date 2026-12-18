@@ -29,12 +29,12 @@ Do this once per team, at the start of the semester:
 2. **Add your team:** add your teammates and the lecturer under **Settings → Collaborators**.
 3. **Copy milestones, labels & issues:** open **Actions → Set up milestones & issues → Run workflow**. *Use this template* copies files only, so this step creates the course milestones (`M1`–`M6`), labels, and starter issues in your repository. Running it again does not create duplicates.
 4. **Publish your documentation:** public repository — set **Settings → Pages → Source** to **GitHub Actions**; every push to `main` then publishes the site. Private repository — download the `gitbuilding-pdf` artifact from **Actions** instead.
-5. **Name your project:** replace `Student Team Name` in `docs/buildconf.yaml` and write your project title and overview in `docs/index.md`. Push, then check that the GitHub Actions run succeeds.
+5. **Name your project:** in `docs/buildconf.yaml`, set `Title` to your project name and replace `Student Team Name` with your team members' names; write the name and a short overview in `docs/concept-haptic-interaction.md`. Push, then check that the GitHub Actions run succeeds.
 
 ## Work on Your Project
 
 1. Work through the issues milestone by milestone (`M1`–`M6`); the concept and prototype are expected to change as you iterate.
-2. Document your project in `docs/` (`index.md`, `concept-haptic-interaction.md`, `electronics-software.md`, `3d-modelling-assembly.md`, `demo-results.md`) and list your components in `docs/Parts.yaml`.
+2. Document your project in `docs/` (`concept-haptic-interaction.md`, `electronics-software.md`, `3d-modelling-assembly.md`, `demo-results.md`) and list your components in `docs/Parts.yaml`.
 3. Replace every `TODO:` template text in `docs/` (highlighted in yellow on your site); none should be left when you submit.
 4. Keep [`AI_USAGE.md`](AI_USAGE.md) up to date if you use optional AI tools.
 

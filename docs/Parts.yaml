@@ -364,13 +364,13 @@ M4_Screw_And_Insert:
 
 Cardboard_Sheet:
   Name: Cardboard Sheet (A4)
-  Description: Low-fidelity prototyping material for Milestone 1 (regular cardboard, cardstock, or optionally corrugated cardboard)
+  Description: Cardboard prototyping material for Milestone 1 (regular cardboard, cardstock, or optionally corrugated cardboard)
   Specs:
     German: Karton / Pappe (DIN A4)
 
 Hot_Glue_Sticks:
   Name: Hot Glue Sticks
-  Description: Consumable glue sticks for assembling low-fidelity cardboard prototypes in Milestone 1
+  Description: Consumable glue sticks for assembling cardboard prototypes in Milestone 1
   Specs:
     German: Heißklebesticks
 

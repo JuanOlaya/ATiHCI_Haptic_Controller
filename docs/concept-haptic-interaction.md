@@ -1,8 +1,13 @@
 # Concept & Haptic Interaction
 
-*(TODO: Template — replace the italicized prompts and example rows below with your team's concept, related work, haptic interaction mapping, and low-fidelity prototype. See [Project Requirements](project-requirements.md), [Haptic Controller Categorization](haptic-categorization.md), and [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html) for reference.)*
+*(TODO: Template — replace the italicized prompts and example rows below with your team's concept, related work, haptic interaction mapping, and cardboard prototype. See [Project Requirements](project-requirements.md), [Haptic Controller Categorization](haptic-categorization.md), and [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html) for reference.)*
 
 *(TODO: This page describes your current concept. Update it as the concept changes during the semester and record each change in the Concept Changes log at the end.)*
+
+## Project Name & Overview
+
+- **Project Name:** *(TODO: Give your haptic controller a name. Use it as `Title` in `docs/buildconf.yaml`, and replace `Student Team Name` there with your team members' names.)*
+- **Overview:** *(TODO: In 3–4 sentences, describe your haptic controller concept, the target video game or interactive experience, your user input(s), and at least **two different kinds of haptic output**. You can also add a hero photo of your finished controller.)*
 
 ## Concept & Goal
 
@@ -29,7 +34,7 @@
 
 ## Cardboard Prototype
 
-*(TODO: Document the low-fidelity materials and tools you used — e.g., cardboard sheets, craft knife, hot glue gun, and digital caliper — and add 2–3 photos of your cardboard iterations in `docs/images/`, for example `docs/images/concept-prototype.jpg`.)*
+*(TODO: Build your cardboard prototype as a physical object: it lets you measure the dimensions, feel how the controller sits in the hand, and plan how the electronics fit inside the case. Document the materials and tools you used — e.g., cardboard sheets, craft knife, hot glue gun, and digital caliper — and add 2–3 photos of your cardboard iterations in `docs/images/`, for example `docs/images/concept-prototype.jpg`.)*
 
 | Feature | Measurement (mm) | Notes |
 | :--- | :--- | :--- |

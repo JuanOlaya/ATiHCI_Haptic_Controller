@@ -23,9 +23,13 @@ Project context and technical guidelines for **Advanced Topics in Human Computer
 5. `M5: Final Project Demo`
 6. `M6: Final Documentation`
 
+## Terminology
+- Say **cardboard prototype**, never "low-fidelity prototype": the M1 prototype must be a physical cardboard object, so students can measure the dimensions, feel how it sits in the hand, and plan how the electronics fit inside the case.
+- Say **housing** (or casing, controller, device), never "enclosure", "body" or "shell", for the physical controller case (except Autodesk Fusion commands such as `Shell` or `Split Body`).
+
 ## Editable vs. Read-Only Documentation Files
 - **Project Deliverables (student-editable — modify these to document the team's controller):**
-  - `docs/index.md` (`Home` — Project Overview)
+  - `docs/buildconf.yaml`: only `Title` (the project name) and `Authors` (the team members)
   - `docs/concept-haptic-interaction.md` (`Concept & Haptic Interaction`)
   - `docs/electronics-software.md` (`Electronics & Haptic Cues`)
   - `docs/3d-modelling-assembly.md` (`3D Modelling & Printing`)

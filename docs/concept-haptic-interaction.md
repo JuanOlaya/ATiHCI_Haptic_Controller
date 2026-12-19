@@ -28,12 +28,12 @@
 
 ## Haptic Interaction Mapping
 
-*(TODO: Replace the example rows with your planned mapping between interactive/game events and at least **two different kinds of haptic output** (cutaneous and/or kinesthetic).)*
+*(TODO: Replace the example rows with your planned mapping between interactive/game events and at least **two different kinds of haptic output** (cutaneous and/or kinesthetic). For vibration, base each haptic cue on the 65 cues in the [Vibrotactile Design Guidelines](haptic-design-guidelines.md#the-65-cues-by-category) and feel them in the [Haptic Cues Player](demo-results.md#interactive-experience-video-game).)*
 
-| Interactive Event | Haptic Actuator | Haptic Sensation |
-| :--- | :--- | :--- |
-| *(TODO: example)* Wall collision | Vibration motor | Cutaneous (`vibration`) — short crisp pulse when hitting an obstacle |
-| *(TODO: example)* Picking up a heavy object | MG90S micro servo | Kinesthetic (`shape` / `motion`) — lever shifts to press against the palm while held |
+| Interactive Event | Haptic Actuator | Haptic Sensation | Haptic Cue |
+| :--- | :--- | :--- | :--- |
+| *(TODO: example)* Wall collision | Vibration motor | Cutaneous <span class="output-tag">vibration</span> | Cue `15` Heavy Impact: short, strong pulse when hitting an obstacle |
+| *(TODO: example)* Picking up a heavy object | MG90S micro servo | Kinesthetic <span class="output-tag">shape</span> <span class="output-tag">motion</span> | Servo turns 45° so the lever presses against the palm while the object is held, and returns when it is released |
 
 ## Cardboard Prototype
 

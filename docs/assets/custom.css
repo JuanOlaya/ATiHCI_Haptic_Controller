@@ -402,3 +402,19 @@ table.bom-table.bom-template tbody td {
     color: #6b5a1e;
     font-style: italic;
 }
+
+/* Kind of haptic output in the Haptic Interaction Mapping table (vibration, shape, motion) */
+.output-tag {
+    display: inline-block;
+    padding: 0 7px;
+    margin: 1px 2px;
+    font-size: 0.78em;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+    vertical-align: middle;
+    color: #1e3a5f;
+    background: #e0ecf8;
+    border: 1px solid #b6cde6;
+    border-radius: 10px;
+}
